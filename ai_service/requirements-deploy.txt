@@ -1,12 +1,13 @@
-# Runtime-only dependencies for deployment (Hugging Face Space, CPU).
-# Install with: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-deploy.txt
+# Runtime-only dependencies for deployment on Render free (512MB RAM).
+# No torch / sentence-transformers: embeddings come from the Hugging Face Inference API
+# (EMBEDDING_PROVIDER=hf_api). Running on your own machine still uses requirements.txt.
 # Versions match the local .venv so the saved .pkl models load the same way.
 numpy==1.26.4
 pandas==2.2.3
 scipy==1.11.4
 scikit-learn==1.4.2
 joblib==1.4.2
-pymongo[srv]==4.9.1
+pymongo==4.9.1
 motor==3.6.0
 flask==3.0.3
 flask-cors==4.0.1
@@ -14,6 +15,3 @@ gunicorn==23.0.0
 python-dotenv==1.0.1
 requests==2.32.3
 anthropic==2.14.0
-torch==2.15.0
-transformers==5.24.0
-sentence-transformers==6.3.0

@@ -1,18 +1,25 @@
 # Hướng dẫn deploy
 
-Website gồm 4 phần, mỗi phần chạy ở một nơi (đều miễn phí):
+Website gồm 4 phần, đều chạy miễn phí:
 
 | Phần | Thư mục | Nơi chạy | Địa chỉ (ví dụ) |
 |---|---|---|---|
 | Giao diện | `fe/` | Vercel | `https://it-job-platform.vercel.app` |
 | Backend | `be/` | Render | `https://itjob-backend.onrender.com` |
+| AI chatbot, phỏng vấn thử | `ai_service/` | Render | `https://itjob-ai.onrender.com` |
 | AI gợi ý việc làm | `ai_service_recommend/` | Render | `https://itjob-recommend.onrender.com` |
-| AI chatbot, phỏng vấn thử | `ai_service/` | Hugging Face Space | `https://nguyenthuhue0-itjob-ai.hf.space` |
 
 Database vẫn là MongoDB Atlas đang dùng.
 
-**Sau khi cài xong lần đầu, mỗi lần sửa code chỉ cần `git push`.** Cả 3 nơi tự build lại và thay bản mới:
-khoảng 1–2 phút (Vercel), 2–5 phút (Render), 5–15 phút (Hugging Face).
+**Sau khi cài xong lần đầu, mỗi lần sửa code chỉ cần `git push`.** Vercel và Render tự build lại và thay bản mới:
+khoảng 1–2 phút (Vercel), 2–5 phút (Render).
+
+### Bản online khác bản chạy ở máy ở đâu?
+
+- **Không có LLM** (Ollama, Qwen3 phỏng vấn): cần GPU, tốn tiền. Chatbot và phỏng vấn dùng câu trả lời mẫu (template).
+- **Model embedding bge-m3** không tải vào máy chủ (2GB, quá RAM gói free) mà gọi qua API của Hugging Face, vẫn là đúng model đó nên khớp dữ liệu đã có.
+  Nếu API lỗi hoặc hết lượt miễn phí, tìm kiếm tự chuyển sang tìm theo từ khóa.
+- Muốn demo đầy đủ (có Qwen3): xem phần **Ngày bảo vệ** ở cuối.
 
 ---
 
@@ -20,29 +27,23 @@ khoảng 1–2 phút (Vercel), 2–5 phút (Render), 5–15 phút (Hugging Face)
 
 Atlas > **Network Access** > **Add IP Address** > **Allow access from anywhere** (`0.0.0.0/0`) > Confirm.
 
-## Bước 1: Tạo 3 tài khoản (đăng nhập bằng GitHub `nguyenthuhue0`)
+## Bước 1: Tạo tài khoản
 
-- https://vercel.com
-- https://render.com
-- https://huggingface.co (tạo tài khoản riêng, tên nên là `nguyenthuhue0`)
+- https://vercel.com (đăng nhập bằng GitHub `nguyenthuhue0`)
+- https://render.com (đăng nhập bằng GitHub `nguyenthuhue0`)
+- https://huggingface.co (chỉ để lấy token, không tạo Space)
 
-## Bước 2: Render (backend + AI gợi ý)
+## Bước 2: Token Hugging Face (cho embedding)
+
+https://huggingface.co/settings/tokens > **Create new token** > loại **Read** > copy token (dạng `hf_...`).
+
+## Bước 3: Render (backend + 2 dịch vụ AI)
 
 1. Render > **New** > **Blueprint** > chọn repo `it-job-platform` > **Apply**.
-   Render đọc `render.yaml` và tạo 2 service `itjob-backend`, `itjob-recommend`.
-2. Ghi lại 2 địa chỉ `...onrender.com` của chúng.
+   Render đọc `render.yaml` và tạo 3 service: `itjob-backend`, `itjob-ai`, `itjob-recommend`.
+2. Ghi lại 3 địa chỉ `...onrender.com`.
 
 (Lần build đầu có thể lỗi vì chưa có biến môi trường, sẽ chạy lại ở bước 5.)
-
-## Bước 3: Hugging Face (AI chatbot)
-
-1. https://huggingface.co/new-space > tên `itjob-ai` > SDK **Docker** > **Blank** > Hardware **CPU basic (free)** > Public > Create.
-2. https://huggingface.co/settings/tokens > **Create new token** > loại **Write** > copy token.
-3. GitHub repo > **Settings** > **Secrets and variables** > **Actions**:
-   - tab **Secrets** > New: tên `HF_TOKEN`, giá trị là token vừa copy.
-   - tab **Variables** > New: tên `HF_SPACE`, giá trị `nguyenthuhue0/itjob-ai`.
-4. GitHub repo > **Actions** > **Deploy AI service to Hugging Face** > **Run workflow**.
-   Space bắt đầu build (lần đầu khoảng 15–20 phút vì tải torch và model bge-m3).
 
 ## Bước 4: Vercel (giao diện)
 
@@ -51,27 +52,24 @@ Ghi lại địa chỉ `...vercel.app`.
 
 ## Bước 5: Biến môi trường (chạy 1 lệnh ở máy)
 
-Ở thư mục `final/`, thay 4 địa chỉ bằng địa chỉ thật:
+Ở thư mục `final/`, thay địa chỉ và token bằng giá trị thật:
 
 ```bash
-export HF_TOKEN=<token Hugging Face ở bước 3>
 ai_service/.venv/bin/python deploy/make_env.py \
   --frontend  https://<tên>.vercel.app \
   --backend   https://itjob-backend.onrender.com \
+  --ai        https://itjob-ai.onrender.com \
   --recommend https://itjob-recommend.onrender.com \
-  --ai        https://nguyenthuhue0-itjob-ai.hf.space \
-  --push-hf   nguyenthuhue0/itjob-ai
+  --hf-token  hf_xxxxxxxx
 ```
 
-Lệnh này đọc các file `.env` ở máy, đổi `localhost` thành địa chỉ thật, rồi:
-- đẩy thẳng biến của AI chatbot lên Hugging Face;
-- tạo 3 file trong `deploy/env/` (không bị đưa lên GitHub vì chứa mật khẩu).
-
-Dán từng file vào đúng chỗ:
+Lệnh này đọc các file `.env` ở máy, đổi `localhost` thành địa chỉ thật, và tạo 4 file trong `deploy/env/`
+(không bị đưa lên GitHub vì chứa mật khẩu). Dán từng file vào đúng chỗ:
 
 | File | Dán vào |
 |---|---|
 | `deploy/env/backend.env` | Render > `itjob-backend` > **Environment** > **Add from .env** > Save |
+| `deploy/env/ai_service.env` | Render > `itjob-ai` > **Environment** > **Add from .env** > Save |
 | `deploy/env/recommend.env` | Render > `itjob-recommend` > **Environment** > **Add from .env** > Save |
 | `deploy/env/frontend.env` | Vercel > Project > **Settings** > **Environment Variables** > dán vào ô nhập > Save, rồi **Deployments** > **Redeploy** |
 
@@ -80,20 +78,34 @@ Render tự deploy lại sau khi lưu biến.
 ## Bước 6: Kiểm tra
 
 - `https://itjob-backend.onrender.com/health`
+- `https://itjob-ai.onrender.com/health`
 - `https://itjob-recommend.onrender.com/health`
-- `https://nguyenthuhue0-itjob-ai.hf.space/health`
-- Mở địa chỉ Vercel: đăng ký, đăng nhập, xem việc làm, chat AI.
+- Mở địa chỉ Vercel: đăng ký, đăng nhập, xem việc làm, chat AI, gợi ý việc làm.
+
+---
+
+## Ngày bảo vệ: demo đầy đủ với Qwen3 chạy trên máy
+
+Website vẫn ở trên Vercel/Render, chỉ phần AI chatbot chuyển sang máy của bạn (có Ollama + Qwen3):
+
+1. Cài một lần: `brew install cloudflared`
+2. Terminal 1: `./start-all.sh`
+3. Terminal 2: `./deploy/tunnel-ai.sh` → in ra một địa chỉ `https://....trycloudflare.com`
+4. Render > `itjob-backend` > **Environment** > sửa `AI_SERVICE_URL` thành địa chỉ đó > Save.
+5. Xong demo: Ctrl+C ở terminal 2, đổi `AI_SERVICE_URL` về `https://itjob-ai.onrender.com`.
+
+Lưu ý: tunnel miễn phí ngắt một yêu cầu sau 100 giây; câu trả lời quá dài của LLM có thể bị cắt.
+Địa chỉ `trycloudflare.com` đổi mỗi lần chạy, nên lần nào cũng phải dán lại.
 
 ---
 
 ## Lưu ý khi dùng gói miễn phí
 
-- **Render ngủ sau 15 phút không dùng.** Lần mở đầu tiên sau đó chờ khoảng 1 phút. Trước khi demo, mở web trước vài phút.
-- **Hugging Face Space ngủ sau 48 giờ không dùng.** Vào trang Space bấm **Restart** nếu cần.
-- **Gửi email:** Render free có thể chặn Gmail SMTP. Nếu đăng ký/quên mật khẩu không gửi được mail, chuyển sang Brevo hoặc Resend.
+- **Render ngủ sau 15 phút không dùng.** Lần mở đầu tiên sau đó chờ khoảng 1 phút mỗi service. Trước khi demo, mở web và 3 trang `/health` trước vài phút.
+- **Gửi email:** Render free có thể chặn Gmail SMTP. Nếu đăng ký / quên mật khẩu không gửi được mail, chuyển sang Brevo hoặc Resend.
+- **Lượt API Hugging Face miễn phí có giới hạn mỗi tháng.** Hết lượt thì tìm kiếm vẫn chạy, chỉ là theo từ khóa.
 - Đổi biến môi trường ở máy (`.env`) thì chạy lại bước 5; còn sửa code thì chỉ cần `git push`.
 
 ## Phần tạm chưa bật (cần trả phí)
 
-- **Phỏng vấn thử bằng Qwen3-8B fine-tune / Ollama:** cần GPU. Hiện tại `LLM_ENABLED=false`, phỏng vấn và chatbot dùng câu trả lời mẫu (template).
-- **Claude API cho phỏng vấn:** thêm `ANTHROPIC_API_KEY` vào Space khi muốn bật (tính tiền theo lượt dùng).
+- **LLM cho chatbot / phỏng vấn trên bản online** (Qwen3-8B cần GPU; hoặc Claude API: thêm `ANTHROPIC_API_KEY` vào `itjob-ai`, tính tiền theo lượt dùng).

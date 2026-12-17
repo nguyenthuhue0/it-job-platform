@@ -1,4 +1,4 @@
-# Render Blueprint: backend (Express + Socket.io) and the job-recommendation AI service.
+# Render Blueprint: backend (Express + Socket.io), the AI chatbot and the job-recommendation AI service.
 # Render redeploys each service automatically on every push to main.
 # Secrets are not stored here: paste the generated files from deploy/env/ into each
 # service's Environment page ("Add from .env"). See DEPLOY.md.
@@ -25,6 +25,19 @@ services:
     rootDir: ai_service_recommend
     buildCommand: pip install -r requirements-deploy.txt
     startCommand: gunicorn src.app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+
+  - type: web
+    name: itjob-ai
+    runtime: python
+    plan: free
+    rootDir: ai_service
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: gunicorn src.app:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300
     healthCheckPath: /health
     autoDeploy: true
     envVars:

@@ -5,16 +5,16 @@ Builds the environment settings for the deployed services from the local .env fi
       --frontend  https://<project>.vercel.app \
       --backend   https://itjob-backend.onrender.com \
       --recommend https://itjob-recommend.onrender.com \
-      --ai        https://<user>-<space>.hf.space \
-      [--push-hf <user>/<space>]
+      --ai        https://itjob-ai.onrender.com \
+      --hf-token  hf_xxx
 
-Writes deploy/env/backend.env, recommend.env and frontend.env (git-ignored, they hold secrets):
-paste each into its service's Environment page ("Add from .env" on Render, "Import .env" on Vercel).
-With --push-hf, also stores the AI service settings as secrets of that Hugging Face Space
-(needs a write token: `huggingface-cli login`, or HF_TOKEN in the environment).
+Writes deploy/env/backend.env, recommend.env, ai_service.env and frontend.env (git-ignored,
+they hold secrets): paste each into its service's Environment page ("Add from .env" on Render,
+paste into Environment Variables on Vercel).
+--hf-token is a free Hugging Face "Read" token: the deployed AI service gets its bge-m3
+embeddings from the Hugging Face Inference API instead of loading the 2GB model.
 """
 import argparse
-import os
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -55,7 +55,7 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("frontend", "backend", "recommend", "ai"):
         p.add_argument(f"--{name}", required=True)
-    p.add_argument("--push-hf", metavar="SPACE_ID")
+    p.add_argument("--hf-token", required=True, help='Hugging Face token, type "Read"')
     urls = p.parse_args()
     for name in ("frontend", "backend", "recommend", "ai"):
         setattr(urls, name, getattr(urls, name).rstrip("/"))
@@ -83,21 +83,15 @@ def main():
               VITE_API_URL=urls.backend, VITE_NODE_ENV="production")
     write("frontend.env", fe)
 
-    # AI service on Hugging Face: no Ollama there (LLM costs money, added later)
+    # AI chatbot on Render: no Ollama there (an LLM needs a paid GPU, added later),
+    # embeddings from the Hugging Face Inference API (same bge-m3 model as locally)
     ai = localize(load("ai_service/.env"), urls)
-    for k in ("API_PORT", "API_HOST", "EMBEDDING_MODEL", "OLLAMA_URL", "OLLAMA_MODEL", "LLM_KEEP_ALIVE"):
+    for k in ("API_PORT", "API_HOST", "OLLAMA_URL", "OLLAMA_MODEL", "LLM_KEEP_ALIVE"):
         ai.pop(k, None)
     ai.update(FLASK_ENV="production", FLASK_DEBUG="false", LLM_ENABLED="false",
-              BACKEND_URL=urls.backend)
+              BACKEND_URL=urls.backend, EMBEDDING_PROVIDER="hf_api", EMBEDDING_MODEL="BAAI/bge-m3",
+              HF_TOKEN=urls.hf_token, PYTHON_VERSION="3.12.7")
     write("ai_service.env", ai)
-
-    if urls.push_hf:
-        from huggingface_hub import HfApi
-        api = HfApi(token=os.getenv("HF_TOKEN"))
-        for k, v in ai.items():
-            if v:
-                api.add_space_secret(urls.push_hf, k, v)
-        print(f"Đã lưu {len(ai)} biến vào Space {urls.push_hf} (Settings > Variables and secrets).")
 
 
 if __name__ == "__main__":

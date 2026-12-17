@@ -12,13 +12,48 @@ from bson import ObjectId
 from pymongo import MongoClient, UpdateOne
 from pymongo.collection import Collection
 
-from sentence_transformers import SentenceTransformer
+import logging
 
-# Optional cross-encoder reranker (adds "wow" factor for judge). If unavailable, we fall back to embedding rerank.
-try:
-    from sentence_transformers import CrossEncoder  # type: ignore
-except Exception:  # pragma: no cover
-    CrossEncoder = None  # type: ignore
+import numpy as np
+import requests
+
+# sentence_transformers (and torch) are imported only when the local embedder or the
+# optional CrossEncoder reranker is used, so the service can run without them
+# when EMBEDDING_PROVIDER=hf_api (small cloud instances).
+
+logger = logging.getLogger(__name__)
+
+
+class RemoteEmbedder:
+    """Same model as the local embedder (default BAAI/bge-m3), computed by the
+    Hugging Face Inference API, so the vectors match the ones already stored in Atlas.
+    Exposes the subset of SentenceTransformer.encode used by this module."""
+
+    def __init__(self, model_name: str):
+        self.model_name = model_name
+        self.url = os.getenv(
+            "EMBEDDING_API_URL",
+            f"https://router.huggingface.co/hf-inference/models/{model_name}/pipeline/feature-extraction",
+        )
+        self.token = os.getenv("HF_TOKEN", "")
+        self.timeout = float(os.getenv("EMBEDDING_API_TIMEOUT", "30"))
+        self.batch = int(os.getenv("EMBEDDING_API_BATCH", "16"))
+
+    def encode(self, texts, normalize_embeddings: bool = True):
+        if isinstance(texts, str):
+            texts = [texts]
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        out = []
+        for i in range(0, len(texts), self.batch):
+            r = requests.post(self.url, headers=headers, json={"inputs": list(texts[i:i + self.batch])}, timeout=self.timeout)
+            r.raise_for_status()
+            out.extend(r.json())
+        embs = np.asarray(out, dtype=np.float32)
+        if embs.ndim == 3:  # token-level output: mean-pool
+            embs = embs.mean(axis=1)
+        if normalize_embeddings:
+            embs = embs / np.clip(np.linalg.norm(embs, axis=1, keepdims=True), 1e-12, None)
+        return embs
 
 from .facts_layer import (
     SkillNormalizer,
@@ -85,7 +120,9 @@ class RAGService:
         self.rerank_topk = int(os.getenv("RERANK_TOPK", "10"))
 
         self.embedding_model_name = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
-        self._embedder: Optional[SentenceTransformer] = None
+        # "local" loads the model with sentence_transformers; "hf_api" calls the Hugging Face Inference API
+        self.embedding_provider = os.getenv("EMBEDDING_PROVIDER", "local").strip().lower()
+        self._embedder: Any = None
 
         # Accept both env names to avoid mismatched configs between scripts and runtime
         skills_path = os.getenv("SKILLS_JSON_PATH") or os.getenv("SKILLS_CONFIG_PATH") or "./config/skills.json"
@@ -204,9 +241,13 @@ class RAGService:
     # ----------------------------
     # Embedder / scoring
     # ----------------------------
-    def _get_embedder(self) -> SentenceTransformer:
+    def _get_embedder(self):
         if self._embedder is None:
-            self._embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
+            if self.embedding_provider == "hf_api":
+                self._embedder = RemoteEmbedder(self.embedding_model_name)
+            else:
+                from sentence_transformers import SentenceTransformer
+                self._embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
         return self._embedder
 
     def _get_reranker(self):
@@ -215,8 +256,10 @@ class RAGService:
             return None
         if self._reranker is not None:
             return self._reranker
-        if CrossEncoder is None:
-            # sentence_transformers CrossEncoder not available in env
+        try:
+            from sentence_transformers import CrossEncoder  # type: ignore
+        except Exception:
+            # sentence_transformers not installed in this environment
             self._reranker = None
             return None
         try:
@@ -397,7 +440,12 @@ class RAGService:
         """
         Combine vector + text results with Reciprocal Rank Fusion (RRF).
         """
-        v = self.vector_search(query, doc_type, visibility, filters, limit=max(limit * 2, 20))
+        try:
+            v = self.vector_search(query, doc_type, visibility, filters, limit=max(limit * 2, 20))
+        except Exception as e:
+            # e.g. embedding API unreachable or out of credit: keep answering with keyword search only
+            logger.warning("vector search unavailable, using text search only: %s", e)
+            v = []
         k = self.text_search(query, doc_type, visibility, filters, limit=max(limit * 2, 20))
 
         # RRF
@@ -438,9 +486,13 @@ class RAGService:
         """
         if not texts:
             return []
-        qemb = self.embed(query)
-        # embed candidates in batch for speed
-        embs = self._get_embedder().encode(texts, normalize_embeddings=True)
+        try:
+            qemb = self.embed(query)
+            # embed candidates in batch for speed
+            embs = self._get_embedder().encode(texts, normalize_embeddings=True)
+        except Exception as e:
+            logger.warning("embedding rerank unavailable, keeping original order: %s", e)
+            return texts[: max(1, k)]
         scored = []
         for t, e in zip(texts, embs):
             scored.append((float(sum(a*b for a, b in zip(qemb, e.tolist()))), t))
@@ -974,10 +1026,10 @@ Output: JSON theo schema được cung cấp.
             return self.delete_job_chunks(jid)
         
         facts = self.extract_job_facts(j)
-        self.delete_job_chunks(jid) # clean old
         text = self.build_job_context_text(j, facts)
         chunks = chunk_words(text, 240, 50) or ["Job posting (empty)"]
         embs = self._get_embedder().encode(chunks, normalize_embeddings=True)
+        self.delete_job_chunks(jid) # clean old (after embedding succeeded)
         docs = []
         for idx, (t, e) in enumerate(zip(chunks, embs)):
             docs.append({
@@ -1079,10 +1131,10 @@ Output: JSON theo schema được cung cấp.
         cid = _to_oid(c.get("_id"))
         if not cid: return 0
         facts = self.extract_candidate_facts(c)
-        self.delete_candidate_chunks(cid) # clean old
         text = self.build_profile_context_text(c, facts)
         chunks = chunk_words(text, 220, 40) or ["Candidate profile (empty)"]
         embs = self._get_embedder().encode(chunks, normalize_embeddings=True)
+        self.delete_candidate_chunks(cid) # clean old (after embedding succeeded)
         docs = []
         for idx, (t, emb) in enumerate(zip(chunks, embs)):
             docs.append({
