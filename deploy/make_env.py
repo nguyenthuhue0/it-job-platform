@@ -6,13 +6,13 @@ Builds the environment settings for the deployed services from the local .env fi
       --backend   https://itjob-backend.onrender.com \
       --recommend https://itjob-recommend.onrender.com \
       --ai        https://itjob-ai.onrender.com \
-      --hf-token  hf_xxx
+      --cf-account <Cloudflare Account ID> --cf-token <Cloudflare API token>
 
 Writes deploy/env/backend.env, recommend.env, ai_service.env and frontend.env (git-ignored,
 they hold secrets): paste each into its service's Environment page ("Add from .env" on Render,
 paste into Environment Variables on Vercel).
---hf-token is a free Hugging Face "Read" token: the deployed AI service gets its bge-m3
-embeddings from the Hugging Face Inference API instead of loading the 2GB model.
+--cf-account / --cf-token: the deployed AI service gets its bge-m3 embeddings from
+Cloudflare Workers AI (free daily allowance) instead of loading the 2GB model.
 """
 import argparse
 from pathlib import Path
@@ -55,7 +55,8 @@ def main():
     p = argparse.ArgumentParser()
     for name in ("frontend", "backend", "recommend", "ai"):
         p.add_argument(f"--{name}", required=True)
-    p.add_argument("--hf-token", required=True, help='Hugging Face token, type "Read"')
+    p.add_argument("--cf-account", required=True, help="Cloudflare Account ID")
+    p.add_argument("--cf-token", required=True, help='Cloudflare API token with "Workers AI: Read"')
     urls = p.parse_args()
     for name in ("frontend", "backend", "recommend", "ai"):
         setattr(urls, name, getattr(urls, name).rstrip("/"))
@@ -84,13 +85,13 @@ def main():
     write("frontend.env", fe)
 
     # AI chatbot on Render: no Ollama there (an LLM needs a paid GPU, added later),
-    # embeddings from the Hugging Face Inference API (same bge-m3 model as locally)
+    # embeddings from Cloudflare Workers AI (same bge-m3 model as locally)
     ai = localize(load("ai_service/.env"), urls)
     for k in ("API_PORT", "API_HOST", "OLLAMA_URL", "OLLAMA_MODEL", "LLM_KEEP_ALIVE"):
         ai.pop(k, None)
     ai.update(FLASK_ENV="production", FLASK_DEBUG="false", LLM_ENABLED="false",
-              BACKEND_URL=urls.backend, EMBEDDING_PROVIDER="hf_api", EMBEDDING_MODEL="BAAI/bge-m3",
-              HF_TOKEN=urls.hf_token, PYTHON_VERSION="3.12.7")
+              BACKEND_URL=urls.backend, EMBEDDING_PROVIDER="cloudflare", EMBEDDING_MODEL="BAAI/bge-m3",
+              CF_ACCOUNT_ID=urls.cf_account, CF_API_TOKEN=urls.cf_token, PYTHON_VERSION="3.12.7")
     write("ai_service.env", ai)
 
 

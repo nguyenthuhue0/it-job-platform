@@ -19,35 +19,53 @@ import requests
 
 # sentence_transformers (and torch) are imported only when the local embedder or the
 # optional CrossEncoder reranker is used, so the service can run without them
-# when EMBEDDING_PROVIDER=hf_api (small cloud instances).
+# when EMBEDDING_PROVIDER is "cloudflare" or "hf_api" (small cloud instances).
 
 logger = logging.getLogger(__name__)
 
 
 class RemoteEmbedder:
-    """Same model as the local embedder (default BAAI/bge-m3), computed by the
-    Hugging Face Inference API, so the vectors match the ones already stored in Atlas.
-    Exposes the subset of SentenceTransformer.encode used by this module."""
+    """Same model as the local embedder (BAAI/bge-m3), computed by a hosted API, so the
+    vectors match the ones already stored in Atlas. Exposes the subset of
+    SentenceTransformer.encode used by this module.
 
-    def __init__(self, model_name: str):
-        self.model_name = model_name
-        self.url = os.getenv(
-            "EMBEDDING_API_URL",
-            f"https://router.huggingface.co/hf-inference/models/{model_name}/pipeline/feature-extraction",
-        )
-        self.token = os.getenv("HF_TOKEN", "")
+    provider "cloudflare": Cloudflare Workers AI (@cf/baai/bge-m3, free daily allowance),
+                           needs CF_ACCOUNT_ID and CF_API_TOKEN.
+    provider "hf_api":     Hugging Face Inference Providers (needs prepaid credit), needs HF_TOKEN.
+    """
+
+    def __init__(self, provider: str, model_name: str):
+        self.provider = provider
+        if provider == "cloudflare":
+            account = os.getenv("CF_ACCOUNT_ID", "")
+            model = os.getenv("CF_EMBEDDING_MODEL", "@cf/baai/bge-m3")
+            self.url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
+            self.token = os.getenv("CF_API_TOKEN", "")
+        else:
+            self.url = os.getenv(
+                "EMBEDDING_API_URL",
+                f"https://router.huggingface.co/hf-inference/models/{model_name}/pipeline/feature-extraction",
+            )
+            self.token = os.getenv("HF_TOKEN", "")
         self.timeout = float(os.getenv("EMBEDDING_API_TIMEOUT", "30"))
         self.batch = int(os.getenv("EMBEDDING_API_BATCH", "16"))
+
+    def _post(self, texts):
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        if self.provider == "cloudflare":
+            r = requests.post(self.url, headers=headers, json={"text": texts}, timeout=self.timeout)
+            r.raise_for_status()
+            return r.json()["result"]["data"]
+        r = requests.post(self.url, headers=headers, json={"inputs": texts}, timeout=self.timeout)
+        r.raise_for_status()
+        return r.json()
 
     def encode(self, texts, normalize_embeddings: bool = True):
         if isinstance(texts, str):
             texts = [texts]
-        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
         out = []
         for i in range(0, len(texts), self.batch):
-            r = requests.post(self.url, headers=headers, json={"inputs": list(texts[i:i + self.batch])}, timeout=self.timeout)
-            r.raise_for_status()
-            out.extend(r.json())
+            out.extend(self._post(list(texts[i:i + self.batch])))
         embs = np.asarray(out, dtype=np.float32)
         if embs.ndim == 3:  # token-level output: mean-pool
             embs = embs.mean(axis=1)
@@ -120,7 +138,7 @@ class RAGService:
         self.rerank_topk = int(os.getenv("RERANK_TOPK", "10"))
 
         self.embedding_model_name = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
-        # "local" loads the model with sentence_transformers; "hf_api" calls the Hugging Face Inference API
+        # "local" loads the model with sentence_transformers; "cloudflare" / "hf_api" call a hosted API
         self.embedding_provider = os.getenv("EMBEDDING_PROVIDER", "local").strip().lower()
         self._embedder: Any = None
 
@@ -243,8 +261,8 @@ class RAGService:
     # ----------------------------
     def _get_embedder(self):
         if self._embedder is None:
-            if self.embedding_provider == "hf_api":
-                self._embedder = RemoteEmbedder(self.embedding_model_name)
+            if self.embedding_provider in ("cloudflare", "hf_api"):
+                self._embedder = RemoteEmbedder(self.embedding_provider, self.embedding_model_name)
             else:
                 from sentence_transformers import SentenceTransformer
                 self._embedder = SentenceTransformer(self.embedding_model_name, device="cpu")
@@ -775,6 +793,16 @@ class RAGService:
             query_parts.append(query_hint)
         if skills:
             query_parts.append(" ".join(skills))
+        elif not query_hint:
+            # No skills yet: search by the role written in the bio (e.g. "Mobile developer ...")
+            try:
+                oid = _to_oid(candidate_id)
+                doc = self.db["candidates"].find_one({"$or": [{"_id": oid}, {"user_id": oid}]}, {"bio": 1}) if oid else None
+                bio = clean_text((doc or {}).get("bio"))
+                if bio:
+                    query_parts.append(bio[:160])
+            except Exception as exc:
+                logger.debug("bio lookup failed: %s", exc)
         if city:
             query_parts.append(f"ở {city}")
         q = " ".join([clean_text(x) for x in query_parts if clean_text(x)])
@@ -784,6 +812,7 @@ class RAGService:
         
         # Calculate fit score for each suggestion and sort by fit
         scored_suggestions = []
+        all_scored = []
         for job in raw_suggestions:
             job_id = str(job.get("_id") or job.get("job_id"))
             job_meta = self.get_job_meta(job_id)
@@ -791,10 +820,16 @@ class RAGService:
                 fit = self.compute_fit(job_meta, cand, audience="candidate")
                 fit_score = fit.get("score", 0.0)
                 job["_fit_score"] = fit_score
+                all_scored.append(job)
                 # Only include jobs with reasonable fit (>= 15%)
                 if fit_score >= 15.0:
                     scored_suggestions.append(job)
         
+        # A sparse profile (no skills) scores low everywhere: then keep the closest jobs
+        # by search instead of returning nothing.
+        if not scored_suggestions:
+            scored_suggestions = all_scored or raw_suggestions
+
         # Sort by fit score (highest first) and return top results
         scored_suggestions.sort(key=lambda x: x.get("_fit_score", 0.0), reverse=True)
         return scored_suggestions[:limit]
