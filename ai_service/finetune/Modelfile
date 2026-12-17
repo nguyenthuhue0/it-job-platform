@@ -1,0 +1,23 @@
+# Ollama model for the AI mock interview: Qwen3-8B fine-tuned on Claude's interviewer examples.
+#   ollama create interview-qwen3 -f Modelfile
+# Then in ai_service/.env:  INTERVIEW_OLLAMA_MODEL=interview-qwen3
+FROM ./interview-qwen3-8b.Q4_K_M.gguf
+
+# Qwen3 chat format, "no thinking" mode (the same format the model was trained on).
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+<think>
+
+</think>
+
+{{ .Response }}<|im_end|>
+"""
+
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192

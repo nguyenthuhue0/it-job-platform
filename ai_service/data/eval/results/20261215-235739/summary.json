@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "models": [
+      "claude"
+    ],
+    "rag": "on",
+    "temperature": 0.3,
+    "num_ctx": 8192,
+    "no_think": false,
+    "repeat": 1,
+    "bank_approved": 141
+  },
+  "summary": {
+    "claude | RAG on": {
+      "grading": {
+        "llm_ok": 1.0,
+        "in_range": 0.9,
+        "han": 0.0,
+        "latency_s": 7.496175893147787,
+        "depth_ok": 1.0,
+        "pair_order": 1.0,
+        "score_mae_to_range": 0.03666666666666665,
+        "n": 30
+      }
+    }
+  }
+}

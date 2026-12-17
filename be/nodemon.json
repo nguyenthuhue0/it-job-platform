@@ -1,0 +1,8 @@
+{
+  "watch": ["src", ".env"],
+  "ext": "js,json",
+  "ignore": ["public/uploads/**", "logs/**", "data/**", "test/**", "node_modules/**"],
+  "legacyWatch": true,
+  "pollingInterval": 1000,
+  "delay": 1500
+}

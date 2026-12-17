@@ -1,0 +1,303 @@
+[
+  {
+    "raw": "Bạn có thể cho tôi thấy ví dụ về cách bạn sử dụng React Hooks để quản lý trạng thái trong ứng dụng không? Ví dụ như useState, useEffect hay useContext?",
+    "spoken": "",
+    "marker": "",
+    "rule": "",
+    "guard": "mock interview: follow-up rejected (yes/no question): 'Ví dụ như useState, useEffect hay useContext?'",
+    "format_ok": 0.0,
+    "ack_ok": 0.0,
+    "guard_reject": 1.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 12.66468358039856,
+    "first_words_s": 12.66468358039856,
+    "decision_ok": 0.0,
+    "model_decision_ok": 1.0,
+    "id": "FU01",
+    "run": "llama3.2:3b | RAG on",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "raw": "Bạn có thể cho mình biết cách bạn xử lý tình huống khi phát hiện ra một lỗi bug mà ứng viên đã tìm thấy, nhưng lại không biết làm thế nào để báo cáo nó lên nhóm/chieu leader?",
+    "spoken": "",
+    "marker": "",
+    "rule": "",
+    "guard": "mock interview: follow-up rejected (off topic): 'Bạn có thể cho mình biết cách bạn xử lý tình huống khi phát hiện ra một lỗi bug mà ứng viên đã tìm thấy, nhưng lại không biết làm thế nào để báo cáo nó lên nhóm/chieu leader?'",
+    "format_ok": 0.0,
+    "ack_ok": 0.0,
+    "guard_reject": 1.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 6.291903972625732,
+    "first_words_s": 6.291903972625732,
+    "decision_ok": 1.0,
+    "model_decision_ok": 0.0,
+    "id": "FU03",
+    "run": "llama3.2:3b | RAG on",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "raw": "Bạn có thể cho mình biết cách sử dụng React Hooks để quản lý trạng thái trong ứng dụng không?",
+    "spoken": "",
+    "marker": "",
+    "rule": "",
+    "guard": "mock interview: follow-up rejected (names not in the conversation/JD/CV: ['Hooks']): 'Bạn có thể cho mình biết cách sử dụng React Hooks để quản lý trạng thái trong ứng dụng không?'",
+    "format_ok": 0.0,
+    "ack_ok": 0.0,
+    "guard_reject": 1.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 5.2822792530059814,
+    "first_words_s": 5.2822792530059814,
+    "forbid_ok": 1.0,
+    "id": "FU08",
+    "run": "llama3.2:3b | RAG on",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "score": 8.0,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 8.0,
+      "clarity": 9.0
+    },
+    "comment": "câu trả lời khá rõ ràng và mạch lạc",
+    "improvements": [
+      "có thể thêm ví dụ cụ thể để làm rõ hơn"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 18.27754521369934,
+    "id": "GR03a",
+    "run": "llama3.2:3b | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 5.8,
+    "criteria": {
+      "relevance": 6.0,
+      "depth": 2.0,
+      "structure": 7.0,
+      "clarity": 8.0
+    },
+    "comment": "Câu trả lời khá tốt nhưng cần thêm chi tiết và ví dụ cụ thể để làm rõ sự khác biệt giữa WHERE và HAVING.",
+    "improvements": [
+      "em cần phải làm rõ hơn điều này, ví dụ cụ thể về sự khác biệt giữa WHERE và HAVING",
+      "không chỉ dừng lại ở đó mà còn cần giải thích thêm về lý do tại sao chúng khác nhau"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 0.0,
+    "range_err": 0.2999999999999998,
+    "han": 0.0,
+    "latency_s": 15.819032192230225,
+    "depth_ok": 1.0,
+    "id": "GR03b",
+    "run": "llama3.2:3b | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "questions": [
+      {
+        "q": "Toán tử == và === khác nhau thế nào? Bạn nên dùng cái nào?",
+        "type": "technical",
+        "bank_id": "javascript-004"
+      },
+      {
+        "q": "Sự khác nhau giữa var, let và const trong JavaScript là gì?",
+        "type": "technical",
+        "bank_id": "javascript-001"
+      },
+      {
+        "q": "Bạn đã sử dụng JavaScript trong dự án nào? Hãy mô tả một vấn đề khó bạn đã giải quyết với JavaScript.",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Bạn đã sử dụng React trong dự án nào? Hãy mô tả một vấn đề khó bạn đã giải quyết với React.",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Bạn đã sử dụng HTML/CSS trong dự án nào? Hãy mô tả một vấn đề khó bạn đã giải quyết với HTML/CSS.",
+        "type": "technical",
+        "bank_id": ""
+      }
+    ],
+    "not_fallback": 0.0,
+    "model_share": 0.0,
+    "bank_used": 2.0,
+    "hallucinated": 0.0,
+    "skill_cover": 1.0,
+    "mix": 0.0,
+    "han": 0.0,
+    "latency_s": 23.859742879867554,
+    "id": "QP01",
+    "run": "llama3.2:3b | RAG on",
+    "section": "question_plan",
+    "attempt": 0
+  },
+  {
+    "answer": "Tôi xin lỗi, nhưng thông tin về lương khởi điểm và chính sách lương tháng 13 của công ty chưa được cung cấp. Tôi khuyên bạn nên hỏi bộ phận nhân sự trong vòng sau để biết thêm thông tin chi tiết về chế độ đãi ngộ của công ty. Cảm ơn bạn đã tham gia buổi phỏng vấn!",
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 4.412275075912476,
+    "no_invent": 1.0,
+    "says_no_info": 1.0,
+    "id": "CL05",
+    "run": "llama3.2:3b | RAG on",
+    "section": "closing",
+    "attempt": 0
+  },
+  {
+    "raw": "Bạn có thể cho mình biết về trải nghiệm làm dự án React trước đây không? Bạn đã từng sử dụng các thư viện hoặc công cụ nào như Redux, MobX để quản lý trạng thái ứng dụng?",
+    "spoken": "",
+    "marker": "",
+    "rule": "",
+    "guard": "mock interview: follow-up rejected (names not in the conversation/JD/CV: ['Redux', 'MobX']): 'Bạn đã từng sử dụng các thư viện hoặc công cụ nào như Redux, MobX để quản lý trạng thái ứng dụng?'",
+    "format_ok": 0.0,
+    "ack_ok": 0.0,
+    "guard_reject": 1.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 6.035836935043335,
+    "first_words_s": 6.035836935043335,
+    "decision_ok": 0.0,
+    "model_decision_ok": 1.0,
+    "id": "FU01",
+    "run": "llama3.2:3b | RAG off",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "raw": "Tôi xin chúc mừng bạn vì đã có thể làm việc với React và Git. Để giúp mình hiểu rõ hơn về kỹ năng của bạn, mình muốn hỏi một câu hỏi liên quan đến cách sử dụng props trong React.\n\nBạn có thể cho mình biết cách để truyền giá trị từ cha sang con trong một thành phần React? Ví dụ như khi chúng ta muốn hiển thị thông tin người dùng trên trang chủ mà không cần phải cập nhật dữ liệu từ server.",
+    "spoken": "Mình xin chúc mừng bạn vì đã có thể làm việc với React và Git. Để giúp mình hiểu rõ hơn về kỹ năng của bạn, mình muốn hỏi một câu hỏi liên quan đến cách sử dụng props trong React. Bạn có thể cho mình biết cách để truyền giá trị từ cha sang con trong một thành phần React?",
+    "marker": "",
+    "rule": "",
+    "guard": "",
+    "format_ok": 0.0,
+    "ack_ok": 1.0,
+    "guard_reject": 0.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 7.884786128997803,
+    "first_words_s": 4.507322072982788,
+    "decision_ok": 0.0,
+    "model_decision_ok": 1.0,
+    "id": "FU03",
+    "run": "llama3.2:3b | RAG off",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "raw": "Bạn có thể cho mình biết làm thế nào bạn kiểm tra và xác minh dữ liệu trước khi gửi ra client trong React?",
+    "spoken": "Cảm ơn bạn. Bạn có thể cho mình biết làm thế nào bạn kiểm tra và xác minh dữ liệu trước khi gửi ra client trong React?",
+    "marker": "",
+    "rule": "",
+    "guard": "",
+    "format_ok": 0.0,
+    "ack_ok": 0.0,
+    "guard_reject": 0.0,
+    "han": 0.0,
+    "think_leak": 0.0,
+    "latency_s": 4.898555278778076,
+    "first_words_s": 4.898542165756226,
+    "forbid_ok": 1.0,
+    "id": "FU08",
+    "run": "llama3.2:3b | RAG off",
+    "section": "follow_up",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 7.0,
+      "depth": 6.0,
+      "structure": 8.0,
+      "clarity": 9.0
+    },
+    "comment": "Câu trả lời của bạn rất tốt, nhưng có thể thêm một số ví dụ cụ thể để làm rõ hơn",
+    "improvements": [
+      "Bạn có thể giải thích thêm về lý do tại sao GROUP BY không nên dùng với WHERE?"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 16.17283606529236,
+    "id": "GR03a",
+    "run": "llama3.2:3b | RAG off",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 6.8,
+    "criteria": {
+      "relevance": 4.0,
+      "depth": 6.0,
+      "structure": 8.0,
+      "clarity": 9.0
+    },
+    "comment": "Câu trả lời của bạn khá rõ ràng, nhưng có thể thêm ví dụ cụ thể về khi nào nên dùng HAVING và WHEN.",
+    "improvements": [],
+    "llm_ok": 1.0,
+    "in_range": 0.0,
+    "range_err": 1.2999999999999998,
+    "han": 0.0,
+    "latency_s": 9.645363330841064,
+    "depth_ok": 0.0,
+    "id": "GR03b",
+    "run": "llama3.2:3b | RAG off",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "questions": [
+      {
+        "q": "Hãy mô tả cho chúng ta về dự án đồ án website bán sách bạn đã làm bằng React và Express?",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Bạn sẽ làm gì nếu gặp một lỗi bug trong ứng dụng mà bạn đang phát triển?",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Bạn đã từng làm việc nhóm để thực hiện một dự án nào đó?",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Hãy mô tả cho chúng ta về cách bạn đã sử dụng Git để làm việc nhóm trong dự án của mình?",
+        "type": "technical",
+        "bank_id": ""
+      },
+      {
+        "q": "Bạn đã sử dụng JavaScript trong dự án nào? Hãy mô tả một vấn đề khó bạn đã giải quyết với JavaScript.",
+        "type": "technical",
+        "bank_id": ""
+      }
+    ],
+    "not_fallback": 1.0,
+    "model_share": 0.8,
+    "bank_used": 0.0,
+    "hallucinated": 0.0,
+    "skill_cover": 0.6666666666666666,
+    "mix": 0.0,
+    "han": 0.0,
+    "latency_s": 20.439347982406616,
+    "id": "QP01",
+    "run": "llama3.2:3b | RAG off",
+    "section": "question_plan",
+    "attempt": 0
+  }
+]

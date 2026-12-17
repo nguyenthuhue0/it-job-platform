@@ -1,0 +1,252 @@
+{
+  "plans": [
+    {
+      "_id": "6b040b800068ccc06a9b2596",
+      "name": "Trial",
+      "description": "Free trial for new companies to test our platform",
+      "price": 0,
+      "duration_days": 14,
+      "plan_type": "basic",
+      "features": {
+        "job_posts_limit": 1,
+        "featured_jobs": 0,
+        "candidate_search": false,
+        "advanced_analytics": false,
+        "priority_support": false,
+        "cv_downloads": 10
+      },
+      "is_active": true,
+      "sort_order": 0,
+      "is_popular": false,
+      "color": "#ffc107",
+      "__v": 0,
+      "created_at": "2026-11-23T09:46:40.909Z",
+      "updated_at": "2026-11-23T09:46:40.909Z"
+    },
+    {
+      "_id": "6b040b800068ccc06a9b2594",
+      "name": "Premium",
+      "description": "Ideal for growing companies with regular hiring needs",
+      "price": 500000,
+      "duration_days": 30,
+      "plan_type": "premium",
+      "features": {
+        "job_posts_limit": 15,
+        "featured_jobs": 3,
+        "candidate_search": true,
+        "advanced_analytics": true,
+        "priority_support": true,
+        "cv_downloads": 200
+      },
+      "is_active": true,
+      "sort_order": 2,
+      "is_popular": true,
+      "color": "#007bff",
+      "__v": 0,
+      "created_at": "2026-11-23T09:46:40.908Z",
+      "updated_at": "2026-11-23T09:46:40.908Z"
+    },
+    {
+      "_id": "6b040b800068ccc06a9b2595",
+      "name": "Enterprise",
+      "description": "For large organizations with extensive hiring requirements",
+      "price": 1500000,
+      "duration_days": 30,
+      "plan_type": "enterprise",
+      "features": {
+        "job_posts_limit": 999,
+        "featured_jobs": 999,
+        "candidate_search": true,
+        "advanced_analytics": true,
+        "priority_support": true,
+        "cv_downloads": 999
+      },
+      "is_active": true,
+      "sort_order": 3,
+      "is_popular": false,
+      "color": "#28a745",
+      "__v": 0,
+      "created_at": "2026-11-23T09:46:40.908Z",
+      "updated_at": "2026-11-23T09:46:40.908Z"
+    },
+    {
+      "_id": "6b040b800068ccc06a9b2593",
+      "name": "Basic",
+      "description": "Perfect for small companies and startups",
+      "price": 0,
+      "duration_days": 30,
+      "plan_type": "basic",
+      "features": {
+        "job_posts_limit": 3,
+        "featured_jobs": 0,
+        "candidate_search": true,
+        "advanced_analytics": false,
+        "priority_support": false,
+        "cv_downloads": 50
+      },
+      "is_active": true,
+      "sort_order": 1,
+      "is_popular": false,
+      "color": "#6c757d",
+      "__v": 0,
+      "created_at": "2026-11-23T09:46:40.908Z",
+      "updated_at": "2026-11-23T09:46:40.908Z"
+    },
+    {
+      "_id": "6b040b800068ccc06a9b2597",
+      "name": "Startup Special",
+      "description": "Special discounted plan for verified startups",
+      "price": 250000,
+      "duration_days": 30,
+      "plan_type": "premium",
+      "features": {
+        "job_posts_limit": 8,
+        "featured_jobs": 1,
+        "candidate_search": true,
+        "advanced_analytics": true,
+        "priority_support": true,
+        "cv_downloads": 100
+      },
+      "is_active": true,
+      "sort_order": 4,
+      "is_popular": false,
+      "color": "#17a2b8",
+      "__v": 0,
+      "created_at": "2026-11-23T09:46:40.909Z",
+      "updated_at": "2026-11-23T09:46:40.909Z"
+    }
+  ],
+  "subs": [
+    {
+      "_id": "6b06e1c019a554aff03e051c",
+      "recruiter_id": "6b040b810068ccc06a9b25a1",
+      "service_plan_id": "6b040b800068ccc06a9b2593",
+      "start_date": "2026-11-25T13:25:20.618Z",
+      "end_date": "2026-12-25T13:25:20.618Z",
+      "subscription_status": "active",
+      "payment_status": "paid",
+      "price": 0,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T13:25:20.630Z",
+      "updated_at": "2026-11-25T13:25:20.630Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b06f9e08f73941e5acfd110",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2593",
+      "start_date": "2026-11-25T15:08:16.530Z",
+      "end_date": "2026-12-25T15:08:16.530Z",
+      "subscription_status": "cancelled",
+      "payment_status": "paid",
+      "price": 0,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:08:16.531Z",
+      "updated_at": "2026-11-25T15:09:49.436Z",
+      "__v": 0
+    },
+    {
+      "_id": "6b06fa068f73941e5acfd153",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2594",
+      "start_date": "2026-11-25T15:08:54.208Z",
+      "end_date": "2026-12-25T15:08:54.208Z",
+      "subscription_status": "cancelled",
+      "payment_status": "failed",
+      "price": 500000,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:08:54.209Z",
+      "updated_at": "2026-11-25T15:08:54.860Z",
+      "__v": 0,
+      "payment_id": "6b06fa068f73941e5acfd155"
+    },
+    {
+      "_id": "6b06fa128f73941e5acfd162",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2594",
+      "start_date": "2026-11-25T15:09:49.436Z",
+      "end_date": "2026-12-25T15:09:49.436Z",
+      "subscription_status": "cancelled",
+      "payment_status": "paid",
+      "price": 500000,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:09:06.556Z",
+      "updated_at": "2026-11-25T15:30:03.278Z",
+      "__v": 0,
+      "payment_id": "6b06fa128f73941e5acfd164"
+    },
+    {
+      "_id": "6b06fed137e4563ce0186845",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2595",
+      "start_date": "2026-11-25T15:30:03.277Z",
+      "end_date": "2026-12-25T15:30:03.277Z",
+      "subscription_status": "cancelled",
+      "payment_status": "paid",
+      "price": 1500000,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:29:21.917Z",
+      "updated_at": "2026-11-25T15:37:52.461Z",
+      "__v": 0,
+      "payment_id": "6b06fed237e4563ce0186847"
+    },
+    {
+      "_id": "6b0700a90ce6dafd4429384b",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2594",
+      "start_date": "2026-11-25T15:37:13.277Z",
+      "end_date": "2026-12-25T15:37:13.277Z",
+      "subscription_status": "cancelled",
+      "payment_status": "failed",
+      "price": 500000,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:37:13.279Z",
+      "updated_at": "2026-11-25T15:37:14.173Z",
+      "__v": 0,
+      "payment_id": "6b0700a90ce6dafd4429384d"
+    },
+    {
+      "_id": "6b0700af0ce6dafd4429385a",
+      "recruiter_id": "6b040b810068ccc06a9b259f",
+      "service_plan_id": "6b040b800068ccc06a9b2594",
+      "start_date": "2026-11-25T15:37:52.460Z",
+      "end_date": "2026-12-25T15:37:52.460Z",
+      "subscription_status": "active",
+      "payment_status": "paid",
+      "price": 500000,
+      "features_used": {
+        "job_posts_used": 0,
+        "featured_jobs_used": 0,
+        "cv_downloads_used": 0
+      },
+      "created_at": "2026-11-25T15:37:19.079Z",
+      "updated_at": "2026-11-25T15:37:52.562Z",
+      "__v": 0,
+      "payment_id": "6b0700af0ce6dafd4429385c"
+    }
+  ]
+}

@@ -1,0 +1,3544 @@
+[
+  {
+    "id": "javascript-001",
+    "skill": "JavaScript",
+    "levels": [
+      "intern",
+      "entry",
+      "junior"
+    ],
+    "question": "Sự khác nhau giữa var, let và const trong JavaScript là gì?",
+    "reference_answer": "var có phạm vi theo hàm (function scope), được hoisting và khởi tạo giá trị undefined nên dùng trước khi khai báo không báo lỗi. let và const có phạm vi theo khối (block scope), cũng được hoisting nhưng nằm trong vùng chết tạm thời (temporal dead zone) nên dùng trước khi khai báo sẽ báo lỗi. const không cho gán lại biến nhưng nếu giá trị là object hoặc mảng thì nội dung bên trong vẫn thay đổi được. Thực tế nên mặc định dùng const, dùng let khi cần gán lại và tránh var.",
+    "key_points": [
+      "phạm vi: var theo hàm, let/const theo khối",
+      "hoisting và temporal dead zone",
+      "const không gán lại nhưng object bên trong vẫn sửa được",
+      "nên ưu tiên const, hạn chế var"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-10T16:14:38+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-002",
+    "skill": "JavaScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Trong JavaScript, Closure là gì và bạn đã dùng nó vào việc gì?",
+    "reference_answer": "Closure là khi một hàm ghi nhớ và vẫn truy cập được các biến ở phạm vi (lexical scope) nơi nó được tạo ra, dù hàm đó được gọi ở nơi khác sau khi hàm bên ngoài đã chạy xong. Ứng dụng thường gặp là tạo biến private (ví dụ bộ đếm, module), hàm factory, callback giữ lại trạng thái, debounce/throttle. Cần chú ý lỗi kinh điển khi dùng var trong vòng lặp với setTimeout (mọi callback dùng chung một biến) và nguy cơ rò rỉ bộ nhớ nếu giữ tham chiếu lâu.",
+    "key_points": [
+      "hàm nhớ lexical scope nơi được tạo",
+      "dùng để tạo biến private / factory / callback giữ trạng thái",
+      "ví dụ cụ thể từ dự án của ứng viên",
+      "lỗi vòng lặp với var và setTimeout, rò rỉ bộ nhớ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-10T16:30:19+00:00",
+      "edited": [
+        "question",
+        "question"
+      ]
+    }
+  },
+  {
+    "id": "javascript-003",
+    "skill": "JavaScript",
+    "levels": [
+      "junior",
+      "mid",
+      "senior"
+    ],
+    "question": "Event loop trong JavaScript hoạt động như thế nào? Thứ tự chạy của setTimeout và Promise.then ra sao?",
+    "reference_answer": "JavaScript chạy đơn luồng với một call stack. Các tác vụ bất đồng bộ do môi trường (trình duyệt, Node.js) xử lý, khi xong thì callback được đưa vào hàng đợi. Event loop liên tục kiểm tra: khi call stack trống thì chạy hết microtask queue (Promise.then, queueMicrotask) trước, rồi mới lấy một macrotask (setTimeout, sự kiện, I/O). Ví dụ log 1, setTimeout log 2, Promise.then log 3, log 4 sẽ in 1, 4, 3, 2 vì microtask chạy trước macrotask.",
+    "key_points": [
+      "đơn luồng, call stack và hàng đợi callback",
+      "microtask (Promise) ưu tiên hơn macrotask (setTimeout)",
+      "ví dụ thứ tự in ra 1, 4, 3, 2",
+      "hệ quả: tác vụ nặng chặn event loop làm giao diện đứng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-11T20:50:24+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-004",
+    "skill": "JavaScript",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Toán tử == và === khác nhau thế nào? Bạn nên dùng cái nào?",
+    "reference_answer": "== so sánh lỏng: nếu hai giá trị khác kiểu thì JavaScript tự ép kiểu rồi mới so sánh, nên có kết quả khó đoán như 0 == '0' là true, null == undefined là true. === so sánh chặt: phải cùng kiểu và cùng giá trị, không ép kiểu. Nên mặc định dùng === để tránh lỗi ngầm. Cũng cần biết NaN không bằng chính nó nên kiểm tra bằng Number.isNaN hoặc Object.is.",
+    "key_points": [
+      "== có ép kiểu, === không ép kiểu",
+      "ví dụ kết quả bất ngờ của ==",
+      "nên dùng ===",
+      "trường hợp đặc biệt NaN"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-11T20:52:58+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-005",
+    "skill": "JavaScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Từ khóa this trong JavaScript được xác định như thế nào? Arrow function khác gì hàm thường?",
+    "reference_answer": "Giá trị của this phụ thuộc vào cách hàm được gọi chứ không phải nơi khai báo: gọi như phương thức obj.fn() thì this là obj, gọi hàm thường thì this là undefined ở strict mode (hoặc đối tượng global), gọi với new thì this là đối tượng mới, và có thể chỉ định rõ bằng call, apply, bind. Arrow function không có this riêng mà lấy this của phạm vi bao quanh lúc khai báo, và không thể đổi bằng call/bind. Lỗi thường gặp là truyền phương thức làm callback khiến mất this.",
+    "key_points": [
+      "this phụ thuộc cách gọi hàm",
+      "call/apply/bind chỉ định this",
+      "arrow function dùng this của phạm vi bao quanh",
+      "lỗi mất this khi truyền phương thức làm callback"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-11T21:05:59+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-006",
+    "skill": "JavaScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Promise và async/await khác nhau thế nào? Bạn xử lý lỗi và chạy nhiều tác vụ song song ra sao?",
+    "reference_answer": "Promise là đối tượng đại diện cho kết quả bất đồng bộ với ba trạng thái pending, fulfilled, rejected. async/await là cú pháp bên trên Promise giúp viết code tuần tự dễ đọc hơn; hàm async luôn trả về Promise. Lỗi được bắt bằng .catch hoặc try/catch quanh await. Để chạy song song dùng Promise.all (bị reject nếu một cái lỗi), Promise.allSettled (chờ tất cả, biết cái nào lỗi); nếu await lần lượt từng tác vụ độc lập thì sẽ chạy tuần tự và chậm.",
+    "key_points": [
+      "Promise có 3 trạng thái, async/await là cú pháp trên Promise",
+      "xử lý lỗi bằng catch hoặc try/catch",
+      "Promise.all và Promise.allSettled khác nhau",
+      "await tuần tự các tác vụ độc lập làm chậm"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-11T21:00:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-007",
+    "skill": "JavaScript",
+    "levels": [
+      "intern",
+      "entry",
+      "junior"
+    ],
+    "question": "Các hàm map, filter và forEach của mảng trong JavaScript khác nhau thế nào?",
+    "reference_answer": "forEach duyệt qua từng phần tử để làm một việc nào đó (in ra, gọi hàm) và không trả về mảng mới. map duyệt từng phần tử, biến đổi và trả về một mảng mới có cùng số phần tử, ví dụ nhân đôi mọi số. filter giữ lại các phần tử thoả điều kiện và trả về một mảng mới có thể ngắn hơn. map và filter không làm thay đổi mảng gốc nên dễ nối với nhau, ví dụ arr.filter(...).map(...). Khi cần gộp mảng thành một giá trị duy nhất như tổng thì dùng reduce.",
+    "key_points": [
+      "forEach: duyệt để làm việc, không trả về mảng mới",
+      "map: biến đổi từng phần tử, trả về mảng mới cùng độ dài",
+      "filter: giữ phần tử thoả điều kiện, mảng mới có thể ngắn hơn",
+      "không thay đổi mảng gốc, có thể nối chuỗi; reduce để gộp thành một giá trị"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-11T21:07:22+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "javascript-008",
+    "skill": "JavaScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Debounce và throttle khác nhau thế nào? Bạn dùng chúng trong tình huống nào?",
+    "reference_answer": "Debounce trì hoãn việc chạy hàm cho tới khi người dùng ngừng kích hoạt sự kiện sau một khoảng thời gian, phù hợp ô tìm kiếm gợi ý (chỉ gọi API khi người dùng ngừng gõ). Throttle giới hạn hàm chạy tối đa một lần trong mỗi khoảng thời gian, phù hợp sự kiện scroll, resize. Cả hai đều dựa trên closure và setTimeout, giúp giảm số lần gọi tốn kém như gọi API hoặc tính toán lại giao diện.",
+    "key_points": [
+      "debounce chờ ngừng kích hoạt rồi mới chạy",
+      "throttle giới hạn tần suất tối đa",
+      "ví dụ: ô tìm kiếm và scroll",
+      "cài đặt bằng closure và setTimeout"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:13:08+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-001",
+    "skill": "React",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Virtual DOM là gì và vì sao thuộc tính key quan trọng khi render danh sách?",
+    "reference_answer": "Virtual DOM là cây đối tượng JavaScript mô tả giao diện. Khi state thay đổi, React tạo cây mới, so sánh với cây cũ (reconciliation) rồi chỉ cập nhật phần DOM thật khác biệt. Khi render danh sách, key giúp React nhận biết phần tử nào thêm, xoá hay đổi chỗ. Key cần ổn định và duy nhất trong cùng danh sách (thường là id); dùng index làm key khi danh sách có thể sắp xếp lại hoặc chèn xoá sẽ gây lỗi hiển thị và mất state của component con.",
+    "key_points": [
+      "virtual DOM và so sánh khác biệt (reconciliation)",
+      "key giúp React nhận diện phần tử",
+      "key ổn định, duy nhất, thường là id",
+      "tránh dùng index khi danh sách thay đổi thứ tự"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:19:53+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-002",
+    "skill": "React",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Props và state khác nhau thế nào trong React?",
+    "reference_answer": "Props là dữ liệu cha truyền xuống con, con chỉ đọc và không được sửa trực tiếp. State là dữ liệu nội bộ của component, thay đổi qua hàm setState (hoặc setter của useState) và khi đổi sẽ kích hoạt render lại. Dữ liệu trong React chảy một chiều từ trên xuống; muốn con thay đổi dữ liệu của cha thì cha truyền xuống một hàm callback qua props.",
+    "key_points": [
+      "props: truyền từ cha xuống, chỉ đọc",
+      "state: dữ liệu nội bộ, thay đổi gây render lại",
+      "luồng dữ liệu một chiều",
+      "con báo ngược lên cha bằng callback"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:20:18+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-003",
+    "skill": "React",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "useEffect hoạt động như thế nào? Mảng dependency và hàm cleanup dùng để làm gì?",
+    "reference_answer": "useEffect chạy sau khi React đã render và cập nhật giao diện, dùng cho tác vụ phụ như gọi API, đăng ký sự kiện, timer. Mảng dependency quyết định khi nào effect chạy lại: mảng rỗng chỉ chạy khi mount, có biến thì chạy lại khi biến đó thay đổi, không truyền thì chạy sau mỗi lần render. Hàm cleanup trả về từ effect chạy trước lần effect kế tiếp và khi unmount, dùng để huỷ đăng ký, xoá timer, huỷ request. Lỗi hay gặp: thiếu dependency dẫn đến dữ liệu cũ, đưa object hoặc hàm tạo mới mỗi render vào dependency gây chạy lặp, setState trong effect không kiểm soát gây vòng lặp vô hạn.",
+    "key_points": [
+      "chạy sau render, dùng cho tác vụ phụ",
+      "dependency: [], có biến, không truyền",
+      "cleanup khi unmount hoặc trước effect kế",
+      "các lỗi: thiếu dependency, vòng lặp vô hạn, race condition khi fetch"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:23:00+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-004",
+    "skill": "React",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Component trong React là gì? Function component và class component khác nhau thế nào?",
+    "reference_answer": "Component là một phần giao diện có thể tái sử dụng, nhận dữ liệu đầu vào qua props và trả về JSX mô tả giao diện. Function component là một hàm thông thường nhận props và trả về JSX; từ khi có Hooks nó có thể dùng state và các tính năng vòng đời nên hiện nay là cách viết phổ biến. Class component dùng cú pháp class, có phương thức render và các phương thức vòng đời như componentDidMount; vẫn còn trong code cũ nhưng ít được dùng cho code mới. JSX là cú pháp giống HTML nằm trong JavaScript và được biên dịch thành các lời gọi React.",
+    "key_points": [
+      "component là khối giao diện tái sử dụng, nhận props, trả về JSX",
+      "function component: hàm, dùng Hooks, cách viết phổ biến hiện nay",
+      "class component: có render và các phương thức vòng đời, còn trong code cũ",
+      "JSX là cú pháp giống HTML trong JavaScript"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:22:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-005",
+    "skill": "React",
+    "levels": [
+      "junior"
+    ],
+    "question": "Controlled và uncontrolled component khác nhau thế nào? Bạn chọn cái nào khi làm form?",
+    "reference_answer": "Controlled component: giá trị ô nhập do state của React quản lý (value gắn với state và cập nhật qua onChange), nên luôn có thể kiểm tra hợp lệ, định dạng, hiển thị lỗi tức thời. Uncontrolled component: giá trị nằm trong DOM, đọc khi cần qua ref. Controlled phù hợp form cần validate và đồng bộ nhiều trường; uncontrolled đơn giản hơn cho form nhỏ hoặc input file. Với form lớn thường dùng thư viện như React Hook Form để giảm render lại.",
+    "key_points": [
+      "controlled: value gắn state + onChange",
+      "uncontrolled: dữ liệu ở DOM, đọc qua ref",
+      "controlled hợp validate tức thời",
+      "có thể nhắc thư viện form (React Hook Form, Formik)"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:23:23+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-006",
+    "skill": "React",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "State trong React dùng để làm gì và vì sao không được sửa trực tiếp state?",
+    "reference_answer": "State là dữ liệu của component có thể thay đổi theo thời gian; khi state đổi, React render lại component để cập nhật giao diện. Với useState, ta có cặp giá trị và hàm cập nhật, ví dụ const [count, setCount] = useState(0). Không sửa trực tiếp (ví dụ state.push hoặc count++) vì React chỉ nhận biết thay đổi khi nhận được giá trị mới qua hàm cập nhật, sửa trực tiếp thì giao diện không cập nhật hoặc cập nhật sai. Với mảng và object nên tạo bản sao mới, ví dụ setItems([...items, newItem]). Khi giá trị mới phụ thuộc giá trị cũ nên dùng dạng hàm setCount(c => c + 1).",
+    "key_points": [
+      "state là dữ liệu thay đổi, đổi thì render lại",
+      "useState trả về giá trị và hàm cập nhật",
+      "không sửa trực tiếp, phải dùng hàm cập nhật",
+      "mảng/object: tạo bản sao mới (spread), dùng dạng hàm khi phụ thuộc giá trị cũ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:22:39+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-007",
+    "skill": "React",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Trong React, bạn hiển thị một danh sách và hiển thị có điều kiện như thế nào?",
+    "reference_answer": "Để hiển thị danh sách, dùng map trên mảng dữ liệu và trả về một phần tử JSX cho mỗi mục, kèm thuộc tính key ổn định và duy nhất (thường là id). Để hiển thị có điều kiện có ba cách phổ biến: toán tử ba ngôi (điều kiện ? A : B), toán tử && khi chỉ cần hiện hoặc ẩn, hoặc return sớm trong component. Cần cẩn thận với && khi vế trái là số 0, vì React sẽ hiển thị chữ số 0; nên so sánh rõ ràng, ví dụ items.length > 0 &&.",
+    "key_points": [
+      "danh sách: dùng map kèm key",
+      "key ổn định, duy nhất, thường là id",
+      "có điều kiện: ba ngôi, &&, hoặc return sớm",
+      "lưu ý lỗi hiển thị số 0 với &&"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:23:52+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-008",
+    "skill": "React",
+    "levels": [
+      "junior"
+    ],
+    "question": "Quy tắc của Hooks là gì và vì sao không được gọi hook bên trong điều kiện hoặc vòng lặp?",
+    "reference_answer": "Hooks chỉ được gọi ở cấp cao nhất của function component hoặc custom hook, không gọi trong if, vòng lặp hay hàm lồng. Lý do là React xác định mỗi hook theo thứ tự gọi giữa các lần render; nếu thứ tự thay đổi (do điều kiện) thì state gắn sai hook và gây lỗi khó đoán. Custom hook là hàm bắt đầu bằng use, dùng để tái sử dụng logic có state giữa các component. Công cụ eslint-plugin-react-hooks giúp phát hiện vi phạm.",
+    "key_points": [
+      "gọi ở cấp cao nhất, chỉ trong component/custom hook",
+      "React dựa vào thứ tự gọi hook",
+      "ví dụ lỗi khi đặt hook trong if",
+      "custom hook bắt đầu bằng use"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:24:05+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-001",
+    "skill": "HTML/CSS",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Box model trong CSS gồm những phần nào? box-sizing: border-box có tác dụng gì?",
+    "reference_answer": "Box model gồm bốn lớp từ trong ra ngoài: content, padding, border và margin. Mặc định (content-box) thuộc tính width chỉ tính phần content nên cộng thêm padding và border thì phần tử to hơn dự kiến. Với box-sizing: border-box, width và height đã bao gồm padding và border nên dễ tính kích thước và dựng layout. Vì vậy nhiều dự án đặt border-box cho mọi phần tử. Cần biết thêm margin của các khối liền kề theo chiều dọc có thể gộp lại (margin collapse).",
+    "key_points": [
+      "content, padding, border, margin",
+      "content-box và border-box khác nhau ở cách tính width",
+      "border-box giúp tính kích thước dễ dự đoán",
+      "margin collapse"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:24:37+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-002",
+    "skill": "HTML/CSS",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Semantic HTML là gì? Vì sao nên dùng thẻ như header, nav, main thay vì div cho mọi thứ?",
+    "reference_answer": "Semantic HTML là dùng các thẻ có ý nghĩa đúng với nội dung như header, nav, main, article, section, footer, button, thay vì div và span chung chung. Lợi ích: trình đọc màn hình và công cụ hỗ trợ hiểu được cấu trúc trang nên truy cập tốt hơn; công cụ tìm kiếm hiểu nội dung nên tốt cho SEO; code dễ đọc, dễ bảo trì. Ví dụ dùng button cho nút bấm sẽ có sẵn hành vi bàn phím và focus, trong khi div phải tự thêm. Nên có một h1 mỗi trang và các tiêu đề đúng thứ bậc.",
+    "key_points": [
+      "các thẻ ngữ nghĩa phổ biến",
+      "lợi ích về accessibility và SEO",
+      "button thay vì div có onclick",
+      "cấu trúc tiêu đề h1-h6 hợp lý"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:24:43+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-003",
+    "skill": "HTML/CSS",
+    "levels": [
+      "junior"
+    ],
+    "question": "Flexbox và CSS Grid khác nhau thế nào? Khi nào dùng cái nào?",
+    "reference_answer": "Flexbox là bố cục một chiều (hàng hoặc cột), mạnh ở việc phân bổ không gian và căn chỉnh các phần tử trong một dòng như thanh điều hướng, nhóm nút, căn giữa. Grid là bố cục hai chiều (cả hàng và cột), phù hợp layout tổng thể của trang hoặc lưới thẻ card với grid-template-columns, grid-template-areas. Hai cách có thể kết hợp: Grid chia khung lớn, Flexbox sắp xếp nội dung bên trong từng ô.",
+    "key_points": [
+      "flex một chiều, grid hai chiều",
+      "flex cho thành phần nhỏ, grid cho layout trang",
+      "các thuộc tính chính: justify-content, align-items, grid-template-columns",
+      "có thể kết hợp cả hai"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:24:57+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-004",
+    "skill": "HTML/CSS",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Độ ưu tiên (specificity) của CSS được tính như thế nào? Khi hai rule xung đột thì cái nào thắng?",
+    "reference_answer": "Khi nhiều rule cùng áp lên một phần tử, trình duyệt xét theo độ đặc hiệu của selector: inline style cao nhất, rồi đến id, rồi class/thuộc tính/pseudo-class, thấp nhất là thẻ và pseudo-element. Nếu độ đặc hiệu bằng nhau thì rule khai báo sau cùng thắng. !important vượt qua các quy tắc trên nhưng nên tránh vì khó bảo trì. Nên giữ selector ngắn, dựa vào class, tránh lồng sâu để dễ ghi đè và tái sử dụng.",
+    "key_points": [
+      "thứ tự: inline > id > class > thẻ",
+      "bằng nhau thì rule viết sau thắng",
+      "!important và lý do hạn chế",
+      "giữ selector đơn giản, dựa vào class"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:25:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-005",
+    "skill": "HTML/CSS",
+    "levels": [
+      "junior"
+    ],
+    "question": "Bạn làm giao diện responsive như thế nào? Mobile-first nghĩa là gì?",
+    "reference_answer": "Responsive là giao diện thích ứng nhiều kích thước màn hình. Cần thẻ meta viewport, dùng đơn vị tương đối (%, rem, vw, fr) thay vì pixel cố định, ảnh dùng max-width: 100%, layout dùng Flexbox/Grid và media query để đổi bố cục tại các breakpoint. Mobile-first là viết CSS cho màn hình nhỏ trước, rồi dùng media query min-width để bổ sung cho màn hình lớn; cách này gọn hơn và ưu tiên trải nghiệm di động. Sau cùng cần kiểm tra trên thiết bị thật hoặc chế độ responsive của DevTools.",
+    "key_points": [
+      "meta viewport",
+      "đơn vị tương đối và ảnh linh hoạt",
+      "media query và breakpoint",
+      "mobile-first dùng min-width"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:26:01+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-006",
+    "skill": "HTML/CSS",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Thuộc tính position có những giá trị nào? Absolute và fixed khác nhau ra sao?",
+    "reference_answer": "static là mặc định, theo luồng bình thường. relative giữ chỗ trong luồng nhưng có thể dịch chuyển so với vị trí gốc và làm mốc cho phần tử absolute bên trong. absolute bị lấy ra khỏi luồng và định vị theo tổ tiên gần nhất có position khác static (nếu không có thì theo trang). fixed định vị theo viewport nên đứng yên khi cuộn, dùng cho thanh điều hướng cố định. sticky chuyển giữa relative và fixed khi cuộn qua một ngưỡng. z-index điều khiển thứ tự chồng lớp và phụ thuộc stacking context.",
+    "key_points": [
+      "static, relative, absolute, fixed, sticky",
+      "absolute theo tổ tiên có position",
+      "fixed theo viewport",
+      "z-index và stacking context"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:26:12+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-007",
+    "skill": "HTML/CSS",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Bạn có những cách nào để căn giữa một phần tử theo cả chiều ngang và chiều dọc?",
+    "reference_answer": "Cách phổ biến nhất là Flexbox: đặt display: flex, justify-content: center, align-items: center trên phần tử cha. Với Grid dùng display: grid kèm place-items: center. Cách khác là phần tử cha position: relative, phần tử con position: absolute với top: 50%, left: 50% và transform: translate(-50%, -50%). Với khối có chiều rộng cố định, căn ngang bằng margin: 0 auto; chữ inline căn ngang bằng text-align: center.",
+    "key_points": [
+      "Flexbox: justify-content và align-items",
+      "Grid: place-items: center",
+      "absolute + transform translate(-50%, -50%)",
+      "margin auto và text-align cho trường hợp riêng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:26:15+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "html-css-008",
+    "skill": "HTML/CSS",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Phần tử block, inline và inline-block trong CSS khác nhau thế nào?",
+    "reference_answer": "Phần tử block (div, p, h1) bắt đầu trên dòng mới, mặc định chiếm hết chiều rộng của khối cha và áp dụng được width, height, margin, padding theo mọi chiều. Phần tử inline (span, a) nằm cùng dòng với chữ, chỉ rộng bằng nội dung, không áp dụng width và height, margin theo chiều dọc không có tác dụng. inline-block nằm cùng dòng như inline nhưng cho phép đặt width và height như block. Có thể đổi kiểu hiển thị bằng thuộc tính display. Khác với display: none làm phần tử biến mất khỏi bố cục, visibility: hidden chỉ ẩn đi nhưng vẫn giữ chỗ.",
+    "key_points": [
+      "block: xuống dòng, chiếm hết chiều ngang, đặt được width/height",
+      "inline: cùng dòng, không đặt được width/height",
+      "inline-block: cùng dòng nhưng đặt được width/height",
+      "display: none khác visibility: hidden"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:26:19+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-001",
+    "skill": "TypeScript",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "TypeScript khác JavaScript ở điểm nào? Lợi ích và cái giá phải trả là gì?",
+    "reference_answer": "TypeScript là tập mở rộng của JavaScript có thêm hệ thống kiểu tĩnh; code được biên dịch (transpile) sang JavaScript và phần kiểu bị xoá khỏi sản phẩm cuối, nên không có kiểm tra kiểu lúc chạy. Lợi ích: phát hiện lỗi sớm lúc viết code, gợi ý code và refactor an toàn hơn, code tự làm tài liệu, dễ bảo trì ở dự án lớn. Cái giá: phải cấu hình và học thêm, viết thêm khai báo kiểu, và dữ liệu từ bên ngoài như API vẫn cần kiểm tra lúc chạy (ví dụ dùng zod).",
+    "key_points": [
+      "kiểu tĩnh, biên dịch sang JavaScript",
+      "kiểu không tồn tại lúc chạy",
+      "lợi ích: bắt lỗi sớm, gợi ý code, refactor",
+      "chi phí: cấu hình, học thêm; dữ liệu ngoài vẫn cần validate lúc chạy"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T08:26:27+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-002",
+    "skill": "TypeScript",
+    "levels": [
+      "junior"
+    ],
+    "question": "interface và type trong TypeScript khác nhau thế nào? Bạn chọn cái nào khi nào?",
+    "reference_answer": "Cả interface và type đều dùng để mô tả kiểu dữ liệu cho object, nhưng interface thiên về định nghĩa cấu trúc object/class và hỗ trợ gộp khai báo, còn type linh hoạt hơn để đặt tên cho union, primitive, tuple hay các kiểu biến đổi phức tạp.",
+    "key_points": [
+      "cả hai mô tả hình dạng đối tượng",
+      "interface: extends, implements, declaration merging",
+      "type: union, tuple, mapped/conditional type",
+      "chọn theo quy ước và thống nhất trong dự án"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T16:59:16+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "typescript-003",
+    "skill": "TypeScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "any, unknown và never khác nhau thế nào? Vì sao nên hạn chế dùng any?",
+    "reference_answer": "any tắt hoàn toàn kiểm tra kiểu cho giá trị đó nên mất lợi ích của TypeScript và lỗi lan ra các nơi khác. unknown cũng nhận mọi giá trị nhưng phải thu hẹp kiểu (typeof, kiểm tra điều kiện) trước khi sử dụng nên an toàn hơn; thích hợp cho dữ liệu chưa rõ như kết quả JSON từ API. never là kiểu không có giá trị nào, dùng cho hàm luôn ném lỗi hoặc không bao giờ kết thúc, và để kiểm tra đã xử lý hết các nhánh của union (exhaustive check).",
+    "key_points": [
+      "any tắt kiểm tra kiểu",
+      "unknown an toàn hơn, buộc thu hẹp kiểu",
+      "never cho hàm không trả về và exhaustive check",
+      "ưu tiên unknown cho dữ liệu bên ngoài"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:00:04+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-004",
+    "skill": "TypeScript",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Các kiểu dữ liệu cơ bản trong TypeScript là gì và khai báo kiểu cho biến, tham số hàm như thế nào?",
+    "reference_answer": "Các kiểu cơ bản gồm string, number, boolean, mảng (number[] hoặc Array<number>), tuple (mảng có số phần tử và kiểu từng vị trí cố định), enum, null, undefined và any. Khai báo kiểu bằng dấu hai chấm: let age: number = 20; với hàm thì khai báo kiểu cho tham số và kiểu trả về, ví dụ function add(a: number, b: number): number { return a + b; }. Nếu gán giá trị ngay khi khai báo thì TypeScript tự suy luận kiểu nên không cần viết. Nên tránh any vì nó tắt kiểm tra kiểu.",
+    "key_points": [
+      "string, number, boolean, mảng, tuple, enum, null, undefined",
+      "cú pháp khai báo kiểu bằng dấu hai chấm",
+      "kiểu cho tham số và kiểu trả về của hàm",
+      "tránh any"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:00:12+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-005",
+    "skill": "TypeScript",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Union type và type narrowing là gì? Discriminated union dùng để làm gì?",
+    "reference_answer": "Union type cho phép giá trị thuộc một trong nhiều kiểu, ví dụ string | number. Để dùng được thuộc tính riêng của từng kiểu phải thu hẹp kiểu (narrowing) bằng typeof, instanceof, toán tử in, kiểm tra bằng nhau hoặc type guard tự định nghĩa dạng x is Foo. Discriminated union là union mà mỗi kiểu có một trường hằng (ví dụ kind: 'success' hoặc 'error'), giúp TypeScript tự thu hẹp trong switch và kết hợp với never để kiểm tra đã xử lý đủ các trường hợp. Hay dùng để mô hình hoá trạng thái như loading, success, error.",
+    "key_points": [
+      "union cho phép nhiều kiểu",
+      "narrowing: typeof, instanceof, in, type guard",
+      "discriminated union với trường hằng",
+      "switch + never để kiểm tra đủ trường hợp"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:00:13+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-006",
+    "skill": "TypeScript",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Thuộc tính tùy chọn (dấu ?) và readonly trong TypeScript dùng để làm gì?",
+    "reference_answer": "Dấu ? sau tên thuộc tính (age?: number) cho biết thuộc tính có thể không có; khi đọc, giá trị có thể là undefined nên cần kiểm tra trước khi dùng. readonly (readonly id: number) cho biết thuộc tính chỉ được gán một lần lúc khởi tạo và không được gán lại sau đó, giúp tránh sửa nhầm dữ liệu quan trọng như id. Cả hai chỉ có tác dụng lúc biên dịch, không còn trong mã JavaScript sinh ra. Ví dụ interface User { readonly id: number; name: string; age?: number }.",
+    "key_points": [
+      "? làm thuộc tính không bắt buộc, giá trị có thể undefined",
+      "cần kiểm tra trước khi dùng thuộc tính tùy chọn",
+      "readonly: chỉ gán lúc khởi tạo, không gán lại",
+      "chỉ kiểm tra lúc biên dịch"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:00:20+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-007",
+    "skill": "TypeScript",
+    "levels": [
+      "junior"
+    ],
+    "question": "Chế độ strict trong TypeScript gồm những gì? strictNullChecks giúp tránh lỗi nào?",
+    "reference_answer": "Bật strict: true trong tsconfig sẽ kích hoạt nhóm kiểm tra nghiêm ngặt như noImplicitAny (cấm kiểu any ngầm định), strictNullChecks, strictFunctionTypes, strictPropertyInitialization. strictNullChecks coi null và undefined là kiểu riêng, nên không thể dùng giá trị có thể null mà chưa kiểm tra, tránh lỗi runtime kinh điển 'Cannot read properties of undefined'. Có thể xử lý bằng kiểm tra điều kiện, optional chaining (?.) và nullish coalescing (??); toán tử non-null assertion (!) chỉ nên dùng khi chắc chắn vì nó bỏ qua kiểm tra.",
+    "key_points": [
+      "strict bật nhiều kiểm tra nghiêm ngặt",
+      "noImplicitAny và strictNullChecks",
+      "optional chaining ?. và nullish coalescing ??",
+      "rủi ro của toán tử !"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:00:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "typescript-008",
+    "skill": "TypeScript",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Suy luận kiểu (type inference) trong TypeScript là gì và khi nào cần khai báo kiểu rõ ràng?",
+    "reference_answer": "Suy luận kiểu là khả năng TypeScript tự đoán kiểu từ giá trị hoặc cách dùng, ví dụ let n = 5 được hiểu là number, hàm trả về a + b với hai số thì kiểu trả về là number. Nhờ vậy không cần ghi kiểu cho mọi thứ, code gọn hơn. Nên khai báo rõ kiểu khi: tham số của hàm (TypeScript không đoán được từ nơi gọi), biến khai báo mà chưa có giá trị, mảng rỗng, và với hàm công khai nên ghi kiểu trả về để làm tài liệu và bắt lỗi sớm. Nếu không thể suy luận, TypeScript sẽ dùng any ngầm định và bị báo lỗi khi bật noImplicitAny.",
+    "key_points": [
+      "tự đoán kiểu từ giá trị khởi tạo",
+      "giúp code gọn, không cần ghi kiểu mọi nơi",
+      "cần khai báo rõ: tham số hàm, biến chưa có giá trị, mảng rỗng, kiểu trả về của hàm công khai",
+      "noImplicitAny báo lỗi khi không suy luận được"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:37+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-001",
+    "skill": "Python",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Trong Python, list, tuple, set và dict khác nhau thế nào? Khi nào dùng cái nào?",
+    "reference_answer": "list là dãy có thứ tự, sửa được, cho phép phần tử trùng; tuple cũng có thứ tự nhưng không sửa được sau khi tạo nên hợp cho dữ liệu cố định như toạ độ. set là tập hợp không có thứ tự và không trùng phần tử, kiểm tra phần tử có tồn tại rất nhanh. dict lưu cặp khoá - giá trị, tra cứu theo khoá nhanh, từ Python 3.7 giữ thứ tự chèn. Ví dụ loại phần tử trùng thì dùng set, tra thông tin theo mã sinh viên thì dùng dict.",
+    "key_points": [
+      "list: có thứ tự, sửa được",
+      "tuple: có thứ tự, không sửa được",
+      "set: không trùng, không thứ tự, kiểm tra tồn tại nhanh",
+      "dict: cặp khoá - giá trị, tra theo khoá"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-002",
+    "skill": "Python",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Kiểu dữ liệu mutable và immutable trong Python khác nhau thế nào, bạn có thể cho ví dụ không?",
+    "reference_answer": "Immutable là kiểu không thể thay đổi nội dung sau khi tạo như int, float, str, tuple; mọi thao tác 'sửa' thực chất tạo ra đối tượng mới. Mutable là kiểu có thể thay đổi tại chỗ như list, dict, set. Điều này ảnh hưởng khi truyền vào hàm: hàm sửa một list nhận vào sẽ làm đổi list gốc của nơi gọi, còn với chuỗi thì không. Đây cũng là lý do chỉ immutable (như str, tuple) mới dùng được làm khoá của dict.",
+    "key_points": [
+      "immutable: int, str, tuple, không đổi nội dung",
+      "mutable: list, dict, set, sửa tại chỗ",
+      "truyền mutable vào hàm có thể làm đổi dữ liệu gốc",
+      "khoá của dict phải là kiểu immutable"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:44+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-003",
+    "skill": "Python",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "List comprehension là gì? Nó khác generator expression ở điểm nào?",
+    "reference_answer": "List comprehension là cú pháp ngắn gọn để tạo list mới từ một dãy, ví dụ [x * 2 for x in nums if x > 0]. Generator expression viết tương tự nhưng dùng dấu ngoặc tròn (x * 2 for x in nums) và không tạo sẵn toàn bộ kết quả mà sinh từng phần tử khi cần. Vì vậy generator tiết kiệm bộ nhớ khi dữ liệu lớn hoặc chỉ duyệt một lần; list comprehension thì dùng lại được nhiều lần và truy cập theo chỉ số.",
+    "key_points": [
+      "list comprehension: tạo cả list ngay, ví dụ cụ thể",
+      "generator expression: sinh từng phần tử, tiết kiệm bộ nhớ",
+      "generator chỉ duyệt được một lần",
+      "chọn theo kích thước dữ liệu và nhu cầu dùng lại"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:44+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-004",
+    "skill": "Python",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "*args và **kwargs trong Python dùng để làm gì?",
+    "reference_answer": "*args cho phép hàm nhận số lượng tham số vị trí tuỳ ý, gom vào một tuple. **kwargs cho phép nhận số lượng tham số có tên tuỳ ý, gom vào một dict. Ví dụ def log(msg, *args, **kwargs). Chúng hữu ích khi viết hàm bọc (wrapper, decorator) cần chuyển tiếp mọi tham số, hoặc hàm có nhiều tuỳ chọn. Dấu * và ** khi gọi hàm cũng dùng để bung list hoặc dict thành tham số.",
+    "key_points": [
+      "*args: tham số vị trí tuỳ ý, thành tuple",
+      "**kwargs: tham số có tên tuỳ ý, thành dict",
+      "dùng trong wrapper hoặc hàm có nhiều tuỳ chọn",
+      "dấu * và ** khi gọi hàm để bung dữ liệu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:45+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-005",
+    "skill": "Python",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Bạn xử lý lỗi (exception) trong Python như thế nào với try, except, finally?",
+    "reference_answer": "Đặt đoạn code có thể lỗi trong try, bắt lỗi trong except; nên bắt đúng loại lỗi cụ thể (ValueError, FileNotFoundError) thay vì except trống để không nuốt mất lỗi khác. else chạy khi không có lỗi, finally luôn chạy dù có lỗi hay không, thường dùng để giải phóng tài nguyên như đóng file. Có thể chủ động ném lỗi bằng raise, và tạo lớp exception riêng cho nghiệp vụ. Ví dụ nên bắt ZeroDivisionError khi chia thay vì except Exception chung chung.",
+    "key_points": [
+      "try / except bắt lỗi",
+      "bắt loại lỗi cụ thể, tránh except trống",
+      "finally luôn chạy, else chạy khi không lỗi",
+      "raise để chủ động ném lỗi"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:50+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-006",
+    "skill": "Python",
+    "levels": [
+      "entry",
+      "junior",
+      "mid"
+    ],
+    "question": "Decorator trong Python là gì? Bạn đã dùng hoặc viết decorator nào chưa?",
+    "reference_answer": "Decorator là hàm nhận vào một hàm khác và trả về hàm mới có thêm chức năng, cú pháp @ten_decorator đặt phía trên hàm cần bọc. Dùng để thêm hành vi mà không sửa code hàm gốc như ghi log, đo thời gian chạy, kiểm tra quyền, cache. Khi tự viết nên dùng functools.wraps để giữ tên và docstring của hàm gốc. Các decorator có sẵn thường gặp là @staticmethod, @classmethod, @property.",
+    "key_points": [
+      "hàm nhận hàm và trả về hàm mới",
+      "ví dụ: log, đo thời gian, kiểm tra quyền, cache",
+      "functools.wraps giữ thông tin hàm gốc",
+      "decorator có sẵn: @property, @staticmethod"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:57+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-007",
+    "skill": "Python",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Vì sao dùng list rỗng làm giá trị mặc định của tham số hàm (def f(items=[])) là một lỗi hay gặp?",
+    "reference_answer": "Giá trị mặc định của tham số chỉ được tạo một lần lúc định nghĩa hàm, không phải mỗi lần gọi. Nên nếu mặc định là list hoặc dict (mutable), các lần gọi sau dùng chung một đối tượng và dữ liệu thêm vào ở lần trước vẫn còn, gây kết quả khó hiểu. Cách sửa chuẩn là đặt mặc định None rồi tạo mới bên trong hàm: if items is None: items = []. Quy tắc này áp dụng cho mọi kiểu mutable.",
+    "key_points": [
+      "mặc định chỉ được tạo một lần khi định nghĩa hàm",
+      "list/dict mặc định bị dùng chung giữa các lần gọi",
+      "sửa bằng mặc định None rồi tạo mới trong hàm",
+      "áp dụng cho mọi kiểu mutable"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:01:59+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "python-008",
+    "skill": "Python",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "GIL trong Python là gì? Khi nào dùng threading, multiprocessing hoặc asyncio?",
+    "reference_answer": "GIL (Global Interpreter Lock) của CPython chỉ cho phép một luồng thực thi bytecode Python tại một thời điểm, nên nhiều thread không chạy song song thật sự với tác vụ tính toán nặng (CPU-bound). Với tác vụ chờ nhiều I/O như gọi API, đọc file, thread vẫn hữu ích vì khi chờ I/O GIL được nhả ra. Tác vụ CPU-bound nên dùng multiprocessing (nhiều tiến trình). asyncio phù hợp khi cần xử lý rất nhiều tác vụ I/O đồng thời bằng một luồng. Gần đây Python có bản free-threaded thử nghiệm không còn GIL.",
+    "key_points": [
+      "GIL: một thread chạy bytecode tại một thời điểm",
+      "I/O-bound: threading hoặc asyncio",
+      "CPU-bound: multiprocessing",
+      "asyncio xử lý nhiều I/O trên một luồng"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft"
+  },
+  {
+    "id": "node-js-001",
+    "skill": "Node.js",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Node.js là gì? Nó khác gì so với chạy JavaScript trên trình duyệt?",
+    "reference_answer": "Node.js là môi trường chạy JavaScript ở phía máy chủ, dựa trên engine V8 của Chrome. Nó không có DOM hay window như trình duyệt, nhưng có các module để làm việc với hệ thống như đọc ghi file (fs), mạng (http), đường dẫn (path). Node dùng mô hình sự kiện, không chặn (non-blocking I/O) với một luồng chính nên xử lý tốt nhiều kết nối đồng thời, phù hợp API và ứng dụng thời gian thực. Có npm để cài hàng triệu thư viện.",
+    "key_points": [
+      "chạy JavaScript phía server, dựa trên V8",
+      "không có DOM/window, có fs, http, path",
+      "mô hình sự kiện, non-blocking I/O",
+      "hệ sinh thái npm"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:05:03+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-002",
+    "skill": "Node.js",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "package.json dùng để làm gì? dependencies và devDependencies khác nhau thế nào?",
+    "reference_answer": "package.json là file mô tả dự án Node: tên, phiên bản, các script chạy (start, test, build) và danh sách thư viện phụ thuộc. dependencies là thư viện cần khi ứng dụng chạy thật (express, mongoose); devDependencies chỉ cần khi phát triển như test, build, linter (jest, eslint) và có thể bỏ khi triển khai. package-lock.json khoá chính xác phiên bản đã cài để mọi máy cài giống nhau. Thư mục node_modules không đưa lên git.",
+    "key_points": [
+      "package.json: thông tin dự án, scripts, thư viện",
+      "dependencies: cần khi chạy thật",
+      "devDependencies: chỉ cần khi phát triển",
+      "package-lock.json khoá phiên bản; không commit node_modules"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:05:08+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-003",
+    "skill": "Node.js",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "CommonJS (require) và ES Modules (import) trong Node.js khác nhau thế nào?",
+    "reference_answer": "CommonJS là hệ module gốc của Node: nạp bằng require() và xuất bằng module.exports, nạp đồng bộ. ES Modules là chuẩn của JavaScript: dùng import và export, phân tích tĩnh nên hỗ trợ tree shaking tốt hơn. Để dùng ES Modules trong Node cần đặt 'type': 'module' trong package.json hoặc dùng đuôi .mjs. Hai hệ này có một số khác biệt như không có __dirname trong ESM, nên khi trộn lẫn cần chú ý.",
+    "key_points": [
+      "CommonJS: require, module.exports",
+      "ESM: import, export, chuẩn JavaScript",
+      "bật ESM bằng type: module hoặc .mjs",
+      "khác biệt khi trộn lẫn (ví dụ __dirname)"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "noted",
+      "at": "2026-12-14T17:05:54+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-004",
+    "skill": "Node.js",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Callback, Promise và async/await trong Node.js khác nhau thế nào? Callback hell là gì?",
+    "reference_answer": "Callback là hàm truyền vào để được gọi khi tác vụ bất đồng bộ xong; lồng nhiều callback gây code thụt sâu, khó đọc và khó xử lý lỗi, gọi là callback hell. Promise biểu diễn kết quả tương lai và cho phép nối chuỗi bằng then/catch. async/await là cú pháp trên Promise giúp viết code bất đồng bộ trông như tuần tự, bắt lỗi bằng try/catch. Hiện nay nên ưu tiên async/await.",
+    "key_points": [
+      "callback và callback hell",
+      "Promise: then/catch, nối chuỗi",
+      "async/await dễ đọc, bắt lỗi bằng try/catch",
+      "nên ưu tiên async/await"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:06:13+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-005",
+    "skill": "Node.js",
+    "levels": [
+      "junior"
+    ],
+    "question": "Vì sao nói Node.js không chặn (non-blocking)? Vì sao không nên dùng readFileSync trong server?",
+    "reference_answer": "Node chạy JavaScript trên một luồng chính nhưng giao các tác vụ I/O (đọc file, truy vấn mạng, cơ sở dữ liệu) cho hệ điều hành hoặc thư viện nền, khi xong thì callback được đưa vào hàng đợi để event loop chạy. Nhờ vậy một luồng phục vụ được nhiều request. Hàm đồng bộ như fs.readFileSync khiến luồng chính đứng chờ nên mọi request khác bị treo trong thời gian đó. Trong server nên dùng phiên bản bất đồng bộ (fs.promises); hàm đồng bộ chỉ nên dùng lúc khởi động ứng dụng.",
+    "key_points": [
+      "một luồng chính, I/O giao cho hệ thống",
+      "event loop xử lý callback khi I/O xong",
+      "hàm đồng bộ chặn mọi request khác",
+      "dùng fs.promises trong server"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:06:24+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-006",
+    "skill": "Node.js",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Biến môi trường (process.env, file .env) trong Node.js dùng để làm gì? Vì sao không commit file .env lên git?",
+    "reference_answer": "Biến môi trường chứa cấu hình thay đổi theo môi trường (cổng, chuỗi kết nối cơ sở dữ liệu, khoá API, JWT secret) và được đọc qua process.env. Trong lúc phát triển thường dùng thư viện dotenv để nạp từ file .env. File .env chứa bí mật nên không được commit; thêm vào .gitignore và đưa file mẫu .env.example (không có giá trị thật) để người khác biết cần khai báo những biến nào. Khi triển khai, đặt biến trên máy chủ hoặc dịch vụ hosting.",
+    "key_points": [
+      "cấu hình theo môi trường, đọc bằng process.env",
+      "dotenv nạp file .env khi phát triển",
+      "không commit .env vì chứa bí mật",
+      ".env.example làm mẫu; triển khai đặt biến trên máy chủ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:14:07+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-007",
+    "skill": "Node.js",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Nếu một API trong Node.js phải xử lý tác vụ tính toán nặng (CPU-bound), bạn xử lý thế nào để không làm treo server?",
+    "reference_answer": "Tác vụ CPU nặng chạy trên luồng chính sẽ chặn event loop, khiến mọi request khác phải chờ. Cách xử lý: dùng worker_threads để chạy trên luồng riêng, hoặc child_process / cluster để dùng nhiều tiến trình, hoặc đẩy việc vào hàng đợi (message queue như Bull, RabbitMQ) cho một dịch vụ xử lý nền rồi trả kết quả sau. Với API có thể trả về mã công việc và cho client hỏi lại trạng thái. Nếu tác vụ quá nặng, cân nhắc viết bằng ngôn ngữ khác.",
+    "key_points": [
+      "tác vụ CPU nặng chặn event loop",
+      "worker_threads / child_process / cluster",
+      "hàng đợi và xử lý nền",
+      "API trả mã công việc để client hỏi lại"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:14:08+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "node-js-008",
+    "skill": "Node.js",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Bạn xử lý lỗi bất đồng bộ trong Node.js như thế nào? Điều gì xảy ra khi có Promise bị reject mà không ai bắt?",
+    "reference_answer": "Với async/await, bọc lời gọi trong try/catch; với Promise dùng .catch(). Lỗi không được bắt sẽ làm mất tính ổn định của ứng dụng. Từ Node 15, unhandledRejection (Promise bị reject không có xử lý) mặc định làm tiến trình dừng với lỗi. Có thể lắng nghe process.on('unhandledRejection') và 'uncaughtException' để ghi log, nhưng sau uncaughtException trạng thái ứng dụng không còn đáng tin nên nên thoát và để công cụ như PM2 hoặc Docker khởi động lại.",
+    "key_points": [
+      "try/catch với await, .catch() với Promise",
+      "Node 15 trở lên: unhandledRejection làm dừng tiến trình",
+      "lắng nghe sự kiện để ghi log",
+      "sau uncaughtException nên thoát và khởi động lại"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:14:29+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-001",
+    "skill": "Express",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Express là gì? Bạn tạo một server đơn giản có một route GET như thế nào?",
+    "reference_answer": "Express.js là framework web tối giản trên Node.js, dùng để xây dựng ứng dụng web. Sử dụng express() để tạo app và định nghĩa route bằng phương thức HTTP, đường dẫn cùng hàm xử lý req, res. Dùng app.listen() để khởi động server và lắng nghe yêu cầu từ client.",
+    "key_points": [
+      "framework web tối giản trên Node.js",
+      "tạo app bằng express()",
+      "route: phương thức, đường dẫn, hàm xử lý (req, res)",
+      "app.listen để chạy server"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T17:16:52+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "express-002",
+    "skill": "Express",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Middleware trong Express là gì? Thứ tự khai báo middleware có quan trọng không?",
+    "reference_answer": "Middleware là hàm có dạng (req, res, next) chạy giữa lúc nhận request và lúc trả response; nó có thể đọc hoặc sửa req/res, kết thúc request, hoặc gọi next() để chuyển sang middleware kế tiếp. Dùng cho ghi log, parse JSON, xác thực, xử lý lỗi. Thứ tự khai báo rất quan trọng vì Express chạy theo thứ tự từ trên xuống: ví dụ express.json() phải đứng trước các route cần đọc req.body, middleware xác thực phải đứng trước route cần bảo vệ. Quên gọi next() thì request bị treo.",
+    "key_points": [
+      "hàm (req, res, next) chạy giữa request và response",
+      "ví dụ: log, parse JSON, xác thực, lỗi",
+      "chạy theo thứ tự khai báo",
+      "quên next() thì request bị treo"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:23:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-003",
+    "skill": "Express",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "req.params, req.query và req.body trong Express khác nhau thế nào?",
+    "reference_answer": "req.params dùng để lấy các tham số được khai báo trực tiếp trong đường dẫn URL, ví dụ /users/:id để lấy id của người dùng. req.query dùng để lấy các tham số nằm sau dấu ? trên URL, thường phục vụ tìm kiếm, lọc hoặc phân trang dữ liệu. Còn req.body dùng để lấy dữ liệu được gửi trong phần thân của request, thường cần middleware express.json() để phân tích dữ liệu JSON. Vì cả ba đều chứa dữ liệu do client gửi lên nên cần validate trước khi xử lý để đảm bảo tính hợp lệ và bảo mật.",
+    "key_points": [
+      "params: tham số trong đường dẫn (:id)",
+      "query: sau dấu ? trên URL",
+      "body: dữ liệu trong thân request, cần express.json()",
+      "luôn validate dữ liệu từ client"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T17:27:19+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "express-004",
+    "skill": "Express",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn tổ chức các route trong một dự án Express lớn như thế nào? express.Router dùng để làm gì?",
+    "reference_answer": "Thay vì dồn mọi route vào một file, dùng express.Router để tách theo nhóm tài nguyên (users, jobs, auth), mỗi nhóm một file rồi gắn vào app bằng app.use('/api/users', usersRouter). Thường tách thêm tầng: route chỉ định tuyến, controller xử lý request/response, service chứa nghiệp vụ, model làm việc với cơ sở dữ liệu. Cách này dễ đọc, dễ test và dễ bảo trì.",
+    "key_points": [
+      "express.Router tách route theo nhóm",
+      "app.use gắn router vào tiền tố đường dẫn",
+      "tách route, controller, service, model",
+      "dễ đọc, test, bảo trì"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:27:53+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-005",
+    "skill": "Express",
+    "levels": [
+      "junior"
+    ],
+    "question": "Bạn xử lý lỗi trong Express như thế nào? Error-handling middleware khác middleware thường ở điểm nào?",
+    "reference_answer": "Error-handling middleware có đúng bốn tham số (err, req, res, next) và được đặt sau các route để gom xử lý lỗi một chỗ: ghi log, trả mã trạng thái và thông báo thống nhất, không lộ chi tiết nội bộ cho client. Trong Express 4, lỗi trong hàm async phải tự bắt rồi gọi next(err); Express 5 tự chuyển lỗi của Promise bị reject đến error handler. Nên dùng các mã lỗi phù hợp (400, 404, 500) và lỗi nghiệp vụ có kiểu riêng.",
+    "key_points": [
+      "error handler có 4 tham số (err, req, res, next)",
+      "đặt sau các route",
+      "Express 4 cần tự bắt lỗi async, Express 5 tự chuyển",
+      "không lộ chi tiết nội bộ; dùng mã lỗi phù hợp"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:29:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-006",
+    "skill": "Express",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Khi trả response trong Express bạn dùng những mã trạng thái HTTP nào? Cách đặt mã trạng thái và trả JSON?",
+    "reference_answer": "Dùng res.status(code).json(data). Các mã hay dùng: 200 OK (thành công), 201 Created (tạo mới), 204 No Content (xoá thành công, không có nội dung), 400 Bad Request (dữ liệu gửi lên sai), 401 Unauthorized (chưa đăng nhập), 403 Forbidden (không đủ quyền), 404 Not Found (không tìm thấy), 500 Internal Server Error (lỗi máy chủ). Chọn đúng mã giúp client xử lý đúng.",
+    "key_points": [
+      "res.status(code).json(data)",
+      "200, 201, 204 cho thành công",
+      "400, 401, 403, 404 cho lỗi phía client",
+      "500 cho lỗi máy chủ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:29:38+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-007",
+    "skill": "Express",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "CORS là gì? Vì sao frontend gọi API khác domain bị lỗi CORS và bạn cấu hình thế nào trong Express?",
+    "reference_answer": "Trình duyệt áp dụng chính sách cùng nguồn (same-origin policy) và chặn trang ở một domain đọc response từ domain khác, trừ khi máy chủ cho phép bằng các header CORS như Access-Control-Allow-Origin. Với một số request (phương thức PUT, DELETE hoặc header tuỳ chỉnh) trình duyệt gửi trước một request OPTIONS (preflight) để hỏi quyền. Trong Express dùng thư viện cors và chỉ cho phép các origin cần thiết; không nên dùng '*' khi gửi kèm cookie hay thông tin xác thực. CORS là cơ chế của trình duyệt nên gọi API bằng Postman không bị lỗi này.",
+    "key_points": [
+      "same-origin policy của trình duyệt",
+      "máy chủ trả header Access-Control-Allow-Origin",
+      "preflight OPTIONS",
+      "dùng thư viện cors, chỉ cho phép origin cần thiết"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:31:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "express-008",
+    "skill": "Express",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Bạn xác thực người dùng bằng JWT trong Express như thế nào?",
+    "reference_answer": "Luồng cơ bản: người dùng gửi email và mật khẩu, server kiểm tra (mật khẩu đã băm bằng bcrypt), nếu đúng thì ký một JWT chứa thông tin tối thiểu (id, vai trò) bằng khoá bí mật và đặt thời hạn. Client gửi token trong header Authorization: Bearer <token> ở các request sau. Một middleware đọc header, kiểm tra chữ ký và hạn, gắn thông tin người dùng vào req rồi gọi next(), nếu sai thì trả 401. Payload của JWT chỉ được mã hoá base64, không được giấu nên không đặt dữ liệu nhạy cảm vào đó.",
+    "key_points": [
+      "đăng nhập, kiểm tra mật khẩu đã băm, ký JWT",
+      "client gửi Authorization: Bearer token",
+      "middleware verify token rồi gắn user vào req",
+      "payload không phải bí mật; đặt hạn cho token"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:31:39+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-001",
+    "skill": "REST API",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "REST API là gì? Các phương thức HTTP GET, POST, PUT, PATCH, DELETE dùng để làm gì?",
+    "reference_answer": "REST là phong cách thiết kế API dựa trên HTTP, coi mọi thứ là tài nguyên (resource) được định danh bằng URL, và máy chủ không lưu trạng thái giữa các request (stateless). GET dùng để lấy dữ liệu, POST để tạo mới, PUT để thay thế toàn bộ một tài nguyên, PATCH để cập nhật một phần, DELETE để xoá. Dữ liệu thường trao đổi dưới dạng JSON.",
+    "key_points": [
+      "tài nguyên định danh bằng URL, stateless",
+      "GET lấy, POST tạo",
+      "PUT thay thế, PATCH cập nhật một phần, DELETE xoá",
+      "JSON là định dạng phổ biến"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:32:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-002",
+    "skill": "REST API",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Bạn dùng những mã trạng thái HTTP nào trong API và ý nghĩa của chúng?",
+    "reference_answer": "Nhóm 2xx là thành công: 200 OK, 201 Created (tạo mới), 204 No Content (không có nội dung trả về). Nhóm 4xx là lỗi do client: 400 Bad Request (dữ liệu sai), 401 Unauthorized (chưa xác thực), 403 Forbidden (đã đăng nhập nhưng không đủ quyền), 404 Not Found, 409 Conflict (trùng dữ liệu). Nhóm 5xx là lỗi máy chủ: 500 Internal Server Error, 503 Service Unavailable. Dùng đúng mã giúp client biết xử lý tiếp thế nào.",
+    "key_points": [
+      "2xx thành công: 200, 201, 204",
+      "4xx lỗi client: 400, 401, 403, 404, 409",
+      "5xx lỗi máy chủ: 500, 503",
+      "dùng đúng mã để client xử lý đúng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:32:49+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-003",
+    "skill": "REST API",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "PUT, PATCH và POST khác nhau thế nào? Thế nào là idempotent?",
+    "reference_answer": "POST thường dùng để tạo mới, gọi nhiều lần sẽ tạo nhiều tài nguyên. PUT thay thế toàn bộ tài nguyên bằng dữ liệu gửi lên, PATCH chỉ cập nhật các trường được gửi. Idempotent nghĩa là gọi một request nhiều lần cho cùng kết quả cuối cùng như gọi một lần: GET, PUT, DELETE là idempotent, còn POST thì không. Tính chất này quan trọng khi client phải thử lại request do lỗi mạng.",
+    "key_points": [
+      "POST tạo mới, PUT thay thế toàn bộ, PATCH cập nhật một phần",
+      "idempotent: gọi nhiều lần, kết quả như một lần",
+      "GET, PUT, DELETE idempotent; POST thì không",
+      "quan trọng khi retry do lỗi mạng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:32:52+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-004",
+    "skill": "REST API",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn đặt tên URL (endpoint) cho API theo nguyên tắc nào, ví dụ với tài nguyên người dùng và đơn hàng?",
+    "reference_answer": "URL nên là danh từ chỉ tài nguyên (thường số nhiều), còn hành động do phương thức HTTP thể  hiện, không đặt động từ trong URL. Ví dụ GET /users lấy danh sách, GET /users/5 lấy một  người, POST /users tạo mới, DELETE /users/5 xoá. Ví dụ, /users dùng để quản lý người dùng, /orders dùng để quản lý đơn hàng và /users/5/orders dùng để lấy danh sách đơn hàng của người dùng có ID là 5. Dùng chữ thường, gạch nối thay vì khoảng trắng, nhất quán trong toàn hệ thống, và không lồng quá sâu (khoảng hai cấp).",
+    "key_points": [
+      "danh từ số nhiều, không đặt động từ trong URL",
+      "phương thức HTTP thể hiện hành động",
+      "ví dụ /users/5/orders",
+      "nhất quán, không lồng quá sâu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T17:47:05+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "rest-api-005",
+    "skill": "REST API",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "401 Unauthorized và 403 Forbidden khác nhau thế nào? Khi nào trả 404 thay vì 403?",
+    "reference_answer": "401 nghĩa là chưa xác thực hoặc token không hợp lệ hay hết hạn: client cần đăng nhập. 403 nghĩa là đã xác thực nhưng không đủ quyền với tài nguyên đó: đăng nhập lại cũng không giúp ích. Đôi khi để tránh lộ việc tài nguyên có tồn tại hay không (ví dụ hồ sơ của người khác), hệ thống trả 404 thay cho 403. Quan trọng là kiểm tra quyền ở phía server, không chỉ ẩn nút ở giao diện.",
+    "key_points": [
+      "401: chưa xác thực hoặc token sai/hết hạn",
+      "403: đã đăng nhập nhưng không đủ quyền",
+      "đôi khi trả 404 để không lộ sự tồn tại",
+      "kiểm tra quyền ở server"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:47:13+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-006",
+    "skill": "REST API",
+    "levels": [
+      "junior"
+    ],
+    "question": "Bạn thiết kế phân trang, lọc và sắp xếp cho API danh sách như thế nào?",
+    "reference_answer": "Dùng query string: GET /jobs?page=2&limit=20&status=open&sort=-created_at (dấu - nghĩa là giảm dần). Server áp dụng giới hạn tối đa cho limit để tránh trả quá nhiều dữ liệu, và trả kèm thông tin phân trang như tổng số bản ghi, tổng số trang. Phân trang theo trang (offset) dễ làm nhưng chậm khi dữ liệu rất lớn; cách cursor (dùng id hoặc thời gian của bản ghi cuối) ổn định hơn khi dữ liệu thay đổi liên tục. Cần có chỉ mục (index) cho các cột lọc và sắp xếp.",
+    "key_points": [
+      "page, limit, filter, sort qua query string",
+      "giới hạn tối đa của limit",
+      "trả kèm tổng số và tổng trang",
+      "cursor cho dữ liệu lớn; cần index cho cột lọc/sắp xếp"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:47:55+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-007",
+    "skill": "REST API",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Versioning cho API là gì? Vì sao cần và có những cách nào?",
+    "reference_answer": "Khi API thay đổi theo cách làm hỏng client cũ (đổi tên trường, đổi cấu trúc), cần phiên bản để client cũ vẫn chạy trong khi client mới dùng bản mới. Các cách phổ biến: đặt phiên bản trong URL (/api/v1/users), trong header (Accept hoặc header tuỳ chỉnh) hoặc trong query. Cách trong URL đơn giản và dễ thấy nhất. Nên cố gắng thay đổi tương thích ngược (thêm trường mới thay vì đổi), và có kế hoạch ngừng hỗ trợ bản cũ có thông báo trước.",
+    "key_points": [
+      "tránh làm hỏng client cũ",
+      "versioning trong URL, header hoặc query",
+      "ưu tiên thay đổi tương thích ngược",
+      "có kế hoạch ngừng hỗ trợ bản cũ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:48:00+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "rest-api-008",
+    "skill": "REST API",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Bạn bảo vệ (xác thực) một REST API bằng những cách nào? API key, JWT và OAuth2 khác nhau ra sao?",
+    "reference_answer": "API key là chuỗi bí mật gắn với ứng dụng hoặc người dùng, đơn giản nhưng khó thu hồi chi tiết và nếu lộ thì bị dùng chung. JWT là token tự chứa thông tin (đã ký) có hạn dùng, server kiểm tra chữ ký mà không cần tra cứu phiên (stateless). OAuth2 là giao thức uỷ quyền cho phép ứng dụng truy cập tài nguyên thay mặt người dùng mà không biết mật khẩu, ví dụ đăng nhập bằng Google. Mọi cách đều phải chạy trên HTTPS, token có thời hạn, và API cần giới hạn tốc độ (rate limit).",
+    "key_points": [
+      "API key: đơn giản, khó thu hồi chi tiết",
+      "JWT: token tự chứa, có chữ ký và hạn dùng",
+      "OAuth2: uỷ quyền, đăng nhập bằng bên thứ ba",
+      "luôn dùng HTTPS, token có hạn, rate limit"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:48:02+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-002",
+    "skill": "Java",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Bốn tính chất của lập trình hướng đối tượng là gì, và bạn có thể cho ví dụ trong Java không?",
+    "reference_answer": "Đóng gói (encapsulation): giấu dữ liệu bằng thuộc tính private và truy cập qua getter/setter. Kế thừa (inheritance): lớp con dùng lại thuộc tính và phương thức của lớp cha bằng extends. Đa hình (polymorphism): cùng một lời gọi nhưng hành vi tuỳ đối tượng thực tế, ví dụ biến kiểu Animal gọi speak() cho Dog thì sủa, cho Cat thì kêu. Trừu tượng (abstraction): che chi tiết phức tạp, chỉ lộ cái cần dùng, qua abstract class và interface.",
+    "key_points": [
+      "đóng gói: private + getter/setter",
+      "kế thừa: extends",
+      "đa hình: cùng lời gọi, hành vi theo đối tượng thực",
+      "trừu tượng: abstract class và interface"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:48:35+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-003",
+    "skill": "Java",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Trong Java, == và equals() khác nhau thế nào? Vì sao String là immutable?",
+    "reference_answer": "Với đối tượng, == so sánh tham chiếu (có phải cùng một đối tượng trong bộ nhớ không), còn equals() so sánh nội dung nếu lớp đó định nghĩa lại; với String nên dùng equals để so sánh nội dung. String là immutable nên không đổi sau khi tạo; Java dùng String pool để tái sử dụng các chuỗi giống nhau cho tiết kiệm bộ nhớ, và immutable giúp an toàn khi dùng chung giữa các luồng, làm khoá cho HashMap ổn định. Khi nối chuỗi trong vòng lặp nên dùng StringBuilder.",
+    "key_points": [
+      "== so sánh tham chiếu, equals so sánh nội dung",
+      "String immutable và String pool",
+      "lợi ích: an toàn luồng, khoá HashMap ổn định",
+      "nối chuỗi nhiều lần dùng StringBuilder"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:48:38+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-004",
+    "skill": "Java",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "ArrayList và LinkedList khác nhau thế nào? Khi nào dùng cái nào?",
+    "reference_answer": "ArrayList lưu bằng mảng động nên truy cập theo chỉ số rất nhanh, thêm vào cuối nhanh,nhưng chèn hoặc xoá ở giữa phải dịch chuyển phần tử. LinkedList là danh sách liên kết đôi nên chèn hoặc xoá tại một vị trí đã biết nhanh, nhưng truy cập theo chỉ số phải duyệt từ đầu và tốn bộ nhớ hơn cho các con trỏ. Thực tế ArrayList phù hợp với đa số trường hợp.",
+    "key_points": [
+      "ArrayList: mảng động, truy cập theo chỉ số nhanh",
+      "LinkedList: liên kết đôi, chèn/xoá nhanh nếu đã có vị trí",
+      "LinkedList truy cập theo chỉ số chậm, tốn bộ nhớ",
+      "mặc định chọn ArrayList"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T17:49:50+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "java-005",
+    "skill": "Java",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Abstract class và interface trong Java khác nhau thế nào? Khi nào chọn cái nào?",
+    "reference_answer": "Abstract class có thể có thuộc tính (trạng thái), constructor và cả phương thức đã cài đặt lẫn phương thức trừu tượng; một lớp chỉ kế thừa được một abstract class. Interface định nghĩa hợp đồng (các phương thức cần có), một lớp có thể implements nhiều interface; từ Java 8 interface có thể có default method. Chọn abstract class khi các lớp con chia sẻ code và trạng thái chung (quan hệ 'là một'), chọn interface khi muốn định nghĩa khả năng, hành vi chung cho các lớp không liên quan.",
+    "key_points": [
+      "abstract class: có trạng thái, constructor, một cha",
+      "interface: hợp đồng, implements nhiều, có default method từ Java 8",
+      "abstract class khi chia sẻ code và trạng thái",
+      "interface khi định nghĩa hành vi, khả năng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:49:59+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-006",
+    "skill": "Java",
+    "levels": [
+      "junior"
+    ],
+    "question": "Checked exception và unchecked exception khác nhau thế nào? try-with-resources dùng để làm gì?",
+    "reference_answer": "Checked exception (như IOException, SQLException) bắt buộc phải bắt bằng try/catch hoặc khai báo throws, vì trình biên dịch kiểm tra. Unchecked exception là các lớp con của RuntimeException (NullPointerException, IllegalArgumentException), thường là lỗi lập trình và không bắt buộc bắt. try-with-resources tự động đóng các tài nguyên implement AutoCloseable (file, kết nối cơ sở dữ liệu) khi kết thúc khối, kể cả khi có lỗi, nên không cần finally và tránh rò rỉ tài nguyên.",
+    "key_points": [
+      "checked: bắt buộc catch hoặc throws",
+      "unchecked: RuntimeException, lỗi lập trình",
+      "ví dụ cho mỗi loại",
+      "try-with-resources tự đóng tài nguyên AutoCloseable"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:01+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-007",
+    "skill": "Java",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "HashMap trong Java hoạt động bên trong như thế nào? Vì sao phải ghi đè cả hashCode() và equals()?",
+    "reference_answer": "HashMap lưu dữ liệu trong một mảng các bucket; vị trí được tính từ hashCode() của khoá. Khi nhiều khoá rơi vào cùng bucket (xung đột), chúng được nối thành danh sách, và từ Java 8 chuyển thành cây đỏ-đen khi một bucket quá dài. Khi tra cứu, HashMap dùng hashCode để tìm bucket rồi dùng equals để tìm đúng khoá. Nếu hai đối tượng bằng nhau theo equals thì phải có cùng hashCode, nên khi ghi đè một trong hai cần ghi đè cả hai, nếu không sẽ không tìm thấy khoá. HashMap không an toàn đa luồng; dùng ConcurrentHashMap khi cần.",
+    "key_points": [
+      "mảng bucket, vị trí tính từ hashCode",
+      "xung đột: danh sách, cây đỏ-đen từ Java 8",
+      "equals tìm đúng khoá trong bucket",
+      "ghi đè cả hashCode và equals; không an toàn đa luồng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:03+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "java-008",
+    "skill": "Java",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Stack và heap trong bộ nhớ Java là gì? Garbage Collector làm gì?",
+    "reference_answer": "Stack là vùng nhớ riêng của mỗi luồng, lưu các lời gọi phương thức, biến cục bộ và tham chiếu; tự giải phóng khi phương thức kết thúc. Heap là vùng nhớ dùng chung cho mọi luồng, nơi các đối tượng được tạo bằng new. Garbage Collector tự động thu hồi các đối tượng trên heap không còn được tham chiếu, nên lập trình viên không giải phóng thủ công. Vẫn có thể rò rỉ bộ nhớ nếu giữ tham chiếu không cần thiết (ví dụ collection static ngày càng lớn), dẫn đến OutOfMemoryError; đệ quy quá sâu gây StackOverflowError.",
+    "key_points": [
+      "stack: theo luồng, biến cục bộ và lời gọi",
+      "heap: dùng chung, chứa đối tượng",
+      "GC thu hồi đối tượng không còn tham chiếu",
+      "rò rỉ do giữ tham chiếu; StackOverflowError và OutOfMemoryError"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:04+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-001",
+    "skill": "Spring Boot",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Spring Boot là gì? Nó giúp gì so với dùng Spring Framework thuần?",
+    "reference_answer": "Spring Boot là công cụ xây dựng ứng dụng Spring nhanh với cấu hình tối thiểu. Nó cung cấp auto-configuration (tự cấu hình theo thư viện có trong dự án), các starter dependency (ví dụ spring-boot-starter-web gom sẵn những thư viện cần cho web), và máy chủ nhúng như Tomcat nên chạy ứng dụng như một file jar độc lập mà không cần cài máy chủ riêng. Spring Framework thuần cần cấu hình nhiều hơn. Ngoài ra có Actuator để theo dõi tình trạng ứng dụng.",
+    "key_points": [
+      "cấu hình tối thiểu, auto-configuration",
+      "starter dependency",
+      "máy chủ nhúng (Tomcat), chạy bằng file jar",
+      "Actuator để giám sát"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:10+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-002",
+    "skill": "Spring Boot",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Dependency Injection và IoC trong Spring là gì? Vì sao nên dùng constructor injection?",
+    "reference_answer": "IoC (Inversion of Control) là việc giao quyền tạo và quản lý đối tượng cho container của Spring thay vì tự new. Dependency Injection là cách container cung cấp (tiêm) các đối tượng mà một lớp cần, các đối tượng được Spring quản lý gọi là bean. Constructor injection (tiêm qua hàm khởi tạo) được khuyến nghị vì các phụ thuộc rõ ràng, có thể đặt final (không đổi), và dễ viết unit test bằng cách truyền đối tượng giả. Giảm sự gắn chặt giữa các lớp.",
+    "key_points": [
+      "IoC: container tạo và quản lý đối tượng (bean)",
+      "DI: container tiêm phụ thuộc vào lớp cần dùng",
+      "constructor injection: rõ ràng, final, dễ test",
+      "giảm gắn chặt giữa các lớp"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:12+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-003",
+    "skill": "Spring Boot",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Các annotation @RestController, @Service, @Repository, @Component khác nhau thế nào? Kiến trúc nhiều tầng của ứng dụng Spring Boot ra sao?",
+    "reference_answer": "@Component là annotation chung đánh dấu một bean. @Service, @Repository và @Controller/@RestController là các dạng chuyên biệt thể hiện vai trò của lớp. @RestController dùng cho tầng web, nhận HTTP request và trả JSON. @Service chứa logic nghiệp vụ. @Repository dành cho tầng truy cập dữ liệu. Kiến trúc thường là Controller gọi Service, Service gọi Repository, mỗi tầng một trách nhiệm nên dễ test và bảo trì.",
+    "key_points": [
+      "@Component là chung, các dạng còn lại chuyên biệt",
+      "@RestController: tầng web, trả JSON",
+      "@Service: nghiệp vụ; @Repository: dữ liệu",
+      "Controller → Service → Repository"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:50:17+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-004",
+    "skill": "Spring Boot",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "@PathVariable, @RequestParam và @RequestBody trong Spring dùng để làm gì?",
+    "reference_answer": "@PathVariable lấy giá trị nằm trong đường dẫn, ví dụ GET /users/{id}. @RequestParam lấy tham số trên query string, ví dụ /users?page=2. @RequestBody chuyển dữ liệu JSON trong thân request thành một đối tượng Java (thường là DTO). Cùng các annotation chỉ định route như @GetMapping, @PostMapping, @PutMapping, @DeleteMapping. Nên dùng @Valid cùng @RequestBody để kiểm tra dữ liệu đầu vào.",
+    "key_points": [
+      "@PathVariable: giá trị trong đường dẫn",
+      "@RequestParam: tham số query string",
+      "@RequestBody: JSON thành đối tượng",
+      "@GetMapping, @PostMapping... và @Valid"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:51:36+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-005",
+    "skill": "Spring Boot",
+    "levels": [
+      "junior"
+    ],
+    "question": "Spring Data JPA là gì? JpaRepository giúp ích gì?",
+    "reference_answer": "JPA là chuẩn ORM của Java để ánh xạ bảng cơ sở dữ liệu thành các lớp Java (entity với @Entity, @Id, @GeneratedValue); Hibernate là cài đặt phổ biến. Spring Data JPA giúp viết tầng dữ liệu rất ít code: chỉ cần khai báo interface kế thừa JpaRepository<User, Long> là có sẵn save, findById, findAll, deleteById. Có thể thêm truy vấn bằng cách đặt tên phương thức như findByEmail hoặc dùng @Query. Cần chú ý vấn đề N+1 query khi duyệt quan hệ và dùng fetch hợp lý.",
+    "key_points": [
+      "JPA/Hibernate ánh xạ bảng thành entity",
+      "JpaRepository có sẵn save, findById, findAll, deleteById",
+      "truy vấn theo tên phương thức hoặc @Query",
+      "chú ý N+1 query"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:51:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-006",
+    "skill": "Spring Boot",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn cấu hình ứng dụng Spring Boot như thế nào? application.properties/yml và profile dùng để làm gì?",
+    "reference_answer": "Cấu hình đặt trong application.properties hoặc application.yml: cổng, thông tin kết nối cơ sở dữ liệu, tuỳ chọn thư viện. Profile cho phép có cấu hình riêng theo môi trường, ví dụ application-dev.yml và application-prod.yml, bật bằng spring.profiles.active. Thông tin nhạy cảm (mật khẩu, khoá API) không ghi cứng trong file đưa lên git mà đọc từ biến môi trường. Có thể đọc giá trị bằng @Value hoặc gom thành lớp @ConfigurationProperties.",
+    "key_points": [
+      "application.properties/yml chứa cấu hình",
+      "profile theo môi trường: dev, prod",
+      "bí mật lấy từ biến môi trường",
+      "@Value hoặc @ConfigurationProperties"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:51:43+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "spring-boot-007",
+    "skill": "Spring Boot",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Bạn xử lý lỗi và kiểm tra dữ liệu đầu vào (validation) trong Spring Boot như thế nào?",
+    "reference_answer": "Dùng Bean Validation: đặt các annotation như @NotBlank, @Email, @Size, @Min lên DTO và thêm @Valid ở tham số @RequestBody; khi dữ liệu sai Spring ném MethodArgumentNotValidException. Để trả lỗi thống nhất, tạo lớp @RestControllerAdvice chứa các hàm @ExceptionHandler bắt từng loại exception rồi trả về mã trạng thái và JSON lỗi có cấu trúc cố định (mã lỗi, thông báo), không lộ stack trace. Lỗi nghiệp vụ có thể định nghĩa exception riêng.",
+    "key_points": [
+      "Bean Validation: @NotBlank, @Email, @Valid",
+      "MethodArgumentNotValidException khi dữ liệu sai",
+      "@RestControllerAdvice + @ExceptionHandler",
+      "JSON lỗi thống nhất, không lộ stack trace"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:51:43+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-001",
+    "skill": "SQL",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Các loại JOIN trong SQL (INNER, LEFT, RIGHT, FULL) khác nhau thế nào?",
+    "reference_answer": "INNER JOIN chỉ trả về các dòng có giá trị khớp ở cả hai bảng. LEFT JOIN trả về mọi dòng của bảng bên trái, cùng dòng khớp bên phải, nếu không khớp thì cột bên phải là NULL. RIGHT JOIN ngược lại với LEFT. FULL JOIN trả về mọi dòng của cả hai bảng (MySQL không hỗ trợ trực tiếp). Ví dụ lấy mọi khách hàng kể cả người chưa có đơn hàng thì dùng LEFT JOIN từ bảng khách hàng sang bảng đơn hàng.",
+    "key_points": [
+      "INNER: chỉ dòng khớp cả hai bảng",
+      "LEFT: mọi dòng bên trái, không khớp thì NULL",
+      "RIGHT ngược lại, FULL lấy cả hai phía",
+      "ví dụ khách hàng chưa có đơn hàng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:52:27+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-002",
+    "skill": "SQL",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "WHERE và HAVING khác nhau thế nào? GROUP BY dùng để làm gì?",
+    "reference_answer": "GROUP BY gom các dòng có cùng giá trị ở một cột thành nhóm để dùng hàm tổng hợp như COUNT, SUM, AVG. WHERE lọc từng dòng trước khi gom nhóm, nên không dùng được với hàm tổng hợp. HAVING lọc các nhóm sau khi đã tổng hợp. Ví dụ đếm số đơn của từng khách và chỉ giữ khách có trên 5 đơn: SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) > 5.",
+    "key_points": [
+      "GROUP BY gom nhóm để tổng hợp",
+      "WHERE lọc dòng trước khi gom",
+      "HAVING lọc nhóm sau khi tổng hợp",
+      "ví dụ đếm đơn theo khách hàng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:52:29+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-003",
+    "skill": "SQL",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Khoá chính (PRIMARY KEY) và khoá ngoại (FOREIGN KEY) là gì? Chúng khác UNIQUE ở điểm nào?",
+    "reference_answer": "Khoá chính xác định duy nhất mỗi dòng trong bảng, không được NULL và mỗi bảng chỉ có một khoá chính. Khoá ngoại là cột tham chiếu tới khoá chính của bảng khác, đảm bảo toàn vẹn dữ liệu: không thể tham chiếu tới bản ghi không tồn tại. UNIQUE chỉ yêu cầu giá trị không trùng, một bảng có thể có nhiều ràng buộc UNIQUE và (tuỳ hệ quản trị) cho phép NULL. Ví dụ bảng orders có customer_id là khoá ngoại tới bảng customers.",
+    "key_points": [
+      "khoá chính: duy nhất, không NULL, một bảng một khoá",
+      "khoá ngoại: tham chiếu khoá chính bảng khác, giữ toàn vẹn",
+      "UNIQUE: không trùng, có thể có nhiều trong một bảng",
+      "ví dụ orders.customer_id"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T17:54:48+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-004",
+    "skill": "SQL",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "DELETE, TRUNCATE và DROP khác nhau thế nào?",
+    "reference_answer": "DELETE xoá các dòng thoả điều kiện WHERE (hoặc tất cả nếu không có WHERE), ghi nhật ký từng dòng nên chậm hơn với bảng lớn, và có thể kích hoạt trigger. TRUNCATE xoá toàn bộ dòng của bảng rất nhanh, không có WHERE, thường đặt lại bộ đếm tự tăng. DROP xoá luôn cả bảng gồm cấu trúc và dữ liệu. Khả năng hoàn tác (rollback) của TRUNCATE và DROP phụ thuộc hệ quản trị cơ sở dữ liệu, nên cần cẩn thận và sao lưu trước.",
+    "key_points": [
+      "DELETE: xoá theo điều kiện, ghi log từng dòng",
+      "TRUNCATE: xoá hết dòng, nhanh, không có WHERE",
+      "DROP: xoá cả bảng",
+      "rollback tuỳ hệ quản trị; sao lưu trước"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:00:02+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-005",
+    "skill": "SQL",
+    "levels": [
+      "junior"
+    ],
+    "question": "Index trong cơ sở dữ liệu là gì? Khi nào nên và không nên tạo index?",
+    "reference_answer": "Index là cấu trúc dữ liệu phụ (thường là B-tree) giúp tìm dòng nhanh mà không phải quét cả bảng, giống mục lục của sách. Nó tăng tốc các câu truy vấn có WHERE, JOIN, ORDER BY trên cột được đánh index, nhưng làm chậm INSERT, UPDATE, DELETE vì phải cập nhật index và tốn thêm dung lượng. Nên tạo index cho cột hay dùng để lọc hoặc nối, nhất là cột có nhiều giá trị khác nhau; không nên tạo tràn lan hoặc trên cột ít giá trị khác nhau như giới tính. Dùng EXPLAIN để kiểm tra truy vấn có dùng index không.",
+    "key_points": [
+      "index giúp tìm nhanh, giống mục lục",
+      "tăng tốc WHERE, JOIN, ORDER BY",
+      "làm chậm ghi và tốn dung lượng",
+      "dùng EXPLAIN để kiểm tra"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:00:04+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "sql-006",
+    "skill": "SQL",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Transaction và ACID là gì, và bạn có thể cho một ví dụ cần dùng transaction không?",
+    "reference_answer": "Transaction là một nhóm thao tác được coi là một đơn vị: hoặc tất cả thành công (COMMIT) hoặc tất cả bị huỷ (ROLLBACK). ACID gồm Atomicity (nguyên tử: làm hết hoặc không làm gì), Consistency (nhất quán: dữ liệu luôn hợp lệ theo các ràng buộc), Isolation (cô lập: các giao dịch đồng thời không làm nhiễu nhau), Durability (bền vững: đã commit thì không mất dù hệ thống lỗi). Ví dụ chuyển tiền: trừ tài khoản A và cộng tài khoản B phải cùng thành công, nếu một bước lỗi thì huỷ cả hai.",
+    "key_points": [
+      "transaction: một đơn vị công việc, commit hoặc rollback",
+      "A, C, I, D giải thích đúng từng chữ",
+      "ví dụ chuyển tiền giữa hai tài khoản",
+      "các mức cô lập (isolation level) ảnh hưởng đồng thời"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:00:07+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "mongodb-001",
+    "skill": "MongoDB",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "MongoDB là gì? Nó khác cơ sở dữ liệu quan hệ như MySQL ở điểm nào?",
+    "reference_answer": "MongoDB là cơ sở dữ liệu NoSQL hướng tài liệu: dữ liệu lưu dạng document giống JSON (BSON) trong các collection, thay cho dòng và bảng. Mỗi document trong một collection có thể có cấu trúc khác nhau nên linh hoạt khi yêu cầu thay đổi, và có thể lồng dữ liệu liên quan trong cùng một document. Cơ sở dữ liệu quan hệ có lược đồ cố định, dùng JOIN giữa các bảng. MongoDB phù hợp dữ liệu thay đổi cấu trúc, còn dữ liệu có nhiều quan hệ phức tạp và cần giao dịch chặt chẽ thì cơ sở dữ liệu quan hệ thường hợp hơn.",
+    "key_points": [
+      "NoSQL hướng tài liệu: document dạng JSON/BSON, collection",
+      "lược đồ linh hoạt, có thể lồng dữ liệu",
+      "quan hệ: bảng, dòng, lược đồ cố định, JOIN",
+      "chọn theo đặc điểm dữ liệu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:05:46+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "mongodb-002",
+    "skill": "MongoDB",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Các thao tác CRUD cơ bản trong MongoDB là gì, bạn có thể cho ví dụ không?",
+    "reference_answer": "Tạo: db.users.insertOne({ name: 'An', age: 20 }). Đọc: db.users.find({ age: { $gt: 18 } }) lấy người trên 18 tuổi. Cập nhật: db.users.updateOne({ name: 'An' }, { $set: { age: 21 } }); phải dùng toán tử như $set, nếu không sẽ thay cả document. Xoá: db.users.deleteOne({ name: 'An' }). Các toán tử lọc hay dùng gồm $gt, $lt, $in, $and, $or.",
+    "key_points": [
+      "insertOne / insertMany",
+      "find với bộ lọc và toán tử như $gt, $in",
+      "updateOne với $set",
+      "deleteOne / deleteMany"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:05:47+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "mongodb-003",
+    "skill": "MongoDB",
+    "levels": [
+      "junior"
+    ],
+    "question": "Khi thiết kế dữ liệu trong MongoDB, khi nào dùng embedding (lồng) và khi nào dùng referencing (tham chiếu)?",
+    "reference_answer": "Embedding là lồng dữ liệu liên quan vào cùng document, phù hợp khi dữ liệu luôn được đọc cùng nhau và số lượng ít, ví dụ địa chỉ trong hồ sơ người dùng; một lần truy vấn là lấy đủ. Referencing là lưu id của document khác và tra cứu riêng, phù hợp khi dữ liệu lớn, tăng không giới hạn, được dùng độc lập hoặc quan hệ nhiều-nhiều, ví dụ bình luận của một bài viết có thể lên tới hàng nghìn. Cần nhớ giới hạn kích thước document khoảng 16 MB.",
+    "key_points": [
+      "embedding: dữ liệu đọc cùng nhau, số lượng ít",
+      "referencing: dữ liệu lớn, tăng không giới hạn, nhiều-nhiều",
+      "ví dụ cụ thể cho mỗi cách",
+      "giới hạn 16 MB mỗi document"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:05:49+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "mongodb-004",
+    "skill": "MongoDB",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Index và aggregation pipeline trong MongoDB dùng để làm gì?",
+    "reference_answer": "Index giúp truy vấn nhanh hơn bằng cách tránh quét toàn bộ collection; nên tạo index cho các trường hay dùng để lọc và sắp xếp, và dùng explain() để kiểm tra. Aggregation pipeline xử lý dữ liệu qua nhiều giai đoạn nối tiếp, ví dụ $match (lọc), $group (gom nhóm và tính tổng), $sort, $project (chọn trường), $lookup (nối với collection khác). Ví dụ thống kê tổng doanh thu theo từng khách hàng: $match các đơn đã thanh toán rồi $group theo customerId với $sum. Nên đặt $match sớm để giảm lượng dữ liệu phải xử lý.",
+    "key_points": [
+      "index cho trường hay lọc và sắp xếp, kiểm tra bằng explain()",
+      "pipeline gồm nhiều giai đoạn nối tiếp",
+      "$match, $group, $sort, $project, $lookup",
+      "đặt $match sớm"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:05:50+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "postgresql-001",
+    "skill": "PostgreSQL",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "PostgreSQL là gì? Nó có những điểm mạnh nào so với các cơ sở dữ liệu quan hệ khác?",
+    "reference_answer": "PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở, tuân thủ chuẩn SQL tốt, đảm bảo ACID và dùng cơ chế MVCC để nhiều giao dịch chạy đồng thời. Điểm mạnh thường được nhắc: kiểu dữ liệu phong phú (JSONB, mảng, UUID), hệ thống extension như PostGIS cho dữ liệu địa lý, hỗ trợ truy vấn phức tạp (CTE, window function), và có thể mở rộng. Phù hợp cho ứng dụng cần độ tin cậy và truy vấn phức tạp.",
+    "key_points": [
+      "mã nguồn mở, quan hệ, ACID, MVCC",
+      "kiểu dữ liệu phong phú: JSONB, mảng, UUID",
+      "extension như PostGIS",
+      "hỗ trợ CTE, window function"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:00+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "postgresql-002",
+    "skill": "PostgreSQL",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Những kiểu dữ liệu thường dùng trong PostgreSQL là gì? Bạn chọn thế nào giữa varchar và text, timestamp và timestamptz?",
+    "reference_answer": "Các kiểu thường dùng: integer, bigint, numeric (số thập phân chính xác, hợp cho tiền), boolean, text/varchar, date, timestamp, uuid, jsonb. Cột tự tăng thường dùng identity hoặc serial. Trong PostgreSQL, text và varchar không khác nhau về hiệu năng; dùng varchar(n) khi muốn giới hạn độ dài. Với thời gian, timestamptz lưu theo UTC và chuyển theo múi giờ khi hiển thị nên an toàn hơn timestamp khi ứng dụng có nhiều múi giờ.",
+    "key_points": [
+      "integer, bigint, numeric, boolean, text, uuid, jsonb",
+      "dùng numeric cho tiền",
+      "text và varchar khác nhau không đáng kể về hiệu năng",
+      "timestamptz an toàn với nhiều múi giờ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:01+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "postgresql-003",
+    "skill": "PostgreSQL",
+    "levels": [
+      "junior"
+    ],
+    "question": "JSON và JSONB trong PostgreSQL khác nhau thế nào? Khi nào dùng cột JSONB?",
+    "reference_answer": "JSON lưu nguyên văn bản gốc (giữ khoảng trắng, thứ tự khoá) và phải phân tích lại mỗi khi truy vấn. JSONB lưu dạng nhị phân đã phân tích, truy vấn nhanh hơn, hỗ trợ index (ví dụ GIN) và các toán tử tìm kiếm, nhưng không giữ thứ tự khoá và bỏ khoá trùng. Thường chọn JSONB. Dùng cột JSONB cho phần dữ liệu linh hoạt, cấu trúc thay đổi (cấu hình, thuộc tính tuỳ biến); dữ liệu cốt lõi cần ràng buộc và truy vấn nhiều vẫn nên là các cột thông thường.",
+    "key_points": [
+      "JSON: lưu nguyên văn, JSONB: nhị phân",
+      "JSONB nhanh hơn, hỗ trợ index GIN",
+      "JSONB không giữ thứ tự khoá",
+      "dùng cho dữ liệu linh hoạt, dữ liệu cốt lõi nên là cột thường"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:02+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "postgresql-004",
+    "skill": "PostgreSQL",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "EXPLAIN và EXPLAIN ANALYZE trong PostgreSQL dùng để làm gì? Bạn đọc kết quả như thế nào?",
+    "reference_answer": "EXPLAIN cho biết kế hoạch thực thi mà PostgreSQL dự định dùng cho câu truy vấn, EXPLAIN ANALYZE chạy thật câu lệnh và cho thêm thời gian và số dòng thực tế. Cần chú ý loại quét: Seq Scan (quét toàn bộ bảng, chậm với bảng lớn) và Index Scan (dùng index), cùng chi phí ước tính, số dòng ước tính so với thực tế (lệch nhiều cho thấy thống kê cũ). Từ đó quyết định tạo thêm index, viết lại truy vấn hoặc chạy ANALYZE để cập nhật thống kê. Lưu ý EXPLAIN ANALYZE thực sự chạy lệnh, nên cẩn thận với câu UPDATE hoặc DELETE.",
+    "key_points": [
+      "EXPLAIN: kế hoạch dự kiến; ANALYZE: chạy thật",
+      "phân biệt Seq Scan và Index Scan",
+      "so sánh số dòng ước tính và thực tế",
+      "EXPLAIN ANALYZE chạy lệnh thật"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:03+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "docker-001",
+    "skill": "Docker",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Docker là gì? Container khác máy ảo (virtual machine) thế nào?",
+    "reference_answer": "Docker là nền tảng đóng gói ứng dụng cùng mọi thứ nó cần (thư viện, cấu hình) vào container để chạy giống nhau trên mọi máy. Container dùng chung nhân (kernel) của hệ điều hành chủ nên nhẹ, khởi động trong vài giây và tốn ít tài nguyên. Máy ảo chạy cả một hệ điều hành riêng trên hypervisor nên nặng và chậm hơn nhưng cách ly mạnh hơn. Docker giải quyết vấn đề 'chạy được trên máy tôi' và giúp triển khai nhất quán.",
+    "key_points": [
+      "đóng gói ứng dụng và môi trường vào container",
+      "container dùng chung kernel, nhẹ, khởi động nhanh",
+      "máy ảo có hệ điều hành riêng, nặng hơn",
+      "môi trường nhất quán giữa các máy"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:08+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "docker-002",
+    "skill": "Docker",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Image, container và Dockerfile là gì? Quan hệ giữa chúng ra sao?",
+    "reference_answer": "Dockerfile là file văn bản chứa các bước để xây dựng image. Image là bản mẫu chỉ đọc gồm ứng dụng và môi trường, tạo bằng docker build. Container là một thể hiện đang chạy của image, tạo bằng docker run; từ một image có thể chạy nhiều container. Ví dụ docker build -t myapp . rồi docker run -p 3000:3000 myapp. Có thể coi image như bản thiết kế, container như ngôi nhà xây từ bản thiết kế đó.",
+    "key_points": [
+      "Dockerfile: công thức xây image",
+      "image: bản mẫu chỉ đọc",
+      "container: image đang chạy",
+      "docker build rồi docker run"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:06:10+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "docker-003",
+    "skill": "Docker",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn viết Dockerfile cho một ứng dụng Node.js như thế nào? Vì sao nên COPY package.json trước khi COPY toàn bộ mã nguồn?",
+    "reference_answer": "Ví dụ: FROM node:20-alpine, WORKDIR /app, COPY package*.json ./, RUN npm ci, COPY . .,  EXPOSE 3000, CMD [\"node\", \"server.js\"]. Docker xây image theo từng lớp (layer) và lưu  cache; nếu package.json không đổi thì các lớp cài thư viện được dùng lại, chỉ lớp COPY mã  nguồn phải làm lại nên build nhanh hơn rất nhiều. Nên dùng image nhỏ (alpine) và file  .dockerignore để không đưa node_modules hay .env vào image. CMD là lệnh mặc định khi chạy,  ENTRYPOINT là lệnh cố định ít bị ghi đè.",
+    "key_points": [
+      "các lệnh FROM, WORKDIR, COPY, RUN, EXPOSE, CMD",
+      "cache theo layer: COPY package.json trước",
+      ".dockerignore, image nhỏ",
+      "CMD khác ENTRYPOINT"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T18:09:17+00:00",
+      "edited": [
+        "reference_answer"
+      ]
+    }
+  },
+  {
+    "id": "docker-004",
+    "skill": "Docker",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Port mapping và volume trong Docker dùng để làm gì? Dữ liệu trong container có tự mất không?",
+    "reference_answer": "Port mapping (-p 8080:80) nối cổng của máy chủ với cổng trong container để truy cập ứng dụng từ bên ngoài. Hệ thống file của container là tạm thời: khi container bị xoá thì dữ liệu ghi bên trong cũng mất. Volume là nơi lưu dữ liệu bên ngoài vòng đời container, dùng cho thứ cần giữ lại như dữ liệu cơ sở dữ liệu (-v mydata:/var/lib/mysql). Bind mount gắn thư mục của máy chủ vào container, tiện khi phát triển để sửa code không cần build lại.",
+    "key_points": [
+      "-p cổng máy chủ:cổng container",
+      "dữ liệu trong container là tạm thời",
+      "volume giữ dữ liệu ngoài vòng đời container",
+      "bind mount tiện khi phát triển"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:19+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "docker-005",
+    "skill": "Docker",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Docker Compose là gì? Bạn dùng nó để chạy ứng dụng gồm nhiều dịch vụ như thế nào?",
+    "reference_answer": "Docker Compose cho phép khai báo nhiều container của một ứng dụng trong file docker-compose.yml (ví dụ api, cơ sở dữ liệu, cache) và chạy tất cả bằng docker compose up. Trong file khai báo từng service với image hoặc build, ports, environment, volumes, depends_on; các service trong cùng mạng của Compose gọi nhau bằng tên service (ví dụ kết nối tới host db). depends_on chỉ quyết định thứ tự khởi động, không đảm bảo dịch vụ đã sẵn sàng nên cần healthcheck hoặc cơ chế thử lại. Rất tiện cho môi trường phát triển và kiểm thử.",
+    "key_points": [
+      "một file YAML khai báo nhiều service, chạy bằng compose up",
+      "ports, environment, volumes, depends_on",
+      "service gọi nhau bằng tên trong mạng Compose",
+      "depends_on không đảm bảo sẵn sàng; dùng healthcheck"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:20+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "linux-001",
+    "skill": "Linux",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Bạn dùng những lệnh Linux cơ bản nào để làm việc với file và thư mục?",
+    "reference_answer": "pwd cho biết thư mục hiện tại, ls liệt kê file (ls -la xem chi tiết), cd đổi thư mục, mkdir tạo thư mục, cp sao chép, mv di chuyển hoặc đổi tên, rm xoá (rm -r xoá thư mục, cần cẩn thận vì không có thùng rác). cat xem nội dung file, head và tail xem đầu và cuối file, grep tìm chuỗi trong file, find tìm file theo tên hoặc điều kiện. Dùng man hoặc --help để xem hướng dẫn một lệnh.",
+    "key_points": [
+      "pwd, ls, cd, mkdir",
+      "cp, mv, rm (cẩn thận với rm -r)",
+      "cat, head, tail, grep, find",
+      "man hoặc --help để xem hướng dẫn"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:25+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "linux-002",
+    "skill": "Linux",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Quyền truy cập file trong Linux (rwx) hoạt động thế nào? chmod 755 có nghĩa là gì?",
+    "reference_answer": "Mỗi file có quyền cho ba nhóm: chủ sở hữu (owner), nhóm (group) và người khác (others), mỗi nhóm có ba quyền đọc (r = 4), ghi (w = 2) và thực thi (x = 1). chmod 755 nghĩa là chủ sở hữu có 7 (4+2+1 = đọc, ghi, thực thi), nhóm và người khác có 5 (4+1 = đọc, thực thi). chmod +x file thêm quyền thực thi, chown đổi chủ sở hữu. Không nên đặt 777 vì ai cũng ghi được, rủi ro về bảo mật.",
+    "key_points": [
+      "ba nhóm: owner, group, others",
+      "r=4, w=2, x=1",
+      "chmod 755: 7 cho chủ, 5 cho nhóm và người khác",
+      "tránh 777; chown đổi chủ sở hữu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:26+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "linux-003",
+    "skill": "Linux",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn xem và dừng một tiến trình đang chạy trên Linux, và xem log của ứng dụng như thế nào?",
+    "reference_answer": "ps aux hoặc top/htop liệt kê và theo dõi tiến trình, ví dụ ps aux | grep node để tìm tiến trình Node. Dùng kill PID để yêu cầu dừng nhẹ nhàng (SIGTERM), kill -9 PID để ép dừng (SIGKILL) khi tiến trình không phản hồi, nhưng nên là cách cuối. Xem log bằng tail -f file.log để theo dõi liên tục, grep để lọc dòng lỗi; với dịch vụ chạy bằng systemd dùng systemctl status tên-dịch-vụ và journalctl -u tên-dịch-vụ. Lệnh df -h và free -h xem dung lượng đĩa và bộ nhớ.",
+    "key_points": [
+      "ps aux, top/htop",
+      "kill (SIGTERM) trước, kill -9 là cách cuối",
+      "tail -f, grep để xem log",
+      "systemctl, journalctl; df, free"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:27+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "linux-004",
+    "skill": "Linux",
+    "levels": [
+      "junior"
+    ],
+    "question": "Pipe (|) và redirect (>, >>, 2>&1) trong Linux dùng để làm gì, bạn có thể cho ví dụ không?",
+    "reference_answer": "Pipe nối đầu ra của lệnh này thành đầu vào của lệnh kia, ví dụ ps aux | grep node | wc -l đếm số tiến trình Node. Redirect > ghi đầu ra vào file (ghi đè), >> ghi nối vào cuối file, < lấy đầu vào từ file. Lỗi đi qua luồng riêng (stderr) nên 2>&1 gộp lỗi vào cùng luồng với đầu ra thường, ví dụ npm run build > build.log 2>&1 lưu cả thông báo thường và lỗi vào build.log. Nhờ đó ghép các lệnh nhỏ thành công cụ mạnh.",
+    "key_points": [
+      "pipe nối đầu ra thành đầu vào",
+      "> ghi đè, >> ghi nối",
+      "2>&1 gộp stderr vào stdout",
+      "ví dụ cụ thể với grep, wc"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:28+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "aws-001",
+    "skill": "AWS",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "AWS là gì? Bạn biết những dịch vụ cơ bản nào như EC2, S3, RDS, IAM, Lambda?",
+    "reference_answer": "AWS (Amazon Web Services) là nền tảng điện toán đám mây, thuê tài nguyên theo mức dùng thay vì tự mua máy chủ. EC2 là máy chủ ảo; S3 là kho lưu trữ đối tượng (file, ảnh, bản sao lưu); RDS là cơ sở dữ liệu quan hệ được quản lý sẵn; IAM quản lý người dùng và quyền; Lambda chạy hàm theo sự kiện mà không cần quản lý máy chủ (serverless). Ngoài ra có VPC (mạng riêng), CloudWatch (giám sát), Route 53 (DNS).",
+    "key_points": [
+      "điện toán đám mây, trả tiền theo mức dùng",
+      "EC2, S3, RDS, IAM, Lambda là gì",
+      "VPC, CloudWatch, Route 53",
+      "nêu dịch vụ đã dùng nếu có"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "aws-002",
+    "skill": "AWS",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "EC2 và Lambda khác nhau thế nào? Khi nào chọn cái nào?",
+    "reference_answer": "EC2 là máy chủ ảo bạn tự cấu hình và quản lý (hệ điều hành, bản vá, mở rộng), chạy liên tục và tính tiền theo thời gian bật. Lambda là serverless: chỉ viết hàm, AWS tự chạy khi có sự kiện (request, tệp tải lên, lịch) và tự mở rộng, tính tiền theo số lần chạy và thời gian, nhưng có giới hạn thời gian chạy mỗi lần và có độ trễ khởi động lạnh (cold start). Lambda hợp việc ngắn, theo sự kiện, tải thất thường; EC2 hợp ứng dụng chạy liên tục, cần kiểm soát môi trường hoặc tác vụ dài.",
+    "key_points": [
+      "EC2: máy chủ ảo tự quản lý, chạy liên tục",
+      "Lambda: serverless, theo sự kiện, trả theo lần chạy",
+      "giới hạn thời gian và cold start của Lambda",
+      "chọn theo đặc điểm tải"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "aws-003",
+    "skill": "AWS",
+    "levels": [
+      "junior"
+    ],
+    "question": "S3 dùng để làm gì? Bạn cần lưu ý gì về quyền truy cập bucket?",
+    "reference_answer": "S3 là dịch vụ lưu trữ đối tượng bền vững, mở rộng gần như không giới hạn; dữ liệu nằm trong bucket dưới dạng object (file kèm metadata) và truy cập qua URL hoặc API. Thường dùng lưu ảnh, tệp tải lên, bản sao lưu, và host website tĩnh. Mặc định bucket ở chế độ riêng tư; không nên mở công khai trừ khi thật cần (sai cấu hình là nguyên nhân phổ biến gây lộ dữ liệu). Nên cấp quyền bằng IAM policy, dùng pre-signed URL để cho tải file tạm thời, và chọn lớp lưu trữ (storage class) phù hợp để tiết kiệm chi phí.",
+    "key_points": [
+      "lưu trữ đối tượng trong bucket",
+      "dùng cho ảnh, tệp, sao lưu, website tĩnh",
+      "mặc định riêng tư, tránh mở công khai",
+      "IAM policy, pre-signed URL"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:34+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "aws-004",
+    "skill": "AWS",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "IAM trong AWS là gì? Nguyên tắc đặc quyền tối thiểu (least privilege) nghĩa là gì?",
+    "reference_answer": "IAM (Identity and Access Management) quản lý ai được làm gì trên tài nguyên AWS: user, group, role và policy (tài liệu JSON mô tả các hành động được phép hoặc bị cấm trên tài nguyên nào). Đặc quyền tối thiểu nghĩa là chỉ cấp đúng quyền cần thiết cho công việc, không hơn, ví dụ ứng dụng chỉ cần đọc một bucket thì không cấp quyền toàn S3. Không dùng tài khoản root cho công việc hằng ngày và bật MFA. Dịch vụ như EC2 nên dùng role gắn kèm thay vì nhúng access key vào mã nguồn.",
+    "key_points": [
+      "user, group, role, policy",
+      "least privilege: chỉ cấp quyền cần thiết",
+      "không dùng root, bật MFA",
+      "dùng role cho dịch vụ, không nhúng access key vào code"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:09:36+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "microservices-001",
+    "skill": "Microservices",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Kiến trúc microservices khác monolith thế nào? Ưu và nhược điểm của mỗi loại?",
+    "reference_answer": "Monolith là toàn bộ ứng dụng trong một khối triển khai chung: đơn giản để phát triển, kiểm thử và triển khai lúc đầu nhưng khó mở rộng từng phần và thay đổi nhỏ cũng phải triển khai lại tất cả. Microservices tách ứng dụng thành nhiều dịch vụ nhỏ độc lập, mỗi dịch vụ một nghiệp vụ, có thể phát triển, triển khai và mở rộng riêng, dùng công nghệ khác nhau. Đổi lại độ phức tạp tăng: giao tiếp qua mạng, dữ liệu phân tán, giám sát và triển khai khó hơn. Dự án nhỏ thường nên bắt đầu bằng monolith.",
+    "key_points": [
+      "monolith: một khối, đơn giản lúc đầu, khó mở rộng từng phần",
+      "microservices: dịch vụ nhỏ độc lập, triển khai và mở rộng riêng",
+      "đổi lại độ phức tạp vận hành tăng",
+      "dự án nhỏ nên bắt đầu bằng monolith"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:16:54+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "microservices-002",
+    "skill": "Microservices",
+    "levels": [
+      "junior"
+    ],
+    "question": "Các microservice giao tiếp với nhau bằng những cách nào?",
+    "reference_answer": "Giao tiếp đồng bộ: một service gọi trực tiếp service khác qua REST hoặc gRPC và chờ kết quả; đơn giản nhưng nếu service được gọi chậm hoặc lỗi thì ảnh hưởng dây chuyền. Giao tiếp bất đồng bộ: gửi sự kiện hoặc tin nhắn qua message broker như RabbitMQ hoặc Kafka, service nhận xử lý khi sẵn sàng; giảm phụ thuộc và chịu tải tốt hơn nhưng khó theo dõi luồng hơn. Thường có thêm API Gateway làm điểm vào duy nhất cho client, lo định tuyến, xác thực, giới hạn tốc độ.",
+    "key_points": [
+      "đồng bộ: REST, gRPC",
+      "bất đồng bộ: message broker (RabbitMQ, Kafka)",
+      "ưu nhược của từng cách",
+      "API Gateway là điểm vào duy nhất"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:16:56+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "microservices-003",
+    "skill": "Microservices",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Triển khai microservices gặp những thách thức nào? Khi nào không nên dùng?",
+    "reference_answer": "Thách thức chính: dữ liệu phân tán (mỗi service thường có cơ sở dữ liệu riêng nên khó đảm bảo giao dịch xuyên service, cần các mẫu như saga); gọi qua mạng nên có độ trễ và lỗi từng phần (cần timeout, retry, circuit breaker); khó gỡ lỗi nên cần ghi log tập trung và truy vết (tracing); triển khai và giám sát nhiều service cần tự động hoá (CI/CD, container). Không nên dùng khi đội nhỏ, sản phẩm mới chưa rõ ranh giới nghiệp vụ, vì chi phí vận hành vượt lợi ích.",
+    "key_points": [
+      "dữ liệu phân tán, giao dịch xuyên service (saga)",
+      "lỗi mạng: timeout, retry, circuit breaker",
+      "log tập trung và tracing",
+      "đội nhỏ, sản phẩm mới: chưa nên dùng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:17:16+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "kotlin-001",
+    "skill": "Kotlin",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "val và var trong Kotlin khác nhau thế nào? Null safety của Kotlin hoạt động ra sao?",
+    "reference_answer": "val khai báo biến chỉ đọc (gán một lần), var khai báo biến có thể gán lại; nên ưu tiên val. Kotlin phân biệt kiểu không null (String) và kiểu có thể null (String?) và trình biên dịch buộc phải xử lý trường hợp null, nên giảm hẳn NullPointerException. Các toán tử: ?. gọi an toàn (trả về null nếu đối tượng null), ?: (Elvis) đưa ra giá trị mặc định, !! khẳng định không null và sẽ ném lỗi nếu null nên hạn chế dùng.",
+    "key_points": [
+      "val chỉ đọc, var gán lại được",
+      "kiểu String và String? khác nhau",
+      "?. gọi an toàn, ?: giá trị mặc định",
+      "hạn chế !!"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:17:32+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "kotlin-002",
+    "skill": "Kotlin",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Data class trong Kotlin là gì? Nó khác class thường thế nào?",
+    "reference_answer": "Data class là lớp dùng chủ yếu để chứa dữ liệu, khai báo bằng từ khoá data, ví dụ data class User(val id: Int, val name: String). Trình biên dịch tự sinh equals, hashCode, toString, copy và các hàm componentN (để phân rã). Nhờ vậy hai đối tượng có cùng giá trị thì equals trả về true, in ra dễ đọc, và copy giúp tạo bản sao có sửa một vài thuộc tính. Class thường không có các hàm này (so sánh theo tham chiếu mặc định).",
+    "key_points": [
+      "khai báo bằng từ khoá data",
+      "tự sinh equals, hashCode, toString, copy",
+      "so sánh theo giá trị",
+      "class thường so sánh theo tham chiếu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:17:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "kotlin-003",
+    "skill": "Kotlin",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Extension function trong Kotlin là gì, bạn có thể cho ví dụ không?",
+    "reference_answer": "Extension function cho phép thêm hàm mới vào một lớp có sẵn mà không cần kế thừa hay sửa mã gốc. Ví dụ fun String.isValidEmail(): Boolean = contains('@') && contains('.'), sau đó gọi 'a@b.com'.isValidEmail(). Bên trong hàm, this là đối tượng được mở rộng. Lưu ý đây chỉ là cú pháp tiện lợi được giải quyết lúc biên dịch, hàm mở rộng không truy cập được thành viên private của lớp và không thật sự thay đổi lớp đó.",
+    "key_points": [
+      "thêm hàm cho lớp có sẵn không cần kế thừa",
+      "cú pháp fun Kiểu.tênHàm()",
+      "ví dụ cụ thể",
+      "không truy cập được thành viên private"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:17:52+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "kotlin-004",
+    "skill": "Kotlin",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Coroutine trong Kotlin là gì? Khác thread thế nào?",
+    "reference_answer": "Coroutine là cách viết code bất đồng bộ tuần tự dễ đọc: hàm suspend có thể tạm dừng mà không chặn luồng và tiếp tục sau đó. Coroutine rất nhẹ (có thể chạy hàng nghìn coroutine trên vài thread) trong khi thread tốn nhiều bộ nhớ và chi phí chuyển đổi. Chúng chạy trong một scope (viewModelScope, lifecycleScope trên Android) để tự huỷ khi không còn cần, và chọn Dispatcher phù hợp (Main cho giao diện, IO cho mạng và đĩa). Dùng cho gọi API, đọc cơ sở dữ liệu mà không làm đứng giao diện.",
+    "key_points": [
+      "code bất đồng bộ viết tuần tự, hàm suspend",
+      "nhẹ hơn thread nhiều",
+      "scope để huỷ đúng lúc",
+      "Dispatcher: Main và IO"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:17:53+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-native-001",
+    "skill": "React Native",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "React Native là gì? Nó khác React cho web ở điểm nào?",
+    "reference_answer": "React Native là framework dùng React và JavaScript (hoặc TypeScript) để xây ứng dụng di động chạy được trên cả Android và iOS từ một mã nguồn. Khác với React web, nó không render ra thẻ HTML mà dùng các component gốc như View, Text, Image, ScrollView, được ánh xạ thành thành phần giao diện native của từng nền tảng. Không có DOM và CSS như web, style viết bằng đối tượng JavaScript. Ưu điểm là phát triển nhanh một lần cho hai nền tảng, nhược điểm là một số tính năng đặc thù cần viết thêm mã native.",
+    "key_points": [
+      "React + JavaScript cho Android và iOS",
+      "component gốc: View, Text, Image",
+      "không có DOM/HTML, style bằng đối tượng JS",
+      "ưu: một mã nguồn; nhược: đôi khi cần mã native"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "noted",
+      "at": "2026-12-14T18:18:37+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-native-002",
+    "skill": "React Native",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bạn tạo giao diện và style trong React Native như thế nào? Flexbox khác web ở điểm nào?",
+    "reference_answer": "Style viết bằng StyleSheet.create với tên thuộc tính theo kiểu camelCase (backgroundColor, fontSize), đơn vị là số không có px. Bố cục dùng Flexbox nhưng mặc định flexDirection là column (còn trên web là row), và các phần tử mặc định có display: flex. Dùng justifyContent, alignItems để căn chỉnh, flex: 1 để chiếm hết không gian còn lại. Cần chú ý nhiều kích thước màn hình: dùng phần trăm, Dimensions hoặc useWindowDimensions, và SafeAreaView để tránh tai thỏ và thanh điều hướng.",
+    "key_points": [
+      "StyleSheet.create, camelCase, không có đơn vị px",
+      "flexDirection mặc định là column",
+      "justifyContent, alignItems, flex: 1",
+      "đa kích thước màn hình, SafeAreaView"
+    ],
+    "approved": false,
+    "reviewer_note": "s",
+    "origin": "claude_draft",
+    "review": {
+      "action": "noted",
+      "at": "2026-12-14T18:18:39+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-native-003",
+    "skill": "React Native",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "FlatList và ScrollView khác nhau thế nào? Vì sao nên dùng FlatList cho danh sách dài?",
+    "reference_answer": "ScrollView render tất cả phần tử con ngay lập tức nên với danh sách dài sẽ tốn bộ nhớ và chậm. FlatList chỉ render các phần tử đang hiển thị (và vùng lân cận) rồi tái sử dụng khi cuộn, nên mượt với dữ liệu lớn. FlatList cần data, renderItem và keyExtractor (khoá ổn định cho từng mục); còn hỗ trợ kéo để làm mới, tải thêm khi cuộn tới cuối (onEndReached). ScrollView phù hợp nội dung ngắn, số lượng ít.",
+    "key_points": [
+      "ScrollView render tất cả phần tử",
+      "FlatList chỉ render phần đang thấy",
+      "data, renderItem, keyExtractor",
+      "onEndReached và kéo để làm mới"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "noted",
+      "at": "2026-12-14T18:19:03+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "react-native-004",
+    "skill": "React Native",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Expo và React Native CLI (bare workflow) khác nhau thế nào? Khi nào chọn cái nào?",
+    "reference_answer": "Expo là bộ công cụ và nền tảng bao quanh React Native giúp bắt đầu rất nhanh: không cần cài Android Studio hay Xcode để thử, có sẵn nhiều thư viện (camera, thông báo, cảm biến), build và cập nhật qua dịch vụ đám mây. React Native CLI cho kiểm soát hoàn toàn mã native, phù hợp khi cần thư viện native tuỳ biến mà Expo chưa hỗ trợ. Hiện nay Expo hỗ trợ cả tuỳ biến native (development build, config plugin) nên thường là lựa chọn mặc định cho dự án mới và người mới học.",
+    "key_points": [
+      "Expo: bắt đầu nhanh, có sẵn thư viện, dịch vụ build",
+      "CLI: kiểm soát hoàn toàn mã native",
+      "chọn CLI khi cần module native đặc biệt",
+      "Expo là lựa chọn mặc định cho dự án mới"
+    ],
+    "approved": false,
+    "reviewer_note": "",
+    "origin": "claude_draft"
+  },
+  {
+    "id": "machine-learning-001",
+    "skill": "Machine Learning",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Học có giám sát, học không giám sát và học tăng cường khác nhau thế nào, bạn có thể cho ví dụ không?",
+    "reference_answer": "Học có giám sát dùng dữ liệu đã có nhãn để dạy mô hình dự đoán: phân loại (email spam hay không) và hồi quy (dự đoán giá nhà). Học không giám sát làm việc với dữ liệu không có nhãn để tìm cấu trúc ẩn, ví dụ phân cụm khách hàng theo hành vi mua hàng. Học tăng cường là tác tử tương tác với môi trường, nhận phần thưởng hoặc phạt và học chiến lược tối ưu, ví dụ chơi game hoặc điều khiển robot.",
+    "key_points": [
+      "có giám sát: dữ liệu có nhãn, phân loại và hồi quy",
+      "không giám sát: không nhãn, phân cụm",
+      "tăng cường: học từ phần thưởng",
+      "mỗi loại có ví dụ cụ thể"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:23:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "machine-learning-002",
+    "skill": "Machine Learning",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Overfitting và underfitting là gì? Bạn khắc phục như thế nào?",
+    "reference_answer": "Overfitting là mô hình học quá khớp dữ liệu huấn luyện (kể cả nhiễu) nên điểm trên tập huấn luyện cao nhưng kém trên dữ liệu mới. Underfitting là mô hình quá đơn giản nên kém ngay cả trên tập huấn luyện. Chống overfitting bằng cách thêm dữ liệu, đơn giản hoá mô hình, regularization (L1, L2), dropout với mạng nơ-ron, dừng sớm (early stopping), cross-validation. Chống underfitting bằng cách dùng mô hình phức tạp hơn, thêm đặc trưng, huấn luyện lâu hơn.",
+    "key_points": [
+      "overfitting: tốt trên train, kém trên dữ liệu mới",
+      "underfitting: kém cả trên train",
+      "giảm overfit: thêm dữ liệu, regularization, early stopping, cross-validation",
+      "giảm underfit: mô hình phức tạp hơn, thêm đặc trưng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:01+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "machine-learning-003",
+    "skill": "Machine Learning",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Vì sao phải chia dữ liệu thành tập train, validation và test? Data leakage là gì?",
+    "reference_answer": "Tập train dùng để huấn luyện mô hình, tập validation dùng để chọn siêu tham số và so sánh mô hình, tập test chỉ dùng một lần cuối để đánh giá khách quan khả năng với dữ liệu chưa từng thấy. Nếu dùng tập test để chỉnh mô hình thì kết quả bị lạc quan giả. Data leakage là khi thông tin từ ngoài tập huấn luyện (ví dụ tập test, hoặc cột chứa đáp án) lọt vào quá trình huấn luyện, khiến điểm cao giả tạo nhưng thực tế kém. Ví dụ chuẩn hoá dữ liệu trên toàn bộ dữ liệu trước khi chia là một dạng leakage. Cross-validation giúp đánh giá ổn định hơn khi dữ liệu ít.",
+    "key_points": [
+      "train: học, validation: chọn mô hình, test: đánh giá cuối",
+      "không dùng test để chỉnh mô hình",
+      "data leakage làm điểm cao giả",
+      "cross-validation khi dữ liệu ít"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:02+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "machine-learning-004",
+    "skill": "Machine Learning",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Các chỉ số accuracy, precision, recall và F1 là gì? Vì sao accuracy có thể gây hiểu lầm?",
+    "reference_answer": "Accuracy là tỉ lệ dự đoán đúng trên tổng số mẫu. Precision là trong các mẫu mô hình dự đoán dương, bao nhiêu thật sự dương; recall là trong các mẫu thật sự dương, mô hình tìm ra được bao nhiêu; F1 là trung bình điều hoà của precision và recall. Khi dữ liệu mất cân bằng (ví dụ 1% giao dịch gian lận), mô hình dự đoán tất cả là bình thường đã đạt accuracy 99% nhưng vô dụng, nên cần xem precision, recall hoặc F1. Chọn chỉ số theo bài toán: phát hiện bệnh ưu tiên recall, lọc thư rác quan tâm precision.",
+    "key_points": [
+      "accuracy, precision, recall, F1 giải thích đúng",
+      "accuracy sai lệch khi dữ liệu mất cân bằng",
+      "ví dụ gian lận 1%",
+      "chọn chỉ số theo bài toán"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:03+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "machine-learning-005",
+    "skill": "Machine Learning",
+    "levels": [
+      "junior"
+    ],
+    "question": "Hồi quy (regression) và phân loại (classification) khác nhau thế nào? Bạn biết những thuật toán nào?",
+    "reference_answer": "Hồi quy dự đoán một giá trị số liên tục như giá nhà, nhiệt độ; phân loại dự đoán một nhãn rời rạc như spam hay không, loại hoa. Thuật toán hồi quy thường gặp: linear regression, random forest regressor. Phân loại: logistic regression, k-nearest neighbors, decision tree, random forest, SVM, mạng nơ-ron; lưu ý logistic regression tuy có chữ regression nhưng dùng cho phân loại. Nên bắt đầu bằng mô hình đơn giản làm baseline rồi mới thử mô hình phức tạp.",
+    "key_points": [
+      "hồi quy: giá trị số liên tục; phân loại: nhãn rời rạc",
+      "ví dụ thuật toán cho mỗi loại",
+      "logistic regression dùng cho phân loại",
+      "bắt đầu từ baseline đơn giản"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:05+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "machine-learning-006",
+    "skill": "Machine Learning",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Tiền xử lý dữ liệu gồm những bước nào? Vì sao cần chuẩn hoá (scaling) và mã hoá biến phân loại?",
+    "reference_answer": "Các bước thường có: làm sạch dữ liệu (xử lý giá trị thiếu bằng cách điền trung bình hoặc trung vị hoặc loại bỏ, xử lý ngoại lai và trùng lặp), mã hoá biến phân loại (one-hot encoding, label encoding), chuẩn hoá các đặc trưng số, và tạo thêm đặc trưng (feature engineering). Chuẩn hoá (StandardScaler, MinMaxScaler) cần thiết cho các thuật toán dựa trên khoảng cách hoặc gradient như KNN, SVM, mạng nơ-ron, vì đặc trưng có thang đo lớn sẽ lấn át. Mô hình cây quyết định ít nhạy với thang đo. Phải fit bộ chuẩn hoá trên tập train rồi mới áp dụng cho test để tránh leakage.",
+    "key_points": [
+      "xử lý giá trị thiếu, ngoại lai, trùng lặp",
+      "mã hoá biến phân loại: one-hot",
+      "chuẩn hoá cho KNN, SVM, mạng nơ-ron",
+      "fit trên train rồi áp dụng cho test"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:06+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "power-bi-001",
+    "skill": "Power BI",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Power BI là gì? Quy trình tạo một báo cáo từ dữ liệu thô gồm những bước nào?",
+    "reference_answer": "Power BI là công cụ phân tích và trực quan hoá dữ liệu của Microsoft. Quy trình thường là: lấy dữ liệu từ các nguồn (Excel, cơ sở dữ liệu, API), làm sạch và biến đổi bằng Power Query, xây mô hình dữ liệu (các bảng và quan hệ), tạo các phép tính bằng DAX, thiết kế báo cáo với biểu đồ và bộ lọc (slicer), rồi xuất bản lên Power BI Service để chia sẻ và đặt lịch làm mới dữ liệu. Power BI Desktop dùng để xây dựng, Power BI Service trên nền web dùng để chia sẻ.",
+    "key_points": [
+      "lấy dữ liệu, làm sạch bằng Power Query",
+      "mô hình dữ liệu và DAX",
+      "báo cáo với biểu đồ và slicer",
+      "Desktop để xây dựng, Service để chia sẻ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:18+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "power-bi-002",
+    "skill": "Power BI",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "DAX là gì? Measure khác calculated column thế nào?",
+    "reference_answer": "DAX (Data Analysis Expressions) là ngôn ngữ công thức dùng để tính toán trong Power BI. Calculated column tính giá trị cho từng dòng của bảng ngay khi nạp dữ liệu và lưu trong mô hình (tốn bộ nhớ). Measure được tính lúc báo cáo hiển thị, tuỳ theo bộ lọc hiện tại nên linh hoạt và nhẹ hơn, ví dụ Tổng doanh thu = SUM(Sales[Amount]). Hàm hay gặp: SUM, COUNT, AVERAGE, CALCULATE (thay đổi ngữ cảnh lọc), DIVIDE. Với số liệu tổng hợp nên ưu tiên dùng measure.",
+    "key_points": [
+      "DAX là ngôn ngữ công thức của Power BI",
+      "calculated column: tính theo dòng, lưu trong mô hình",
+      "measure: tính lúc hiển thị, theo ngữ cảnh lọc",
+      "SUM, CALCULATE, DIVIDE"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:18+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "power-bi-003",
+    "skill": "Power BI",
+    "levels": [
+      "junior"
+    ],
+    "question": "Mô hình dữ liệu hình sao (star schema) là gì? Bảng fact và bảng dimension khác nhau thế nào?",
+    "reference_answer": "Star schema là cách tổ chức mô hình dữ liệu gồm một bảng fact ở giữa nối với nhiều bảng dimension xung quanh, nhìn như ngôi sao. Bảng fact chứa các sự kiện hoặc số liệu cần đo lường (doanh thu, số lượng, mỗi dòng là một giao dịch). Bảng dimension chứa thông tin mô tả để lọc và nhóm (khách hàng, sản phẩm, ngày). Các bảng nối bằng quan hệ một-nhiều từ dimension đến fact. Mô hình này giúp báo cáo nhanh, dễ hiểu và dễ viết DAX hơn so với một bảng phẳng lớn.",
+    "key_points": [
+      "một bảng fact ở giữa, nhiều bảng dimension",
+      "fact: số liệu đo lường; dimension: thông tin mô tả",
+      "quan hệ một-nhiều",
+      "nhanh, dễ hiểu hơn bảng phẳng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:19+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "excel-001",
+    "skill": "Excel",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "VLOOKUP dùng để làm gì? Nó có hạn chế gì và bạn có thể dùng hàm nào thay thế?",
+    "reference_answer": "VLOOKUP tìm một giá trị ở cột đầu tiên của vùng dữ liệu rồi trả về giá trị cùng dòng ở một cột chỉ định, ví dụ VLOOKUP(A2, Bảng, 3, FALSE) với FALSE là tìm khớp chính xác. Hạn chế: chỉ tìm được từ trái sang phải (giá trị tìm phải nằm ở cột đầu), phụ thuộc số thứ tự cột nên dễ sai khi thêm hoặc xoá cột. Có thể thay bằng INDEX kết hợp MATCH (linh hoạt hơn) hoặc XLOOKUP ở bản Excel mới, tìm theo cả hai chiều và mặc định khớp chính xác.",
+    "key_points": [
+      "VLOOKUP: tìm ở cột đầu, trả về cột chỉ định",
+      "tham số FALSE để khớp chính xác",
+      "hạn chế: chỉ tìm trái sang phải, phụ thuộc số cột",
+      "thay bằng INDEX/MATCH hoặc XLOOKUP"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:34+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "excel-002",
+    "skill": "Excel",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "PivotTable trong Excel là gì và dùng để làm gì?",
+    "reference_answer": "PivotTable là công cụ tổng hợp và phân tích nhanh một bảng dữ liệu lớn mà không cần viết công thức: kéo thả các trường vào các vùng Rows (hàng), Columns (cột), Values (giá trị) và Filters (bộ lọc). Ví dụ từ bảng bán hàng có thể xem tổng doanh thu theo từng khu vực và theo tháng chỉ trong vài giây. Dữ liệu nguồn nên là một bảng sạch, mỗi cột có tiêu đề; khi dữ liệu nguồn thay đổi cần làm mới (Refresh) PivotTable. Có thể thêm biểu đồ từ PivotTable (PivotChart) và bộ lọc Slicer.",
+    "key_points": [
+      "tổng hợp nhanh dữ liệu bằng kéo thả",
+      "vùng Rows, Columns, Values, Filters",
+      "ví dụ doanh thu theo khu vực và tháng",
+      "làm mới khi dữ liệu nguồn đổi"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:24:35+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "excel-003",
+    "skill": "Excel",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Các hàm điều kiện như IF, SUMIF, COUNTIF dùng thế nào? Tham chiếu tuyệt đối và tương đối khác nhau ra sao?",
+    "reference_answer": "IF(điều kiện, giá trị nếu đúng, giá trị nếu sai) trả về kết quả theo điều kiện. COUNTIF đếm số ô thoả điều kiện, SUMIF cộng các ô thoả điều kiện, ví dụ SUMIF(B:B, \"Hà Nội\", C:C) cộng doanh thu của Hà Nội; SUMIFS và COUNTIFS dùng cho nhiều điều kiện. Tham chiếu tương đối (A1) thay đổi khi sao chép công thức sang ô khác, tham chiếu tuyệt đối ($A$1) giữ cố định ô đó, hữu ích khi cố định một ô hằng số như thuế suất; phím F4 để chuyển nhanh giữa các kiểu.",
+    "key_points": [
+      "IF, COUNTIF, SUMIF, nhiều điều kiện dùng SUMIFS/COUNTIFS",
+      "ví dụ cụ thể",
+      "tương đối (A1) và tuyệt đối ($A$1)",
+      "phím F4 chuyển kiểu tham chiếu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:25:00+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-001",
+    "skill": "Quality Assurance",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "QA, QC và Testing khác nhau thế nào?",
+    "reference_answer": "QA (Quality Assurance) là hoạt động đảm bảo chất lượng ở mức quy trình, nhằm ngăn lỗi xảy ra từ đầu, như xây dựng quy trình, chuẩn mực, đánh giá mã nguồn. QC (Quality Control) là kiểm soát chất lượng sản phẩm, phát hiện lỗi trong sản phẩm đã làm ra. Testing là một hoạt động của QC: thực thi sản phẩm để tìm lỗi. Nói ngắn gọn: QA hướng quy trình và phòng ngừa, QC và Testing hướng sản phẩm và phát hiện.",
+    "key_points": [
+      "QA: quy trình, phòng ngừa lỗi",
+      "QC: kiểm soát sản phẩm, phát hiện lỗi",
+      "Testing là một phần của QC",
+      "ví dụ minh hoạ"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:32:24+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-002",
+    "skill": "Quality Assurance",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Các mức kiểm thử (unit, integration, system, acceptance) và kiểm thử hộp đen, hộp trắng khác nhau thế nào?",
+    "reference_answer": "Unit test kiểm thử từng hàm hoặc lớp nhỏ, thường do lập trình viên viết. Integration test kiểm tra các module làm việc cùng nhau. System test kiểm thử toàn bộ hệ thống như người dùng cuối. Acceptance test (UAT) do khách hàng hoặc người dùng xác nhận sản phẩm đạt yêu cầu. Kiểm thử hộp đen chỉ dựa vào đầu vào và đầu ra theo yêu cầu, không cần biết mã nguồn; hộp trắng dựa trên cấu trúc mã nguồn bên trong (ví dụ phủ các nhánh lệnh).",
+    "key_points": [
+      "unit, integration, system, acceptance",
+      "ai thường làm mỗi mức",
+      "hộp đen: chỉ nhìn đầu vào/đầu ra",
+      "hộp trắng: dựa vào mã nguồn"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:32:32+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-003",
+    "skill": "Quality Assurance",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Một test case gồm những thành phần nào, và bạn có thể viết ví dụ cho chức năng đăng nhập không?",
+    "reference_answer": "Một test case thường gồm: mã test case, tiêu đề, điều kiện tiên quyết, các bước thực hiện, dữ liệu kiểm thử, kết quả mong đợi và kết quả thực tế, trạng thái (Pass/Fail). Ví dụ đăng nhập: bước 1 mở trang đăng nhập, bước 2 nhập email hợp lệ và mật khẩu đúng, bước 3 bấm Đăng nhập, kết quả mong đợi chuyển tới trang chủ. Nên viết cả trường hợp bất thường: sai mật khẩu, để trống trường, email sai định dạng, tài khoản bị khoá.",
+    "key_points": [
+      "mã, tiêu đề, điều kiện tiên quyết, bước, dữ liệu, kết quả mong đợi",
+      "ví dụ đăng nhập đúng",
+      "trường hợp bất thường: sai mật khẩu, để trống, sai định dạng",
+      "trạng thái Pass/Fail"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:32:33+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-004",
+    "skill": "Quality Assurance",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Một báo cáo lỗi (bug report) tốt gồm những gì? Severity và priority khác nhau thế nào?",
+    "reference_answer": "Báo cáo lỗi tốt có tiêu đề ngắn gọn rõ ràng, môi trường (trình duyệt, thiết bị, phiên bản), các bước tái hiện, kết quả mong đợi và kết quả thực tế, kèm ảnh chụp màn hình hoặc video và log nếu có. Severity là mức độ nghiêm trọng của lỗi với hệ thống (sập ứng dụng là cao, lỗi chính tả là thấp). Priority là mức ưu tiên cần sửa, do nghiệp vụ quyết định: lỗi chính tả trên logo ở trang chủ có severity thấp nhưng có thể priority cao. Vòng đời lỗi: New, Assigned, Fixed, Retest, Closed hoặc Reopened.",
+    "key_points": [
+      "tiêu đề, môi trường, bước tái hiện, kết quả mong đợi và thực tế, ảnh/log",
+      "severity: mức nghiêm trọng",
+      "priority: mức ưu tiên sửa",
+      "vòng đời lỗi"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:32:35+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-005",
+    "skill": "Quality Assurance",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Kỹ thuật phân vùng tương đương (equivalence partitioning) và phân tích giá trị biên (boundary value analysis) là gì, bạn có thể cho ví dụ không?",
+    "reference_answer": "Phân vùng tương đương chia dữ liệu đầu vào thành các nhóm mà hệ thống xử lý giống nhau, chỉ cần thử một giá trị đại diện của mỗi nhóm để giảm số test case. Phân tích giá trị biên tập trung vào các giá trị ở biên của mỗi nhóm vì lỗi hay xảy ra ở đó. Ví dụ ô tuổi chấp nhận từ 18 đến 60: các nhóm là dưới 18 (không hợp lệ), từ 18 đến 60 (hợp lệ), trên 60 (không hợp lệ); các giá trị biên cần thử là 17, 18, 19, 59, 60, 61.",
+    "key_points": [
+      "phân vùng tương đương: một đại diện cho mỗi nhóm",
+      "giá trị biên: thử quanh biên",
+      "ví dụ tuổi từ 18 đến 60",
+      "giảm số test case mà vẫn phủ tốt"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:32:36+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-006",
+    "skill": "Quality Assurance",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Regression testing, smoke testing và sanity testing khác nhau thế nào?",
+    "reference_answer": "Smoke testing là bộ test nhanh, nông trên các chức năng quan trọng nhất sau khi có bản build mới, để quyết định bản build có đủ ổn định để tiếp tục kiểm thử hay không. Sanity testing là kiểm tra nhanh và tập trung vào phần vừa được sửa hoặc thêm để chắc chắn nó hoạt động hợp lý. Regression testing kiểm tra lại rộng hơn để chắc rằng thay đổi mới không làm hỏng các chức năng cũ; thường được tự động hoá vì phải lặp lại nhiều lần.",
+    "key_points": [
+      "smoke: nhanh, nông, kiểm tra bản build có ổn định -",
+      "sanity: rộng, sâu, tập trung vào phần vừa sửa -",
+      "regression: kiểm tra chức năng cũ không bị hỏng -",
+      "regression thường tự động hoá"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "edited",
+      "at": "2026-12-14T18:36:36+00:00",
+      "edited": [
+        "key_points"
+      ]
+    }
+  },
+  {
+    "id": "quality-assurance-007",
+    "skill": "Quality Assurance",
+    "levels": [
+      "junior"
+    ],
+    "question": "Khi nào nên kiểm thử tự động? Bạn biết những công cụ nào như Selenium, Playwright, Cypress, Postman?",
+    "reference_answer": "Nên tự động hoá các test lặp lại nhiều lần và ổn định như regression, smoke test, kiểm thử API, dữ liệu lớn; không nên tự động hoá test chạy một lần, giao diện thay đổi liên tục hoặc cần đánh giá cảm nhận của con người (kiểm thử khám phá). Selenium, Playwright và Cypress dùng để tự động hoá kiểm thử giao diện web trên trình duyệt; Postman kiểm thử API; JUnit, pytest, Jest dùng cho unit test. Test tự động cần bảo trì, nên tự động hoá có chọn lọc, tích hợp chạy trong CI.",
+    "key_points": [
+      "nên tự động hoá test lặp lại và ổn định",
+      "không tự động hoá mọi thứ",
+      "công cụ giao diện: Selenium, Playwright, Cypress; API: Postman",
+      "chạy trong CI, cần bảo trì"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:31+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "quality-assurance-008",
+    "skill": "Quality Assurance",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Bạn kiểm thử một API như thế nào, ví dụ với Postman? Cần kiểm tra những gì?",
+    "reference_answer": "Gửi request đúng phương thức và đường dẫn rồi kiểm tra: mã trạng thái (200, 201, 400, 401, 404...), nội dung và cấu trúc JSON trả về (đúng trường, đúng kiểu dữ liệu), header, thời gian phản hồi. Cần cả trường hợp bình thường và bất thường: thiếu hoặc sai dữ liệu đầu vào, không có token hoặc token hết hạn, không đủ quyền, dữ liệu trùng, giá trị biên. Trong Postman có thể viết script kiểm tra tự động, dùng biến môi trường (địa chỉ, token), và chạy cả bộ bằng Collection Runner hoặc đưa vào CI. Ngoài chức năng còn có thể kiểm tra hiệu năng và bảo mật cơ bản.",
+    "key_points": [
+      "kiểm tra mã trạng thái, JSON, header, thời gian phản hồi",
+      "trường hợp bất thường: thiếu dữ liệu, sai token, không đủ quyền",
+      "biến môi trường và script kiểm tra trong Postman",
+      "chạy hàng loạt, đưa vào CI"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:39+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "git-001",
+    "skill": "Git",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Git khác GitHub thế nào? Bạn dùng những lệnh Git cơ bản nào hằng ngày?",
+    "reference_answer": "Git là hệ thống quản lý phiên bản phân tán chạy trên máy bạn, lưu lịch sử thay đổi của mã nguồn. GitHub là dịch vụ lưu trữ kho Git trên mạng, thêm tính năng cộng tác như pull request, issue. Lệnh cơ bản: git clone (tải kho về), git status (xem trạng thái), git add (đưa thay đổi vào vùng chờ), git commit -m (lưu một phiên bản), git push (đẩy lên kho từ xa), git pull (kéo thay đổi mới về), git log (xem lịch sử), git branch và git checkout hoặc git switch (làm việc với nhánh).",
+    "key_points": [
+      "Git là công cụ quản lý phiên bản, GitHub là dịch vụ lưu trữ",
+      "clone, status, add, commit, push, pull, log",
+      "branch và switch",
+      "commit message rõ ràng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "git-002",
+    "skill": "Git",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Nhánh (branch) trong Git dùng để làm gì? Quy trình làm việc nhóm với feature branch và pull request ra sao?",
+    "reference_answer": "Nhánh cho phép phát triển tính năng hoặc sửa lỗi riêng mà không ảnh hưởng nhánh chính (main). Quy trình phổ biến: cập nhật nhánh main, tạo nhánh mới cho công việc (feature/login), commit nhiều lần trên nhánh đó, đẩy lên kho từ xa rồi mở pull request để đồng đội xem xét (code review) và chạy kiểm tra tự động, sau khi được duyệt thì merge vào main. Nhánh chính nên luôn ở trạng thái chạy được; nên đặt tên nhánh có ý nghĩa và xoá nhánh đã merge.",
+    "key_points": [
+      "nhánh để làm việc riêng, không ảnh hưởng main",
+      "tạo nhánh, commit, push, mở pull request",
+      "code review rồi merge",
+      "main luôn ổn định, đặt tên nhánh có ý nghĩa"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:42+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "git-003",
+    "skill": "Git",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "git merge và git rebase khác nhau thế nào? Khi nào không nên rebase?",
+    "reference_answer": "Merge hợp nhất hai nhánh bằng cách tạo một commit hợp nhất, giữ nguyên lịch sử đúng như đã xảy ra nên an toàn nhưng lịch sử có thể rối. Rebase 'đặt lại' các commit của nhánh bạn lên đầu nhánh đích, cho lịch sử thẳng và gọn nhưng viết lại lịch sử (các commit có mã mới). Không nên rebase các nhánh đã đẩy lên và người khác đang dùng chung vì sẽ gây xung đột lịch sử cho đồng đội. Quy ước thường dùng: rebase nhánh cá nhân của mình trước khi mở pull request, merge khi đưa vào nhánh chung.",
+    "key_points": [
+      "merge: tạo commit hợp nhất, giữ lịch sử",
+      "rebase: đặt lại commit, lịch sử thẳng",
+      "không rebase nhánh dùng chung",
+      "quy ước dùng trong nhóm"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:43+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "git-004",
+    "skill": "Git",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Khi gặp xung đột (merge conflict) bạn xử lý thế nào? git reset và git revert khác nhau ra sao?",
+    "reference_answer": "Xung đột xảy ra khi hai nhánh sửa cùng vị trí của một file. Git đánh dấu vùng xung đột bằng <<<<<<<, =======, >>>>>>>; bạn mở file, quyết định giữ phần nào (hoặc kết hợp cả hai), xoá các dấu đó, rồi git add và git commit để hoàn tất. Nên trao đổi với người viết đoạn kia nếu chưa chắc. git reset đưa nhánh quay về commit cũ và bỏ các commit sau đó (viết lại lịch sử, chỉ nên dùng cho commit chưa đẩy lên). git revert tạo một commit mới đảo ngược thay đổi của commit cũ, an toàn với nhánh dùng chung.",
+    "key_points": [
+      "dấu hiệu xung đột <<<<<<<, =======, >>>>>>>",
+      "sửa tay rồi add và commit",
+      "reset viết lại lịch sử, chỉ cho commit chưa push",
+      "revert tạo commit đảo ngược, an toàn cho nhánh chung"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:44+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "oop-001",
+    "skill": "OOP",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Class và object khác nhau thế nào? Constructor dùng để làm gì? Thành viên static khác thành viên của đối tượng ra sao?",
+    "reference_answer": "Class là bản thiết kế định nghĩa thuộc tính và phương thức; object là một thể hiện cụ thể được tạo từ class, mỗi object có dữ liệu riêng. Constructor là hàm đặc biệt chạy khi tạo object, dùng để khởi tạo giá trị ban đầu. Thành viên của đối tượng (instance) gắn với từng object; thành viên static thuộc về chính class và dùng chung cho mọi object, gọi qua tên class (ví dụ Math.max). Ví dụ class SinhVien có thuộc tính ten, mỗi object là một sinh viên khác nhau.",
+    "key_points": [
+      "class là bản thiết kế, object là thể hiện",
+      "constructor khởi tạo giá trị ban đầu",
+      "static thuộc về class, dùng chung",
+      "ví dụ cụ thể"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:45+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "oop-002",
+    "skill": "OOP",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Overloading và overriding khác nhau thế nào?",
+    "reference_answer": "Overloading (nạp chồng) là định nghĩa nhiều phương thức cùng tên trong cùng một lớp nhưng khác danh sách tham số (số lượng hoặc kiểu), trình biên dịch chọn phương thức phù hợp lúc biên dịch (đa hình lúc biên dịch). Overriding (ghi đè) là lớp con định nghĩa lại phương thức đã có ở lớp cha với cùng tên và tham số để thay đổi hành vi, phương thức nào được gọi sẽ quyết định lúc chạy theo kiểu thực của đối tượng (đa hình lúc chạy). Ví dụ lớp Animal có speak(), lớp Dog ghi đè speak() để in ra tiếng sủa.",
+    "key_points": [
+      "overloading: cùng tên, khác tham số, cùng một lớp",
+      "overriding: lớp con định nghĩa lại phương thức của lớp cha",
+      "overloading quyết định lúc biên dịch, overriding lúc chạy",
+      "ví dụ Animal và Dog"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:46+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "oop-003",
+    "skill": "OOP",
+    "levels": [
+      "junior"
+    ],
+    "question": "Kế thừa (inheritance) và hợp thành (composition) khác nhau thế nào? Vì sao nhiều người khuyên ưu tiên composition?",
+    "reference_answer": "Kế thừa biểu diễn quan hệ 'là một' (Dog là một Animal): lớp con dùng lại code của lớp cha. Composition biểu diễn quan hệ 'có một' (Car có một Engine): một lớp chứa đối tượng của lớp khác và uỷ quyền công việc cho nó. Kế thừa tạo ràng buộc chặt giữa lớp con và lớp cha, thay đổi lớp cha dễ làm hỏng lớp con và cây kế thừa sâu khó hiểu. Composition linh hoạt hơn vì có thể thay đổi thành phần lúc chạy và dễ kiểm thử, nên nguyên tắc thường được nêu là ưu tiên composition hơn kế thừa, dùng kế thừa khi quan hệ 'là một' thật sự rõ ràng.",
+    "key_points": [
+      "kế thừa: quan hệ là một",
+      "composition: quan hệ có một, uỷ quyền",
+      "kế thừa gắn kết chặt, cây sâu khó bảo trì",
+      "ưu tiên composition, kế thừa khi thật sự là một"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:47+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "oop-004",
+    "skill": "OOP",
+    "levels": [
+      "junior",
+      "mid"
+    ],
+    "question": "Các nguyên tắc SOLID là gì, bạn có thể giải thích ngắn gọn từng chữ không?",
+    "reference_answer": "S - Single Responsibility: mỗi lớp chỉ có một lý do để thay đổi. O - Open/Closed: mở để mở rộng, đóng với sửa đổi (thêm hành vi mới bằng cách thêm code, không sửa code cũ). L - Liskov Substitution: lớp con phải thay thế được lớp cha mà chương trình vẫn đúng. I - Interface Segregation: nhiều interface nhỏ, chuyên biệt tốt hơn một interface lớn bắt lớp cài đặt những thứ không dùng. D - Dependency Inversion: phụ thuộc vào trừu tượng (interface) thay vì cài đặt cụ thể, thường thực hiện bằng dependency injection. Mục đích là code dễ bảo trì, mở rộng và kiểm thử.",
+    "key_points": [
+      "S: một trách nhiệm",
+      "O: mở rộng không sửa đổi",
+      "L: lớp con thay thế được lớp cha",
+      "I và D: interface nhỏ, phụ thuộc vào trừu tượng"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:47+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "data-structures-001",
+    "skill": "Data Structures",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Mảng (array) và danh sách liên kết (linked list) khác nhau thế nào về truy cập và chèn xoá?",
+    "reference_answer": "Mảng lưu các phần tử liền nhau trong bộ nhớ nên truy cập theo chỉ số rất nhanh (O(1)), nhưng chèn hoặc xoá ở giữa phải dịch chuyển các phần tử (O(n)) và kích thước thường cố định. Danh sách liên kết gồm các nút, mỗi nút chứa dữ liệu và con trỏ tới nút kế tiếp; chèn hoặc xoá nhanh (O(1)) khi đã có nút cần thao tác, nhưng truy cập một vị trí phải duyệt từ đầu (O(n)) và tốn thêm bộ nhớ cho con trỏ. Chọn mảng khi truy cập theo chỉ số nhiều, liên kết khi chèn xoá nhiều.",
+    "key_points": [
+      "mảng: liền nhau, truy cập O(1), chèn xoá giữa O(n)",
+      "liên kết: nút và con trỏ, chèn xoá O(1) khi có nút, truy cập O(n)",
+      "so sánh bộ nhớ",
+      "chọn theo thao tác chủ yếu"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:50+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "data-structures-002",
+    "skill": "Data Structures",
+    "levels": [
+      "intern",
+      "entry"
+    ],
+    "question": "Stack và queue khác nhau thế nào, và mỗi loại có ứng dụng gì?",
+    "reference_answer": "Stack (ngăn xếp) hoạt động theo nguyên tắc vào sau ra trước (LIFO): thêm (push) và lấy (pop) cùng một đầu. Ứng dụng: nút Undo, lịch sử trang trước đó, kiểm tra ngoặc cân bằng, ngăn xếp gọi hàm khi đệ quy. Queue (hàng đợi) theo nguyên tắc vào trước ra trước (FIFO): thêm ở cuối, lấy ở đầu. Ứng dụng: hàng đợi in ấn, hàng đợi công việc, duyệt đồ thị theo chiều rộng (BFS).",
+    "key_points": [
+      "stack: LIFO, push và pop",
+      "ứng dụng: undo, kiểm tra ngoặc, đệ quy",
+      "queue: FIFO",
+      "ứng dụng: hàng đợi công việc, BFS"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:38:51+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "data-structures-003",
+    "skill": "Data Structures",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Bảng băm (hash table) hoạt động thế nào? Vì sao tra cứu trung bình là O(1)? Xung đột (collision) xử lý ra sao?",
+    "reference_answer": "Bảng băm dùng hàm băm biến khoá thành một chỉ số trong mảng và lưu giá trị ở đó, nên tra cứu, thêm, xoá trung bình chỉ mất thời gian không đổi O(1), không phụ thuộc số phần tử. Xung đột là khi hai khoá khác nhau cho cùng chỉ số; cách xử lý phổ biến là chaining (mỗi ô là một danh sách các phần tử) hoặc open addressing (tìm ô trống kế tiếp). Khi quá nhiều xung đột hiệu năng có thể rơi về O(n) trong trường hợp xấu nhất, nên bảng băm tự mở rộng khi đầy. Là nền tảng của dict trong Python, HashMap trong Java, Object và Map trong JavaScript.",
+    "key_points": [
+      "hàm băm biến khoá thành chỉ số mảng",
+      "tra cứu trung bình O(1)",
+      "xử lý xung đột: chaining, open addressing",
+      "ví dụ dict, HashMap"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:40:01+00:00",
+      "edited": []
+    }
+  },
+  {
+    "id": "data-structures-004",
+    "skill": "Data Structures",
+    "levels": [
+      "entry",
+      "junior"
+    ],
+    "question": "Big-O là gì, và độ phức tạp của tìm kiếm tuần tự, tìm kiếm nhị phân và các thuật toán sắp xếp phổ biến là bao nhiêu?",
+    "reference_answer": "Big-O mô tả tốc độ tăng của thời gian chạy (hoặc bộ nhớ) khi kích thước dữ liệu n tăng, bỏ qua hằng số, thường xét trường hợp xấu nhất. Các mức hay gặp: O(1) không đổi, O(log n), O(n), O(n log n), O(n²). Tìm kiếm tuần tự là O(n); tìm kiếm nhị phân là O(log n) nhưng yêu cầu dữ liệu đã được sắp xếp. Sắp xếp: bubble sort, insertion sort là O(n²); merge sort luôn O(n log n); quick sort trung bình O(n log n), xấu nhất O(n²). Khi chọn giải pháp cần cân nhắc cả thời gian và bộ nhớ.",
+    "key_points": [
+      "Big-O mô tả tốc độ tăng theo n",
+      "O(1), O(log n), O(n), O(n log n), O(n²)",
+      "tìm kiếm tuần tự O(n), nhị phân O(log n) cần dữ liệu sắp xếp",
+      "bubble/insertion O(n²), merge và quick sort O(n log n)"
+    ],
+    "approved": true,
+    "reviewer_note": "",
+    "origin": "claude_draft",
+    "review": {
+      "action": "approved",
+      "at": "2026-12-14T18:40:03+00:00",
+      "edited": []
+    }
+  }
+]

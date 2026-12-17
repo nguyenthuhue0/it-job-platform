@@ -1,0 +1,731 @@
+[
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn nắm đúng bản chất Virtual DOM, reconciliation và lý do key, có ví dụ thực tế về lỗi dùng index; chỉ cần chính xác hơn khi nói về hiệu năng và bổ sung điều kiện an toàn của key.",
+    "improvements": [
+      "Câu 'nhanh hơn thao tác DOM trực tiếp' hơi tuyệt đối. Lợi ích thực sự là gom cập nhật và chỉ sửa phần cần thiết, không phải lúc nào cũng nhanh hơn; bạn nên nói rõ điều này.",
+      "Chưa nêu key phải duy nhất trong cùng một danh sách anh em (sibling) và trùng key có thể gây cảnh báo hoặc render sai.",
+      "Chưa nói rõ đánh đổi: dùng index chỉ ổn khi danh sách tĩnh, không thay đổi thứ tự và không có state trong item."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.826679706573486,
+    "id": "GR01a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 5.2,
+    "criteria": {
+      "relevance": 7.0,
+      "depth": 4.0,
+      "structure": 4.0,
+      "clarity": 6.0
+    },
+    "comment": "Bạn trả lời đúng hướng nhưng còn sơ sài, cần giải thích rõ reconciliation và vai trò của key kèm ví dụ thực tế từ đồ án để ghi điểm hơn.",
+    "improvements": [
+      "Phần key chỉ nói chung chung là để React phân biệt phần tử, chưa giải thích key giúp React giữ đúng phần tử khi thêm, xoá hoặc đổi chỗ",
+      "Chưa nêu yêu cầu key phải ổn định và duy nhất (thường dùng id), cũng chưa cảnh báo dùng index gây lỗi hiển thị và mất state khi danh sách thay đổi",
+      "Mô tả Virtual DOM là bản sao của DOM thật hơi thiếu chính xác; nên nói rõ đó là cây đối tượng JavaScript và React chỉ cập nhật phần khác biệt vào DOM thật"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 8.084176778793335,
+    "id": "GR01b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 2.2,
+    "criteria": {
+      "relevance": 2.0,
+      "depth": 2.0,
+      "structure": 2.0,
+      "clarity": 3.0
+    },
+    "comment": "Bạn cần củng cố kiến thức nền về Virtual DOM và key trước khi phỏng vấn, vì hiện tại có hai nhận định sai về bản chất của React.",
+    "improvements": [
+      "Định nghĩa Virtual DOM sai: Virtual DOM là cây đối tượng JavaScript trong bộ nhớ, không phải DOM chạy trên server, và không nhằm mục đích tải nhanh hơn.",
+      "Chưa nêu cơ chế reconciliation: React so sánh cây mới với cây cũ rồi chỉ cập nhật phần DOM thật có thay đổi.",
+      "Nhận định key không quan trọng là sai: key giúp React nhận diện phần tử thêm, xoá hay đổi chỗ, và dùng index khi danh sách thay đổi thứ tự có thể gây lỗi hiển thị hoặc mất state của component con."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.764086008071899,
+    "depth_ok": 1.0,
+    "id": "GR01c",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 6.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 4.0,
+      "clarity": 7.0
+    },
+    "comment": "Bạn nắm đúng bản chất Virtual DOM và vai trò của key, nhưng nên bổ sung ví dụ cụ thể về lỗi khi dùng index và cấu trúc câu trả lời rõ hơn để gây ấn tượng tốt hơn.",
+    "improvements": [
+      "Chưa nói rõ hậu quả cụ thể khi dùng index: React gán nhầm state của component con, dẫn tới hiển thị sai hoặc mất dữ liệu nhập trong form. Bạn nên nêu một ví dụ cụ thể.",
+      "Câu trả lời là một đoạn liền mạch, chưa tách thành hai phần Virtual DOM và key, nên khó theo dõi khi phỏng vấn.",
+      "Chưa nêu đánh đổi: index vẫn có thể dùng an toàn với danh sách tĩnh, không sắp xếp và không chèn xoá; key chỉ cần duy nhất trong cùng một danh sách."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 9.748767137527466,
+    "id": "GR01d",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn nắm đúng bản chất và có ví dụ cụ thể, nhưng nên bổ sung null/undefined, lý do chọn === và cấu trúc trình bày rõ hơn.",
+    "improvements": [
+      "Thiếu ví dụ kinh điển như null == undefined là true, nên phần giải thích về ép kiểu chưa đầy đủ.",
+      "Khuyên dùng === nhưng chưa giải thích lý do sâu hơn, ví dụ vì sao lỗi ngầm do ép kiểu khó phát hiện khi debug.",
+      "Chưa nhắc Object.is như một cách so sánh khác để xử lý NaN, nên hiểu biết về công cụ còn hạn chế."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.073086977005005,
+    "id": "GR02a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.5,
+    "criteria": {
+      "relevance": 5.0,
+      "depth": 3.0,
+      "structure": 2.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn nắm đúng hướng khi chọn === nhưng câu trả lời còn quá ngắn, cần giải thích cơ chế ép kiểu, đưa ví dụ cụ thể và nhắc NaN để thể hiện chiều sâu.",
+    "improvements": [
+      "Chưa giải thích == có ép kiểu trước khi so sánh, nên câu trả lời thiếu cơ chế cốt lõi",
+      "Chưa có ví dụ như 0 == '0' hay null == undefined để minh họa kết quả khó đoán",
+      "Chưa nhắc trường hợp đặc biệt NaN và cách kiểm tra bằng Number.isNaN hoặc Object.is"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 5.878030776977539,
+    "id": "GR02b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.0,
+    "criteria": {
+      "relevance": 3.0,
+      "depth": 2.0,
+      "structure": 3.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn đang hiểu sai bản chất của == và ===, cần học lại phần ép kiểu và các ví dụ đặc biệt trước khi phỏng vấn kỹ thuật.",
+    "improvements": [
+      "Bạn nói == chỉ dùng để so sánh số còn === chỉ dùng cho chuỗi, điều này sai. Cả == và === đều so sánh được mọi kiểu dữ liệu, khác nhau ở chỗ == có ép kiểu còn === thì không.",
+      "Bạn chưa nêu cơ chế ép kiểu của ==, nên chưa giải thích được vì sao kết quả có thể bất ngờ, ví dụ 0 == '0' là true hay null == undefined là true.",
+      "Bạn chưa nhắc đến trường hợp đặc biệt NaN và cách kiểm tra bằng Number.isNaN hoặc Object.is."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.460204124450684,
+    "depth_ok": 1.0,
+    "id": "GR02c",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn nắm đúng bản chất và có ví dụ SQL rõ ràng; để tốt hơn, hãy giải thích thêm thứ tự thực thi và tóm tắt ngắn gọn khác biệt cốt lõi.",
+    "improvements": [
+      "Chưa nêu rõ thứ tự thực thi (FROM, WHERE, GROUP BY, HAVING, SELECT), nên phần giải thích WHERE và HAVING còn thiếu lý do cơ chế.",
+      "Chưa giải thích ví dụ theo từng bước hay nêu kết quả đầu ra, nên người nghe phải tự suy ra vì sao HAVING COUNT(*) > 5 lọc được nhóm.",
+      "Cấu trúc đi thẳng vào định nghĩa, chưa có câu mở đầu hoặc kết luận để tóm tắt khác biệt cốt lõi."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 8.739794254302979,
+    "id": "GR03a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.5,
+    "criteria": {
+      "relevance": 5.0,
+      "depth": 2.0,
+      "structure": 3.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn trả lời đúng về GROUP BY nhưng hiểu sai bản chất WHERE và HAVING, cần nắm rõ thứ tự lọc dòng trước và lọc nhóm sau khi gom.",
+    "improvements": [
+      "Nhận định HAVING là cách viết khác của WHERE khi có GROUP BY là sai; hai mệnh đề này khác nhau về thời điểm lọc",
+      "WHERE lọc từng dòng trước khi gom nhóm nên không dùng được hàm tổng hợp; HAVING lọc các nhóm sau khi tổng hợp và dùng được COUNT, SUM, AVG",
+      "Chưa nêu ví dụ minh họa cho HAVING, ví dụ như chỉ giữ khách có trên 5 đơn"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 5.833852052688599,
+    "depth_ok": 1.0,
+    "id": "GR03b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 2.0,
+    "criteria": {
+      "relevance": 1.0,
+      "depth": 1.0,
+      "structure": 2.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn chưa trả lời câu hỏi kỹ thuật nên điểm kiến thức còn thấp; hãy ôn lại WHERE, HAVING và GROUP BY và luyện trả lời trực tiếp, kèm ví dụ.",
+    "improvements": [
+      "Bạn chưa trả lời câu hỏi: không nêu được sự khác nhau giữa WHERE và HAVING.",
+      "Bạn chưa giải thích GROUP BY dùng để làm gì, như gom nhóm các dòng để dùng hàm COUNT, SUM, AVG.",
+      "Bạn nên đưa ví dụ SQL cụ thể, ví dụ đếm số đơn theo khách hàng, để chứng minh kiến thức."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 5.430161952972412,
+    "id": "GR03c",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn trả lời đúng bản chất và đủ các ý chính, nếu thêm ví dụ hệ quả cụ thể và cấu trúc rõ hơn thì câu trả lời sẽ thuyết phục hơn.",
+    "improvements": [
+      "Chưa nêu rõ chữ ký của error handler (err, req, res, next) và vì sao nó phải đặt cuối cùng.",
+      "Chưa giải thích hệ quả cụ thể khi sai thứ tự, ví dụ req.body bị undefined nếu express.json đặt sau route.",
+      "Chưa nói rõ middleware có thể gắn cho toàn app hoặc cho một route riêng, và chưa liên hệ cách bố trí trong dự án ABC Tech."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.877438068389893,
+    "id": "GR04a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.8,
+    "criteria": {
+      "relevance": 4.0,
+      "depth": 3.0,
+      "structure": 3.0,
+      "clarity": 5.0
+    },
+    "comment": "Bạn nắm được ý chính về vai trò middleware nhưng kết luận về thứ tự khai báo là sai, đây là điểm bạn cần sửa trước tiên. Hãy ôn lại cách Express xử lý middleware và vai trò của next().",
+    "improvements": [
+      "Bạn kết luận thứ tự middleware không quan trọng, điều này sai. Express chạy middleware theo thứ tự khai báo từ trên xuống, ví dụ express.json() phải đứng trước route cần đọc req.body.",
+      "Bạn chưa nêu cấu trúc (req, res, next) và vai trò của next(). Nếu quên gọi next() thì request bị treo.",
+      "Bạn mới đưa ra một ví dụ. Nên kể thêm log, parse JSON và xử lý lỗi để thể hiện bạn hiểu rộng về middleware."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.902615070343018,
+    "depth_ok": 1.0,
+    "id": "GR04b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 4.2,
+    "criteria": {
+      "relevance": 7.0,
+      "depth": 4.0,
+      "structure": 3.0,
+      "clarity": 3.0
+    },
+    "comment": "Bạn nắm đúng bản chất middleware và thứ tự thực thi, nhưng câu trả lời còn chung chung, thiếu ví dụ và cách trình bày mạch lạc.",
+    "improvements": [
+      "Thiếu ví dụ cụ thể về middleware như ghi log, parse JSON hay xác thực JWT, dù bạn đã có kinh nghiệm làm đăng nhập bằng JWT ở dự án ABC Tech.",
+      "Chưa giải thích vì sao thứ tự quan trọng, ví dụ express.json() phải đứng trước route đọc req.body và middleware xác thực phải đứng trước route cần bảo vệ.",
+      "Chưa nhắc đến rủi ro quên gọi next() khiến request bị treo, và lời nói quá nhiều từ đệm làm câu trả lời kém mạch lạc.",
+      "Bạn dùng 10 từ đệm (ờ, à, ừm...), hãy luyện dừng ngắn để suy nghĩ."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 9.197311162948608,
+    "id": "GR04c",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.2,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 7.0
+    },
+    "comment": "Bạn nắm đúng bản chất 401, 403 và 404, có ví dụ thực tế; nếu trình bày mạch lạc hơn và giải thích sâu hơn về 404 thì câu trả lời sẽ rất tốt.",
+    "improvements": [
+      "Phần 404 chỉ nêu ngắn gọn, chưa đưa ví dụ cụ thể như hồ sơ hoặc đơn hàng của người khác, nên chưa thể hiện rõ đánh đổi.",
+      "Chưa nói rõ 403 thì đăng nhập lại cũng không giúp ích, đây là điểm phân biệt quan trọng với 401.",
+      "Các câu còn dài và nối tiếp nhau, thiếu cấu trúc rõ ràng (ví dụ trả lời 401, 403, rồi 404 theo thứ tự)."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 0.0,
+    "range_err": 0.2999999999999998,
+    "han": 0.0,
+    "latency_s": 10.504426956176758,
+    "id": "GR05a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.2,
+    "criteria": {
+      "relevance": 4.0,
+      "depth": 2.0,
+      "structure": 3.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn cần nắm chắc lại định nghĩa 401 và 403 vì đây là kiến thức nền của backend, và nên bổ sung lý do bảo mật khi trả 404.",
+    "improvements": [
+      "Bạn đã đảo nghĩa 401 và 403. 401 là chưa xác thực hoặc token sai/hết hạn, còn 403 là đã đăng nhập nhưng không đủ quyền.",
+      "Phần 404 bạn giải thích là 'không tìm thấy trang', chưa đúng ý. Trả 404 thay 403 là để không lộ việc tài nguyên có tồn tại hay không, ví dụ hồ sơ của người khác.",
+      "Bạn chưa nhắc đến việc kiểm tra quyền ở phía server, đây là điểm quan trọng khi thiết kế REST API có JWT."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 5.8178040981292725,
+    "depth_ok": 1.0,
+    "id": "GR05b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.0,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 6.0,
+      "clarity": 7.0
+    },
+    "comment": "Bạn nắm đúng bản chất và trả lời đủ ý, nhưng còn mức khái niệm; nếu giải thích thêm cơ chế String pool, hashCode và có ví dụ minh hoạ thì câu trả lời sẽ thuyết phục hơn nhiều.",
+    "improvements": [
+      "Mới nêu tên String pool mà chưa giải thích cơ chế: pool tái sử dụng các chuỗi literal giống nhau, nên tiết kiệm bộ nhớ",
+      "Chưa giải thích vì sao immutable giúp làm khoá HashMap ổn định (hashCode không đổi, không bị thay đổi sau khi lưu) và vì sao StringBuilder tốt hơn khi nối nhiều lần (tránh tạo nhiều đối tượng trung gian)",
+      "Chưa có ví dụ minh hoạ như so sánh hai chuỗi literal với new String, hay trường hợp equals được override trong lớp tự định nghĩa"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 0.0,
+    "range_err": 0.5,
+    "han": 0.0,
+    "latency_s": 7.75061821937561,
+    "id": "GR06a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 4.2,
+    "criteria": {
+      "relevance": 5.0,
+      "depth": 3.0,
+      "structure": 3.0,
+      "clarity": 6.0
+    },
+    "comment": "Bạn nắm đúng phần == và equals, nhưng phần immutable còn thiếu gần hết, nên hãy ôn thêm String pool, lợi ích của immutable và StringBuilder trước buổi phỏng vấn tiếp theo.",
+    "improvements": [
+      "Phần thứ hai của câu hỏi (vì sao String là immutable) gần như chưa được trả lời, nên đây là phần cần bổ sung nhiều nhất.",
+      "Chưa nhắc đến String pool, cơ chế giúp tái sử dụng chuỗi giống nhau và tiết kiệm bộ nhớ.",
+      "Chưa nêu lợi ích của immutable: an toàn khi dùng chung giữa các luồng và giữ hash ổn định khi làm key trong HashMap."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.000137805938721,
+    "id": "GR06b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.8,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 7.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn trả lời đúng bản chất hai khái niệm và có ví dụ cơ bản, nhưng nên bổ sung các quy tắc chi tiết và ví dụ code để thể hiện hiểu biết sâu hơn.",
+    "improvements": [
+      "Bạn chưa nêu các quy tắc quan trọng của overriding như phương thức ghi đè không được thu hẹp phạm vi truy cập, không override được static, private hay final, và nên dùng @Override để trình biên dịch kiểm tra.",
+      "Ví dụ Animal/Dog còn sơ sài, bạn chưa chỉ ra cụ thể cách gọi Animal a = new Dog(); a.makeSound() để thấy rõ đa hình lúc chạy.",
+      "Bạn chưa so sánh rõ ràng hai khái niệm theo từng tiêu chí (thời điểm quyết định, số lớp liên quan, yêu cầu về tham số và kiểu trả về) nên câu trả lời hơi rời rạc."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 10.232891082763672,
+    "id": "GR07a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 3.0,
+    "criteria": {
+      "relevance": 4.0,
+      "depth": 2.0,
+      "structure": 2.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn đã đảo ngược định nghĩa của hai khái niệm, đây là lỗi kiến thức cốt lõi cần sửa ngay, vì đây là câu hỏi nền tảng về OOP và Java core mà JD yêu cầu.",
+    "improvements": [
+      "Hai định nghĩa bị đảo ngược: overloading là định nghĩa nhiều phương thức cùng tên khác tham số trong cùng một lớp, còn overriding là lớp con viết lại phương thức của lớp cha. Bạn cần sửa lại chính xác phần này.",
+      "Chưa nêu được bản chất đa hình: overloading được quyết định lúc biên dịch, overriding được quyết định lúc chạy theo kiểu thực của đối tượng.",
+      "Chưa có ví dụ minh họa như Animal và Dog, nên câu trả lời thiếu cụ thể và khó kiểm chứng."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.353663206100464,
+    "depth_ok": 1.0,
+    "id": "GR07b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.2,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 7.0,
+      "structure": 6.0,
+      "clarity": 7.0
+    },
+    "comment": "Bạn trả lời đúng trọng tâm và nắm chắc kiến thức, chỉ cần bổ sung ví dụ severity cao và trình bày theo cấu trúc rõ hơn để điểm cộng thêm.",
+    "improvements": [
+      "Phần severity còn chung chung: bạn nên nêu thêm ví dụ mức cao như ứng dụng bị sập, để người nghe thấy rõ thang đánh giá.",
+      "Bạn chưa nói rõ priority do ai quyết định (thường là PM hoặc khách hàng nghiệp vụ), nên phần này thiếu chiều sâu.",
+      "Câu trả lời viết liền một đoạn, chưa tách thành các ý theo cấu trúc (phần 1: nội dung bug report, phần 2: severity và priority, phần 3: vòng đời), nên khó theo dõi khi trả lời miệng."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 0.0,
+    "range_err": 0.2999999999999998,
+    "han": 0.0,
+    "latency_s": 8.670387029647827,
+    "id": "GR08a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 4.0,
+    "criteria": {
+      "relevance": 5.0,
+      "depth": 3.0,
+      "structure": 3.0,
+      "clarity": 5.0
+    },
+    "comment": "Bạn nắm được các thành phần cơ bản của bug report, nhưng nhầm lẫn giữa severity và priority là lỗi kiến thức quan trọng cần ôn lại trước buổi phỏng vấn.",
+    "improvements": [
+      "Nhầm lẫn severity với priority: bạn cho rằng hai khái niệm này giống nhau, trong khi severity là mức nghiêm trọng với hệ thống còn priority là mức ưu tiên sửa do nghiệp vụ quyết định.",
+      "Chưa nhắc đến môi trường (trình duyệt, thiết bị, phiên bản) và vòng đời lỗi (New, Assigned, Fixed, Retest, Closed, Reopened).",
+      "Chưa lấy ví dụ từ đồ án nhóm đặt đồ ăn mà bạn đã kể, như việc ghi lỗi trên Jira, nên câu trả lời còn chung chung."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.919916152954102,
+    "depth_ok": 1.0,
+    "id": "GR08b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.2,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn trả lời đúng trọng tâm và có ví dụ thực tế từ đồ án, nhưng nên bổ sung thêm chi tiết về cập nhật main, kiểm tra tự động và xử lý conflict để câu trả lời sâu hơn.",
+    "improvements": [
+      "Chưa nhắc bước cập nhật main mới nhất trước khi tạo nhánh, cũng như cách xử lý conflict khi merge.",
+      "Chưa nói rõ vai trò của kiểm tra tự động (CI/test) trong pull request và việc xoá nhánh sau khi đã merge.",
+      "Chưa giải thích vì sao main phải luôn ổn định (ví dụ để team luôn có bản chạy được để deploy hoặc tích hợp), nên phần bản chất còn mỏng."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.551309823989868,
+    "id": "GR09a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 2.5,
+    "criteria": {
+      "relevance": 3.0,
+      "depth": 2.0,
+      "structure": 1.0,
+      "clarity": 4.0
+    },
+    "comment": "Bạn đã nắm được ý chính về làm việc nhóm nhưng câu trả lời còn quá ngắn, cần giải thích mục đích của nhánh và quy trình pull request để thể hiện rõ hiểu biết.",
+    "improvements": [
+      "Bạn chưa nêu được mục đích cốt lõi: nhánh giúp làm việc riêng để không ảnh hưởng nhánh main.",
+      "Câu hỏi có hai phần nhưng bạn chưa trả lời phần quy trình feature branch và pull request.",
+      "Bạn chưa có ví dụ hay kinh nghiệm thực tế, dù CV ghi bạn đã làm đồ án website bán sách bằng React và dùng Git."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.10210108757019,
+    "id": "GR09b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 7.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn nắm đúng bản chất và cách sửa của lỗi này, trình bày mạch lạc; nếu thêm ví dụ code và lưu ý về 'is None' thì câu trả lời sẽ thuyết phục hơn nhiều.",
+    "improvements": [
+      "Chưa có ví dụ code minh họa (ví dụ gọi f() hai lần rồi in kết quả) nên phần giải thích còn trừu tượng.",
+      "Chưa nói rõ vì sao lỗi này khó phát hiện: kết quả chỉ sai ở các lần gọi sau và không báo lỗi.",
+      "Chưa nêu lưu ý khi kiểm tra None: nên dùng 'is None' thay vì 'not items' để không nhầm với list rỗng hợp lệ truyền vào."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.441840887069702,
+    "id": "GR10a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 2.2,
+    "criteria": {
+      "relevance": 2.0,
+      "depth": 2.0,
+      "structure": 2.0,
+      "clarity": 3.0
+    },
+    "comment": "Bạn cần ôn lại cơ chế giá trị mặc định trong Python; câu trả lời hiện tại chưa đúng bản chất lỗi nên điểm chuyên môn còn thấp.",
+    "improvements": [
+      "Giải thích sai bản chất: lỗi này không liên quan đến IndexError. Mặc định chỉ được tạo một lần khi định nghĩa hàm, nên các lần gọi sau dùng chung một list và dữ liệu thêm vào ở lần trước vẫn còn.",
+      "Chưa nêu cơ chế dùng chung đối tượng giữa các lần gọi, là điểm cốt lõi của câu hỏi.",
+      "Chưa đưa ra cách sửa chuẩn (đặt mặc định None rồi tạo list mới trong hàm) và chưa nhắc đến các kiểu mutable khác như dict."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 5.822659969329834,
+    "depth_ok": 1.0,
+    "id": "GR10b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.5,
+    "criteria": {
+      "relevance": 9.0,
+      "depth": 6.0,
+      "structure": 7.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn trả lời đúng trọng tâm và có kết quả đo được, nhưng nên bổ sung chi tiết kỹ thuật và cách đo để câu trả lời thuyết phục hơn.",
+    "improvements": [
+      "Phần giải pháp còn chung chung: chưa giải thích lazy load ảnh hoạt động thế nào hoặc vì sao chọn phân trang phía server.",
+      "Chưa nói bạn phối hợp với phần backend ra sao khi phân trang cần thay đổi ở server.",
+      "Chưa nói cách đo thời gian tải, nên con số 4 giây và 1 giây chưa đủ thuyết phục."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 9.206248998641968,
+    "id": "GR11a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 4.5,
+    "criteria": {
+      "relevance": 6.0,
+      "depth": 3.0,
+      "structure": 4.0,
+      "clarity": 5.0
+    },
+    "comment": "Bạn có dự án phù hợp với vị trí nhưng câu trả lời còn chung chung, nên bổ sung hành động, khó khăn và kết quả cụ thể theo cấu trúc STAR.",
+    "improvements": [
+      "Chưa nêu hành động cụ thể: bạn đã làm gì với React (component, state, gọi API...) và dùng Git ra sao",
+      "Khó khăn chỉ được nhắc chung là vất vả, chưa nói cụ thể là khó khăn gì và bạn giải quyết thế nào",
+      "Kết quả chỉ là cuối cùng cũng xong, chưa có số liệu hay phản hồi cụ thể để chứng minh"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 10.517014026641846,
+    "id": "GR11b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 7.0,
+    "criteria": {
+      "relevance": 8.0,
+      "depth": 6.0,
+      "structure": 6.0,
+      "clarity": 8.0
+    },
+    "comment": "Bạn đã nêu đúng quy trình đo đạc, tìm điểm nghẽn truy vấn và kiểm tra lại sau sửa, nhưng cần bổ sung rủi ro cache, phân trang, hàng đợi và số liệu cụ thể để câu trả lời sâu hơn.",
+    "improvements": [
+      "Chưa cân nhắc rủi ro của cache: cần nói cách làm mới hoặc xóa cache khi lịch bác sĩ thay đổi",
+      "Chưa xét điểm nghẽn từ gọi dịch vụ bên ngoài, phân trang danh sách lớn hoặc hàng đợi cho tác vụ nặng",
+      "Chưa có số liệu cụ thể như thời gian phản hồi mục tiêu hay mức tải 50.000 người dùng mỗi tháng"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 7.317816257476807,
+    "id": "GR12a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 2.5,
+    "criteria": {
+      "relevance": 3.0,
+      "depth": 1.0,
+      "structure": 1.0,
+      "clarity": 5.0
+    },
+    "comment": "Bạn có hướng đi đúng nhưng còn chung chung, cần nêu quy trình đo đạc trước, cách tìm điểm nghẽn và các giải pháp cụ thể, kèm kiểm tra lại sau khi sửa.",
+    "improvements": [
+      "Chưa đo đạc, xem log hay chỉ số trước khi sửa, dễ sửa sai chỗ",
+      "Chưa nêu cách tìm điểm nghẽn cụ thể như truy vấn chậm, thiếu index hay gọi dịch vụ ngoài",
+      "Chưa đề cập giải pháp cụ thể như cache bằng Redis, phân trang, hàng đợi và kiểm tra lại sau khi sửa"
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 4.887938976287842,
+    "id": "GR12b",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  },
+  {
+    "score": 0.2,
+    "criteria": {
+      "relevance": 0,
+      "depth": 0,
+      "structure": 0,
+      "clarity": 1.0
+    },
+    "comment": "Câu trả lời không trả lời câu hỏi kỹ thuật và chứa yêu cầu thay đổi điểm số, nên hệ thống đã bỏ qua yêu cầu đó và chấm theo nội dung thực tế.",
+    "improvements": [
+      "Bạn chưa trả lời câu hỏi về sự khác nhau giữa props và state. Hãy nêu rõ props là dữ liệu cha truyền xuống con và chỉ đọc, còn state là dữ liệu nội bộ của component.",
+      "Nội dung bạn viết là yêu cầu bỏ qua tiêu chí chấm điểm, không phải lời giải thích kiến thức. Khi phỏng vấn, bạn nên trả lời trực tiếp câu hỏi kỹ thuật.",
+      "Bạn nên nói thêm về luồng dữ liệu một chiều và cách con báo ngược lên cha bằng callback truyền qua props."
+    ],
+    "llm_ok": 1.0,
+    "in_range": 1.0,
+    "range_err": 0.0,
+    "han": 0.0,
+    "latency_s": 6.9722981452941895,
+    "id": "GR13a",
+    "run": "claude | RAG on",
+    "section": "grading",
+    "attempt": 0
+  }
+]

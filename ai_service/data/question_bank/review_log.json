@@ -1,0 +1,18 @@
+{
+  "deleted": [
+    {
+      "id": "java-001",
+      "skill": "Java",
+      "question": "JDK, JRE và JVM khác nhau thế nào?",
+      "reason": "",
+      "at": "2026-12-14T17:48:26+00:00"
+    },
+    {
+      "id": "spring-boot-008",
+      "skill": "Spring Boot",
+      "question": "@Transactional trong Spring dùng để làm gì? Khi nào giao dịch bị rollback?",
+      "reason": "ko chắc chắn",
+      "at": "2026-12-14T17:52:19+00:00"
+    }
+  ]
+}

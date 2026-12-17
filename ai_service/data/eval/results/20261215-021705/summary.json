@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "models": [
+      "llama3.2:3b"
+    ],
+    "rag": "on,off",
+    "temperature": 0.3,
+    "num_ctx": 8192,
+    "no_think": false,
+    "repeat": 1,
+    "bank_approved": 141
+  },
+  "summary": {
+    "llama3.2:3b | RAG on": {
+      "follow_up": {
+        "format_ok": 0.0,
+        "ack_ok": 0.0,
+        "guard_reject": 1.0,
+        "han": 0.0,
+        "think_leak": 0.0,
+        "latency_s": 8.079622268676758,
+        "first_words_s": 8.079622268676758,
+        "decision_ok": 0.5,
+        "model_decision_ok": 0.5,
+        "forbid_ok": 1.0,
+        "n": 3
+      },
+      "grading": {
+        "llm_ok": 1.0,
+        "in_range": 0.5,
+        "han": 0.0,
+        "latency_s": 17.048288702964783,
+        "depth_ok": 1.0,
+        "pair_order": 1.0,
+        "score_mae_to_range": 0.1499999999999999,
+        "n": 2
+      },
+      "question_plan": {
+        "not_fallback": 0.0,
+        "model_share": 0.0,
+        "bank_used": 2.0,
+        "hallucinated": 0.0,
+        "skill_cover": 1.0,
+        "mix": 0.0,
+        "han": 0.0,
+        "latency_s": 23.859742879867554,
+        "n": 1
+      },
+      "closing": {
+        "han": 0.0,
+        "think_leak": 0.0,
+        "latency_s": 4.412275075912476,
+        "no_invent": 1.0,
+        "says_no_info": 1.0,
+        "n": 1
+      }
+    },
+    "llama3.2:3b | RAG off": {
+      "follow_up": {
+        "format_ok": 0.0,
+        "ack_ok": 0.3333333333333333,
+        "guard_reject": 0.3333333333333333,
+        "han": 0.0,
+        "think_leak": 0.0,
+        "latency_s": 6.273059447606404,
+        "first_words_s": 5.147233724594116,
+        "decision_ok": 0.0,
+        "model_decision_ok": 1.0,
+        "forbid_ok": 1.0,
+        "n": 3
+      },
+      "grading": {
+        "llm_ok": 1.0,
+        "in_range": 0.5,
+        "han": 0.0,
+        "latency_s": 12.909099698066711,
+        "depth_ok": 0.0,
+        "pair_order": 1.0,
+        "score_mae_to_range": 0.6499999999999999,
+        "n": 2
+      },
+      "question_plan": {
+        "not_fallback": 1.0,
+        "model_share": 0.8,
+        "bank_used": 0.0,
+        "hallucinated": 0.0,
+        "skill_cover": 0.6666666666666666,
+        "mix": 0.0,
+        "han": 0.0,
+        "latency_s": 20.439347982406616,
+        "n": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "base_model": "unsloth/Qwen3-8B-unsloth-bnb-4bit",
+  "method": "QLoRA 4-bit (Unsloth)",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "target_modules": "q,k,v,o,gate,up,down",
+  "epochs": 3,
+  "learning_rate": 0.0001,
+  "effective_batch": 8,
+  "max_seq": 6144,
+  "scheduler": "cosine, warmup 5%",
+  "optimizer": "adamw_8bit",
+  "trainable_params": 43646976,
+  "total_steps": 120,
+  "best_checkpoint": "/content/drive/MyDrive/DATN_finetune/checkpoints/checkpoint-80",
+  "base_val_loss": 2.6712231636047363,
+  "final_val_loss": 0.8674474954605103,
+  "train_minutes": 75.5,
+  "gpu": "Tesla T4",
+  "peak_vram_gb": 10.9,
+  "train_examples": 264,
+  "val_examples": 25,
+  "train_by_task": {
+    "question plan": 37,
+    "follow-up-stream": 179,
+    "grading": 44,
+    "report summary": 4
+  },
+  "val_by_task": {
+    "question plan": 4,
+    "follow-up-stream": 21
+  },
+  "train_tokens": 450880,
+  "tokens_max": 3247,
+  "tokens_avg": 1707
+}

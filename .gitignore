@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python virtual environments
+**/.venv/
+**/venv/
+__pycache__/
+
+# Logs
+logs/
+**/logs/*.log
+
+# Thesis report (kept locally only)
+report/
+
+# Large model files (GitHub rejects files > 100MB; downloaded/built at deploy time)
+*.gguf
+ai_service/models/bge-m3/
+ai_service/finetune/eval_bundle.zip
+
+# Secrets
+.env
+**/.env
