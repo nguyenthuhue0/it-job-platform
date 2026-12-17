@@ -281,6 +281,9 @@ def setup_logging(log_file=None, log_level='INFO'):
     handlers = [logging.StreamHandler()]
     
     if log_file:
+        # logs/ is git-ignored, so it does not exist on a fresh server
+        import os
+        os.makedirs(os.path.dirname(log_file) or ".", exist_ok=True)
         handlers.append(logging.FileHandler(log_file))
     
     logging.basicConfig(
