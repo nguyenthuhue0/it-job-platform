@@ -1,0 +1,15 @@
+# Runtime-only dependencies for deployment (Render free: 512MB RAM).
+# The full requirements.txt also installs torch/tensorflow, which this service never imports.
+# Versions match the local .venv so the saved .pkl models load the same way.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+joblib==1.4.2
+pymongo[srv]==4.9.1
+motor==3.6.0
+flask==3.0.3
+flask-cors==4.0.1
+gunicorn==23.0.0
+python-dotenv==1.0.1
+requests==2.32.3
