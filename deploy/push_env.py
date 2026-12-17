@@ -7,6 +7,7 @@ Asks for a Render API key (Account Settings > API Keys) and a Vercel token
 (Account Settings > Tokens); neither is stored anywhere.
 """
 import getpass
+import os
 import sys
 from pathlib import Path
 
@@ -77,8 +78,8 @@ def vercel(token):
 
 
 def main():
-    render_key = getpass.getpass("Render API key (dán vào, không hiện chữ): ").strip()
-    vercel_token = getpass.getpass("Vercel token (dán vào, không hiện chữ): ").strip()
+    render_key = os.getenv("RENDER_API_KEY") or getpass.getpass("Render API key (dán vào, không hiện chữ): ").strip()
+    vercel_token = os.getenv("VERCEL_TOKEN") or getpass.getpass("Vercel token (dán vào, không hiện chữ): ").strip()
     print()
     try:
         render(render_key)
